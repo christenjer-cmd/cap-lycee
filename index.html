@@ -1,4 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Lycée"><meta name="theme-color" content="#2742c4"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icone-512.png"><link rel="manifest" href="manifest.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Cap Lycée</title>
+<meta name="claude:search" content="Appli de révision pour la 11e année de l'école secondaire en Suisse romande : maths, français, allemand, anglais, sciences, géographie et histoire. On y lit des leçons courtes, on fait des séries d'exercices corrigés et des flashcards, et on suit sa progression. Présentation en cartes, sobre, avec un thème sombre.">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -306,6 +308,10 @@ td:last-child{color:var(--encre-2);white-space:normal;min-width:9em}
 .f-z{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
 .f-cx{fill:var(--flamme)} .f-cy{fill:var(--juste)} .f-cz{fill:var(--accent)}
 .f-fx{fill:var(--flamme);fill-opacity:.14} .f-fy{fill:var(--juste);fill-opacity:.14} .f-fz{fill:var(--accent);fill-opacity:.14}
+/* barres de prix (GM121) : emballage orange, pop-corn bleu */
+.fig-prix{max-width:340px}
+.f-emb{fill:var(--flamme);fill-opacity:.32;stroke:var(--encre);stroke-width:1.2}
+.f-pop{fill:var(--accent);fill-opacity:.16;stroke:var(--encre);stroke-width:1.2}
 
 /* ---------- série d'exercices ---------- */
 #serie{padding-block:max(10px,env(safe-area-inset-top,0px)) 0}
@@ -11009,6 +11015,72 @@ html.pres .balise::after{display:none}
         },
       },
       "Pour t'entraîner encore : la série « Choisir le bon cas », plus bas dans ce chapitre, et « Le génitif » au Kapitel 3.",
+    ],
+  });
+
+  /* ================= Maths : le prix du cornet de pop-corn (sa question sur le GM121, Livre p. 264) ================= */
+  /* deux barres de prix à la même échelle : le pot (emballage + trois parts de pop-corn) et le cornet (emballage + une part) */
+  function figPrix() {
+    const k = 300 / 5.5,
+      x0 = 20,
+      e = 0.4 * k,
+      t = 1.7 * k;
+    const rect = (cls, x, y, w, h) => `<rect class="${cls}" x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}"/>`;
+    const barre = (y, n, yEmb) => {
+      let s = rect('f-emb', x0, y, e, 30);
+      for (let i = 0; i < n; i++) s += rect('f-pop', x0 + e + i * t, y, t, 30) + txt('f-txt', (x0 + e + (i + 0.5) * t).toFixed(1), y + 20, '1.70', 'middle');
+      return s + txt('f-gr', (x0 + e / 2).toFixed(1), yEmb, '0.40', 'middle');
+    };
+    const xd = (x0 + e + t + 12).toFixed(1);
+    let h =
+      '<svg class="fig fig-prix" viewBox="0 0 330 184" role="img" aria-label="Le prix du pot, 5 francs 50, se partage en 40 centimes pour l\'emballage et 5 francs 10 pour le pop-corn, soit trois parts de 1 franc 70. Le cornet garde l\'emballage entier, 40 centimes, et une seule part de pop-corn, 1 franc 70 : en tout 2 francs 10.">';
+    h += txt('f-nom', x0, 20, 'Le pot : Fr. 5.50') + barre(44, 3, 39);
+    h += seg('f-guide', [x0 + e, 74], [x0 + e, 104]) + seg('f-guide', [x0 + e + t, 74], [x0 + e + t, 104]);
+    h += barre(104, 1, 149) + txt('f-nom', xd, 116, 'Le cornet : Fr. 2.10') + txt('f-gr', xd, 133, 'un tiers du pop-corn');
+    h += rect('f-emb', x0, 164, 13, 13) + txt('f-gr', x0 + 19, 175, 'emballage') + rect('f-pop', 120, 164, 13, 13) + txt('f-gr', 139, 175, 'pop-corn');
+    return h + '</svg>';
+  }
+
+  CL.prof('m-solides', {
+    titre: 'Fiche : le prix du cornet de pop-corn (GM121)',
+    date: '7 décembre 2026',
+    lecon: [
+      "# Ce que demande l'exercice",
+      "Le marchand vend son pop-corn dans un pot cylindrique à Fr. 5.50. Il le remplace par un cornet qui a la même base (le même rayon) et la même hauteur. Quel prix doit-il mettre sur le cornet ?",
+      '# 1. Le cornet contient trois fois moins',
+      "> Un cône contient le tiers d'un cylindre de même base et de même hauteur : volume du cylindre = aire de la base · hauteur, volume du cône = aire de la base · hauteur : 3.",
+      '= Il faut donc trois cornets pleins pour remplir un pot.',
+      '# 2. Si on ne compte que le pop-corn, on divise bien par 3',
+      '= 5.50 : 3 = 1.833…',
+      "= On arrondit à 5 centimes, comme tous les prix en Suisse : <b>Fr. 1.85</b>. C'est la première réponse du corrigé.",
+      "# 3. Mais le prix comprend aussi l'emballage",
+      "> Le prix du pot paie deux choses : le pop-corn et l'emballage en carton. Le pop-corn est divisé par 3, l'emballage non : un cornet a besoin d'un emballage entier, pas d'un tiers d'emballage.",
+      "> On ne divise donc par 3 que la partie « pop-corn » du prix, puis on rajoute l'emballage entier.",
+      "@ Avec un emballage à Fr. 0.40, l'exemple du corrigé",
+      '= Le pop-corn du pot : 5.50 − 0.40 = 5.10',
+      '= Le pop-corn du cornet, trois fois moins : 5.10 : 3 = 1.70',
+      "= On rajoute l'emballage : 1.70 + 0.40 = <b>2.10</b>",
+      { fig: figPrix() },
+      "@ La formule du corrigé dit exactement la même chose",
+      "= Prix du cornet = prix de l'emballage + (5.50 − prix de l'emballage) : 3",
+      "! Si on divisait tout le prix par 3, on ne ferait payer que le tiers de l'emballage. Le marchand perdrait environ 27 centimes sur chaque cornet (2.10 − 1.83), parce que son cornet en carton lui coûte quand même Fr. 0.40.",
+      '# Pareil dans la vie de tous les jours',
+      "Une bouteille d'un litre et demi de jus coûte 3 francs. Une petite bouteille d'un demi-litre contient trois fois moins de jus, mais elle ne coûte pas 1 franc : il faut quand même une bouteille, un bouchon et une étiquette. C'est pour ça que les petits formats sont presque toujours plus chers, si on compare au litre.",
+      '# Pourquoi le corrigé donne deux réponses',
+      "L'énoncé ne dit pas combien coûte l'emballage. Le corrigé donne donc la réponse sans emballage (Fr. 1.85), puis la méthode avec emballage, sur un exemple (Fr. 0.40). Avec un autre prix d'emballage, le résultat change, mais la méthode reste la même.",
+      '# À toi',
+      "1. Refais le calcul du GM121 avec un emballage à Fr. 0.70.",
+      "2. Un pot de glace cylindrique coûte Fr. 7.20, dont Fr. 0.60 pour le pot. Le glacier vend aussi des cornets de même base et de même hauteur, et un cornet vide coûte lui aussi Fr. 0.60. Quel prix doit-il mettre sur un cornet de glace ?",
+      '3. Sans compter l\'emballage : un pot coûte Fr. 6.40. À quel prix, arrondi à 5 centimes, faut-il vendre le cornet ?',
+      {
+        sol: {
+          lignes: [
+            "1. Pop-corn du pot : 5.50 − 0.70 = 4.80. Pop-corn du cornet : 4.80 : 3 = 1.60. Avec l'emballage : 1.60 + 0.70 = <b>Fr. 2.30</b>.",
+            '2. Glace du pot : 7.20 − 0.60 = 6.60. Glace du cornet : 6.60 : 3 = 2.20. Avec le cornet : 2.20 + 0.60 = <b>Fr. 2.80</b>.',
+            '3. 6.40 : 3 = 2.133… Le prix le plus proche qui finit par 0 ou 5 centimes est <b>Fr. 2.15</b> (2.15 est plus proche que 2.10).',
+          ],
+        },
+      },
     ],
   });
 })();
