@@ -308,6 +308,8 @@ td:last-child{color:var(--encre-2);white-space:normal;min-width:9em}
 .f-z{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
 .f-cx{fill:var(--flamme)} .f-cy{fill:var(--juste)} .f-cz{fill:var(--accent)}
 .f-fx{fill:var(--flamme);fill-opacity:.14} .f-fy{fill:var(--juste);fill-opacity:.14} .f-fz{fill:var(--accent);fill-opacity:.14}
+.f-fx2{fill:var(--flamme);fill-opacity:.3}
+.fig-patron{max-width:300px}
 /* barres de prix (GM121) : emballage orange, pop-corn bleu */
 .fig-prix{max-width:340px}
 .f-emb{fill:var(--flamme);fill-opacity:.32;stroke:var(--encre);stroke-width:1.2}
@@ -11078,6 +11080,104 @@ html.pres .balise::after{display:none}
             "1. Pop-corn du pot : 5.50 − 0.70 = 4.80. Pop-corn du cornet : 4.80 : 3 = 1.60. Avec l'emballage : 1.60 + 0.70 = <b>Fr. 2.30</b>.",
             '2. Glace du pot : 7.20 − 0.60 = 6.60. Glace du cornet : 6.60 : 3 = 2.20. Avec le cornet : 2.20 + 0.60 = <b>Fr. 2.80</b>.',
             '3. 6.40 : 3 = 2.133… Le prix le plus proche qui finit par 0 ou 5 centimes est <b>Fr. 2.15</b> (2.15 est plus proche que 2.10).',
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Maths : la pyramide dans le cube (sa question sur le GM113, Livre p. 261) ================= */
+  /* le cube de 5 cm en pointillés, comme dans le livre ; base ABCD = face du dessous, S au-dessus de A */
+  function figPyrCube() {
+    const P = proj([100, 196], 28);
+    const A = P(0, 0, 0),
+      B = P(5, 0, 0),
+      C = P(5, 5, 0),
+      D = P(0, 5, 0),
+      S = P(0, 0, 5),
+      T1 = P(5, 0, 5),
+      T2 = P(5, 5, 5),
+      T3 = P(0, 5, 5);
+    let h =
+      '<svg class="fig fig-3d" viewBox="0 0 280 262" role="img" aria-label="Un cube de 5 centimètres d\'arête dessiné en pointillés. La pyramide a pour base la face du dessous du cube, ABCD, et pour sommet S, le coin du dessus situé juste au-dessus de A.">';
+    h += poly('f-fx', S, B, C) + poly('f-fx2', S, C, D);
+    h += seg('f-guide', S, T1, T2, T3, S) + seg('f-guide', B, T1) + seg('f-guide', C, T2) + seg('f-guide', D, T3);
+    h += seg('f-cache', S, A) + seg('f-cache', B, A, D);
+    h += seg('f-trait', B, S, C) + seg('f-trait', S, D) + seg('f-trait', B, C, D);
+    h += txt('f-nom', 100, 46, 'S', 'middle') + txt('f-nom', 108, 212, 'A') + txt('f-nom', 26, 252, 'B', 'end') + txt('f-nom', 180, 252, 'C') + txt('f-nom', 248, 201, 'D');
+    h += txt('f-gr', 103, 252, '5 cm', 'middle');
+    return h + '</svg>';
+  }
+  /* le patron : la base au milieu, chaque triangle rabattu sur son côté (les quatre S se rejoignent quand on replie) */
+  function figPatron() {
+    const k = 15,
+      r = Math.sqrt(50);
+    const Q = (u, v) => [95 + k * u, 95 + k * v];
+    const A = Q(0, 0),
+      B = Q(0, 5),
+      C = Q(5, 5),
+      D = Q(5, 0);
+    const S1 = Q(-5, 0),
+      S2 = Q(0, -5),
+      S3 = Q(0, 5 + r),
+      S4 = Q(5 + r, 0);
+    const mil = (u, v, s) => txt('f-gr', (95 + k * u).toFixed(1), (99 + k * v).toFixed(1), s, 'middle');
+    let h =
+      '<svg class="fig fig-patron" viewBox="0 0 300 300" role="img" aria-label="Le patron de la pyramide : le carré de base de 25 centimètres carrés au milieu ; sur deux côtés, deux petits triangles rectangles de 12,5 centimètres carrés ; sur les deux autres côtés, deux grands triangles rectangles d\'environ 17,7 centimètres carrés, dont le grand côté de l\'angle droit mesure racine de 50, environ 7,07 centimètres.">';
+    h += poly('f-fz', A, B, C, D) + poly('f-fy', A, B, S1) + poly('f-fy', A, D, S2) + poly('f-fx', B, C, S3) + poly('f-fx', D, C, S4);
+    h += poly('f-fin', A, B, C, D) + poly('f-fin', A, B, S1) + poly('f-fin', A, D, S2) + poly('f-fin', B, C, S3) + poly('f-fin', D, C, S4);
+    h += mil(2.5, 2.5, '25') + mil(-1.67, 1.67, '12,5') + mil(1.67, -1.67, '12,5') + mil(1.67, 7.36, '17,7') + mil(7.36, 1.67, '17,7');
+    h += txt('f-nom', S1[0] - 6, S1[1] + 5, 'S', 'end') + txt('f-nom', S2[0], S2[1] - 7, 'S', 'middle') + txt('f-nom', S3[0], S3[1] + 17, 'S', 'middle') + txt('f-nom', S4[0] + 6, S4[1] + 5, 'S');
+    h += txt('f-nom', A[0] + 5, A[1] + 16, 'A') + txt('f-nom', B[0] + 5, B[1] - 6, 'B') + txt('f-nom', C[0] - 5, C[1] - 6, 'C', 'end') + txt('f-nom', D[0] - 5, D[1] + 16, 'D', 'end');
+    h += txt('f-gr', B[0] - 6, ((B[1] + S3[1]) / 2 + 4).toFixed(1), '≈ 7,07', 'end') + txt('f-gr', ((D[0] + S4[0]) / 2).toFixed(1), D[1] - 7, '≈ 7,07', 'middle');
+    h += txt('f-gr', ((A[0] + S1[0]) / 2).toFixed(1), A[1] - 7, '5', 'middle') + txt('f-gr', A[0] - 6, ((A[1] + S2[1]) / 2 + 4).toFixed(1), '5', 'end');
+    return h + '</svg>';
+  }
+
+  CL.prof('m-solides', {
+    titre: 'Fiche : la pyramide dans le cube (GM113)',
+    date: '10 décembre 2026',
+    lecon: [
+      '# Bien voir la pyramide',
+      "> Sa base est la face du dessous du cube : un carré de 5 cm de côté. Son sommet S est un coin du dessus du cube, juste au-dessus du coin A de la base.",
+      { fig: figPyrCube() },
+      "Toutes les arêtes du cube mesurent 5 cm. On nomme la base ABCD : A est le coin caché sous S, B et C sont devant, D est au fond à droite.",
+      '# a) Le volume',
+      '> Volume d\'une pyramide = aire de la base · hauteur : 3',
+      '@ La hauteur',
+      "= C'est la distance entre le sommet et la base, mesurée tout droit. Ici, S est juste au-dessus de A : la hauteur est l'arête SA du cube, <b>5 cm</b>.",
+      "! Les arêtes penchées SB, SC et SD sont plus longues que 5 cm, mais ce ne sont pas des hauteurs.",
+      '@ Le calcul',
+      '= Aire de la base : 5 · 5 = 25 cm²',
+      '= Volume : 25 · 5 : 3 = 125 : 3 ≈ <b>41,7 cm³</b>',
+      "> Le cube a un volume de 5 · 5 · 5 = 125 cm³ : la pyramide en occupe exactement le tiers. On peut d'ailleurs remplir le cube avec trois pyramides comme celle-ci, qui ont toutes leur sommet en S. C'est une bonne façon de se souvenir du « : 3 » de la formule.",
+      "# b) L'aire totale",
+      "> L'aire totale, c'est la somme des aires de toutes les faces : la base carrée et les quatre triangles. Pour bien les voir, on déplie la pyramide : c'est son patron.",
+      { fig: figPatron() },
+      '@ La base (en bleu)',
+      '= 5 · 5 = 25 cm²',
+      '@ Les deux petits triangles, SAB et SAD (en vert)',
+      "= Ils sont rectangles en A et leurs deux côtés de l'angle droit mesurent 5 cm : chacun est la moitié d'une face du cube.",
+      '= Aire de chacun : 5 · 5 : 2 = 12,5 cm²',
+      '@ Les deux grands triangles, SBC et SDC (en orange)',
+      '= SB est la diagonale de la face de gauche du cube. Pythagore dans le triangle SAB : SB² = 5² + 5² = 50, donc SB = √50 ≈ 7,07 cm.',
+      "= Le triangle SBC est rectangle en B : l'arête BC part tout droit de la face de gauche, elle est perpendiculaire à SB. Ses deux côtés de l'angle droit mesurent donc 5 cm et √50 cm.",
+      '= Aire de chacun : 5 · √50 : 2 ≈ 17,68 cm². Le triangle SDC est pareil, avec la diagonale SD de la face du fond.',
+      '@ Le total',
+      '= 25 + 2 · 12,5 + 2 · 17,68 ≈ <b>85,4 cm²</b>',
+      "! Dans le corrigé, les deux petits triangles sont écrits « 2 · 5² : 3 ». C'est une faute de frappe : l'aire d'un triangle se divise par 2, pas par 3. Il faut lire 2 · 5² : 2. Le résultat, 85,4 cm², est juste.",
+      "! Ne mélange pas les deux : « : 3 » sert pour le volume d'une pyramide, « : 2 » pour l'aire d'un triangle.",
+      '# À toi',
+      "Même pyramide, mais dans un cube de 6 cm d'arête.",
+      '1. Quel est son volume ?',
+      '2. Quelle est son aire totale ?',
+      "3. Une autre pyramide a la même base (la face du dessous du cube de 5 cm), mais son sommet est au centre de la face du dessus. A-t-elle le même volume que celle du GM113 ?",
+      {
+        sol: {
+          lignes: [
+            '1. Base : 6 · 6 = 36 cm². Hauteur : 6 cm. Volume : 36 · 6 : 3 = <b>72 cm³</b>, le tiers du cube (216 cm³).',
+            '2. Base : 36 cm². Petits triangles : 6 · 6 : 2 = 18 cm² chacun. SB = √72 ≈ 8,49 cm, donc grands triangles : 6 · √72 : 2 ≈ 25,46 cm² chacun. Total : 36 + 2 · 18 + 2 · 25,46 ≈ <b>122,9 cm²</b>.',
+            "3. <b>Oui</b>, 41,7 cm³ : la base est la même et la hauteur aussi (le sommet est toujours 5 cm au-dessus de la base). Seule la forme change, pas le volume.",
           ],
         },
       },
