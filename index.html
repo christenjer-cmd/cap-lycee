@@ -616,6 +616,29 @@ td:last-child{color:var(--encre-2);white-space:normal;min-width:9em}
 .cherche{margin-top:20px}
 .cherche .champ-t{font-weight:400;font-size:17px}
 
+/* les fiches rangées par branche (onglet Questions) */
+.f-groupe{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:24px 0 -8px;font:700 17px/1.2 var(--f-titre)}
+.f-groupe:first-of-type{margin-top:4px}
+.f-groupe small{font:400 13px var(--f-texte);color:var(--encre-2)}
+/* les tests à blanc (route #tests, page de chaque branche) */
+.te-carte{background:var(--feuille);border:1px solid var(--trait);border-radius:var(--r-carte);padding:14px 16px;margin-bottom:12px}
+.te-tete{display:flex;align-items:flex-start;gap:10px}
+.te-tete .l-corps b{font:700 18px/1.25 var(--f-titre)}
+.te-info{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.te-info span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--papier);border:1px solid var(--trait)}
+.te-texte{margin:10px 0 0;font-size:15px}
+.te-obj{margin-top:10px;font-size:14.5px}
+.te-obj summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:28px}
+.te-obj ul{margin:6px 0 0;padding-left:20px}
+.te-obj li{margin-bottom:3px}
+.te-aide{margin:10px 0 0}
+.te-docs{margin-top:14px}
+.ligne.ferme{cursor:default;opacity:.8}
+.ligne.ferme:hover{background:none}
+.etiq.e-ferme{background:var(--papier);color:var(--encre-2);box-shadow:inset 0 0 0 1px var(--trait)}
+.te-annuler{color:var(--encre-2)}
+.glyphe.te-g{font:700 15px/1 var(--f-titre);background:var(--accent-doux);color:var(--accent)}
+
 /* ---------- la visionneuse avec « Mes réponses » : dessous sur téléphone, à droite sur grand écran ---------- */
 .lc-milieu{flex:1;min-height:0;display:flex;flex-direction:column}
 .lc-rep{flex:none;max-height:48%;overflow:auto;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--feuille);border-top:1px solid var(--trait)}
@@ -11183,6 +11206,96 @@ html.pres .balise::after{display:none}
       },
     ],
   });
+
+  /* ================= Français : les compléments de verbe (CVD et CVI), L'atelier du langage, chapitre 16 ================= */
+  CL.prof('f-fonctions', {
+    titre: 'Fiche : les compléments de verbe (CVD et CVI)',
+    date: '14 décembre 2026',
+    lecon: [
+      '# Ce qu\'il faut savoir',
+      "Un complément de verbe (CV) complète un verbe. En général, on ne peut ni le déplacer ni le supprimer : « Je rencontre » ne suffit pas, il faut dire qui.",
+      '> <b>CVD</b> : le complément est construit directement après le verbe, sans préposition. Le verbe est <b>transitif direct</b>.',
+      '= Noé ferme <b>la fenêtre</b>. (fermer quoi ? la fenêtre)',
+      '> <b>CVI</b> : le complément est introduit par une préposition (à, de, sur, contre…). Le verbe est <b>transitif indirect</b>.',
+      '= Noé pense <b>à ses vacances</b>. Il parle <b>de son voyage</b>. (penser à quoi ? parler de quoi ?)',
+      "> Un verbe peut avoir un CVD et un CVI, ou deux CVI : prêter <b>son vélo</b> <b>à Léa</b> ; parler <b>de son voyage</b> <b>à Léa</b>.",
+      "Le test du passif marche seulement avec le CVD : il devient le sujet de la phrase passive. « Noé ferme la fenêtre » donne « La fenêtre est fermée par Noé ».",
+      '# La méthode, groupe par groupe',
+      '@ Dans un texte ou dans une phrase',
+      '= 1. Souligne <b>tous</b> les verbes conjugués, et aussi les infinitifs qui ont un complément.',
+      '= 2. Pour chaque verbe, trouve le sujet : « c\'est … qui ». Le sujet peut être après le verbe ou loin de lui.',
+      '= 3. Pose la question au verbe : « qui ? quoi ? » donne un CVD, « à qui ? à quoi ? de qui ? de quoi ? » donne un CVI.',
+      "= 4. Vérifie que le groupe ne peut pas aller en tête de phrase : sinon, c'est un complément de phrase (temps, lieu, cause…).",
+      '# Les verbes intransitifs',
+      '> Un verbe intransitif n\'a ni CVD ni CVI : dormir, arriver, partir, tomber, rire, briller, ronfler, naître.',
+      '= Le bébé <b>dort</b>. Les invités <b>arrivent</b> à huit heures. (« à huit heures » dit quand : ce n\'est pas un CVI)',
+      "! Ton livre le dit : un verbe suivi seulement d'un complément de temps ou de lieu n'est pas transitif. « Je vais à Bienne », « Elle a travaillé trois heures » : aller et travailler sont intransitifs ici.",
+      "! Un même verbe change selon la phrase. Elle chante (intransitif), elle chante une chanson (transitif direct). Je pense (intransitif), je pense à toi (transitif indirect).",
+      '# Le piège du « de »',
+      '> Remplace le groupe par « quelque chose ». Si « de » disparaît, c\'est un CVD ; s\'il reste, c\'est un CVI.',
+      '@ Avec un nom',
+      '= Il boit <b>du jus</b> : il boit quelque chose. « du » est un article : <b>CVD</b>.',
+      '= Il parle <b>du concert</b> : il parle de quelque chose. « de » est une préposition : <b>CVI</b>.',
+      '@ Avec un infinitif',
+      '= Il projette <b>de voyager</b> : il projette quelque chose (un voyage). <b>CVD</b>, même avec « de ».',
+      '= Elle rêve <b>de voyager</b> : elle rêve de quelque chose. <b>CVI</b>.',
+      '> « de » + infinitif est un <b>CVD</b> après accepter, oublier, promettre, craindre, projeter, conseiller, permettre, interdire. C\'est un <b>CVI</b> après rêver, parler, se souvenir, s\'occuper, avoir besoin.',
+      "! Ma mère m'a permis de sortir : « de sortir » est le CVD (permettre quelque chose), « m' » est le CVI (permettre à quelqu'un).",
+      '# Les pronoms',
+      '> le, la, les, l\' : CVD. lui, leur : CVI. y remplace « à + chose » : CVI. en remplace « de + … » : CVI.',
+      "! Exception : « en » est un CVD quand il remplace un groupe avec un article (du, de la, des). Des cerises ? J'en mange (je mange des cerises) : CVD. Ce film ? J'en parle (je parle de ce film) : CVI.",
+      "> me, te, nous, vous, se peuvent être CVD ou CVI. Mets la phrase à la 3e personne : si tu obtiens le ou la, c'est un CVD ; si tu obtiens lui, c'est un CVI.",
+      '= Il <b>me</b> regarde : il la regarde, donc CVD.',
+      '= Il <b>m\'</b>a demandé l\'heure : il lui a demandé l\'heure, donc CVI.',
+      '> Les pronoms relatifs aussi : « que » est CVD, « dont » est CVI (de), « à qui », « auquel » sont CVI (à).',
+      '= Le livre <b>que</b> tu lis : tu lis quoi ? le livre, donc « que » est CVD de « lis ».',
+      '= Le film <b>dont</b> tu parles : tu parles de quoi ? du film, donc « dont » est CVI de « parles ».',
+      '# Les classes grammaticales du CV',
+      '@ Un CVD ou un CVI peut être…',
+      '= un nom ou un groupe nominal : je cherche <b>mon sac</b> ;',
+      '= un pronom : je <b>le</b> cherche ;',
+      '= un infinitif ou un groupe infinitif : je préfère <b>marcher</b> ; il a oublié <b>de fermer la porte</b> ;',
+      '= une subordonnée conjonctive : je sais <b>que tu viens</b> ;',
+      '= une subordonnée interrogative indirecte : je me demande <b>si tu viens</b>, dis-moi <b>où tu vas</b> ;',
+      '= une subordonnée infinitive : j\'entends <b>les oiseaux chanter</b>.',
+      "! Ne confonds pas avec la relative. La subordonnée CV complète un <b>verbe</b> : je sais <b>que tu viens</b>. La relative complète un <b>nom</b> : le gâteau <b>que tu as fait</b> complète « gâteau ».",
+      '# Un CVD dans un CVD',
+      '> Un CVD long peut contenir un autre verbe, qui a son propre CVD. Chaque verbe a son complément, même à l\'intérieur du complément d\'un autre verbe : relève chaque niveau.',
+      '@ Il m\'a dit qu\'il voulait acheter un vélo.',
+      '= a dit quoi ? « qu\'il voulait acheter un vélo » : subordonnée conjonctive, <b>CVD de a dit</b>.',
+      '= a dit à qui ? « m\' » (il lui a dit) : pronom, <b>CVI de a dit</b>.',
+      '= voulait quoi ? « acheter un vélo » : groupe infinitif, <b>CVD de voulait</b>.',
+      '= acheter quoi ? « un vélo » : groupe nominal, <b>CVD de acheter</b>.',
+      "! Ne coupe pas le grand CVD trop tôt : il va jusqu'au bout de ce qui répond à « quoi ? ». Et ne crois pas qu'il faut choisir un seul niveau : les deux sont justes en même temps.",
+      '# Ce qui n\'est pas un CV',
+      '> Après être, devenir, sembler, paraître, rester : c\'est un <b>attribut du sujet</b>, pas un CVD. Elle est devenue <b>une excellente nageuse</b> (attribut) ; elle a rencontré <b>une excellente nageuse</b> (CVD).',
+      "> Un complément qu'on peut déplacer ou supprimer est un <b>complément de phrase</b> : Samedi, au marché, grâce à moi, chaque matin.",
+      "! Dans « Il était content de moi », « de moi » complète l'adjectif « content », pas le verbe.",
+      '# À toi',
+      '1. CVD ou CVI ? Écris aussi le verbe complété. a) Lina a perdu ses clés. b) Ce sac appartient à Lina. c) Le professeur nous a expliqué la règle.',
+      '2. Transitif direct, transitif indirect ou intransitif ? a) Le train part à midi. b) Tu ressembles à ton frère. c) Il cherche ses lunettes.',
+      '3. Le groupe en gras est-il CVD ou CVI ? a) Elle a accepté <b>de venir</b>. b) Il se souvient <b>de ce voyage</b>. c) Nous mangeons <b>des pâtes</b>. d) Tu rêves <b>de partir loin</b>.',
+      '4. Donne la classe grammaticale du complément en gras. a) Je me demande <b>comment il a fait</b>. b) Je regarde <b>le soleil se coucher</b>. c) Elle croit <b>que tu mens</b>.',
+      '5. Relève tous les CVD de cette phrase, avec le verbe que chacun complète : « Je crois que Lina a oublié de fermer la porte. »',
+      '6. Remplace le complément en gras par un pronom, puis dis s\'il est CVD ou CVI. a) Je pense <b>à ce match</b>. b) Elle achète <b>du fromage</b>. c) Il raconte l\'histoire <b>à ses amis</b>.',
+      '7. Dans chaque phrase, le groupe en gras est-il un CVD, un attribut du sujet ou un complément de phrase ? a) Mon oncle semble <b>fatigué</b>. b) Mon oncle a repeint <b>sa cuisine</b>. c) Mon oncle travaille <b>le samedi</b>.',
+      '8. Trouve le sujet du verbe en gras. a) Dans le ciel <b>brillaient</b> mille étoiles. b) Que <b>raconte</b> ce livre ? c) La fille qui joue du violon <b>habite</b> à côté.',
+      {
+        sol: {
+          lignes: [
+            '1. a) « ses clés » : CVD de a perdu (perdre quoi ?). b) « à Lina » : CVI de appartient (appartenir à qui ?). c) « la règle » : CVD de a expliqué ; « nous » : CVI de a expliqué (il leur a expliqué la règle).',
+            '2. a) intransitif : « à midi » dit quand. b) transitif indirect : ressembler à quelqu\'un. c) transitif direct : chercher quelque chose.',
+            '3. a) CVD : accepter quelque chose. b) CVI : se souvenir de quelque chose. c) CVD : « des » est un article, on mange quelque chose. d) CVI : rêver de quelque chose.',
+            '4. a) subordonnée interrogative indirecte. b) subordonnée infinitive (le soleil fait l\'action de se coucher). c) subordonnée conjonctive.',
+            '5. Trois CVD, l\'un dans l\'autre : « que Lina a oublié de fermer la porte », CVD de crois ; « de fermer la porte », CVD de a oublié (oublier quelque chose) ; « la porte », CVD de fermer.',
+            '6. a) J\'y pense : CVI. b) Elle en achète : CVD (« du » est un article). c) Il leur raconte l\'histoire : CVI.',
+            '7. a) attribut du sujet (après sembler). b) CVD (repeindre quoi ?). c) complément de phrase : on peut dire « Le samedi, mon oncle travaille ».',
+            '8. a) mille étoiles (sujet inversé). b) ce livre (« que » est le CVD). c) La fille qui joue du violon (« qui » est sujet de « joue » seulement).',
+          ],
+        },
+      },
+    ],
+  });
 })();
 </script>
 <script>/* classe.js */
@@ -11272,12 +11385,13 @@ CL.enClasse = [
      surp : ses réponses tapées directement sur les pages, dans la visionneuse : surp[page] = [[x, y, texte], …] (millièmes de la largeur) ;
      ex : exercice par exercice, ex[chapitre|où][unité] = 1 (fait) ou 2 (corrigé), exj[chapitre|où] = dernier jour touché ;
      lus : les fiches de l'enseignant qu'elle a ouvertes ; qbr : le brouillon de sa question, dans l'onglet Questions ;
-     fc : ses cartes, fc[id] = [boîte, jour où la carte revient] ; mc : les cartes qu'elle a écrites (cartes.js) */
-  const vide = () => ({ v: 1, sav: {}, jours: {}, point: {}, theme: 'auto', cree: jour(), xp: 0, troph: {}, obj: 12, rec: 0, c: {}, man: {}, repos: {}, classe: {}, notes: [], sauv: null, rep: {}, surp: {}, ex: {}, exj: {}, lus: {}, qbr: null, fc: {}, mc: [] });
+     fc : ses cartes, fc[id] = [boîte, jour où la carte revient] ; mc : les cartes qu'elle a écrites (cartes.js) ;
+     te : les tests à blanc, te[id] = { o: jour de la première ouverture, f: jour où elle l'a terminé } (tests.js) */
+  const vide = () => ({ v: 1, sav: {}, jours: {}, point: {}, theme: 'auto', cree: jour(), xp: 0, troph: {}, obj: 12, rec: 0, c: {}, man: {}, repos: {}, classe: {}, notes: [], sauv: null, rep: {}, surp: {}, ex: {}, exj: {}, lus: {}, qbr: null, fc: {}, mc: [], te: {} });
   const valide = (o) => !!(o && o.v === 1 && o.sav && o.jours);
   /* les questions faites, et tout ce qu'il y aurait à perdre (questions, notes, réponses, pages cochées, points faits) */
   const questions = (o) => Object.values((o && o.sav) || {}).reduce((a, f) => a + ((f && f.n) || 0), 0);
-  const poids = (o) => questions(o) + ['notes', 'rep', 'surp', 'man', 'point', 'ex', 'fc', 'mc'].reduce((a, k) => a + Object.keys((o && o[k]) || {}).length, 0);
+  const poids = (o) => questions(o) + ['notes', 'rep', 'surp', 'man', 'point', 'ex', 'fc', 'mc', 'te'].reduce((a, k) => a + Object.keys((o && o[k]) || {}).length, 0);
   function charger() {
     let brut;
     try {
@@ -11732,6 +11846,19 @@ CL.enClasse = [
   }
   const fichesNouvelles = () => (CL.fichesProf || []).filter((d) => !ficheLue(d));
 
+  /* ---------- les tests à blanc (tests.js) : ouvert une première fois, puis terminé ; le corrigé s'ouvre une fois le test terminé ---------- */
+  const etatTest = (id) => (E.te && E.te[id]) || {};
+  function marquerTest(id, quoi, oui) {
+    if (!E.te) E.te = {};
+    const x = E.te[id] || (E.te[id] = {});
+    if (oui === false) delete x[quoi];
+    else if (!x[quoi]) x[quoi] = jour();
+    else return false;
+    if (!x.o && !x.f) delete E.te[id];
+    return true;
+  }
+  const testsNouveaux = () => (CL.tests || []).filter((t) => !etatTest(t.id).o);
+
   const TROPHEES = [
     { id: 'depart', g: '1', nom: 'Premier pas', txt: 'Terminer une première série', ok: () => (E.c.series || 0) >= 1 },
     { id: 'point', g: '√', nom: 'Point de départ', txt: 'Faire le point dans une branche', ok: () => Object.keys(E.point).length > 0 },
@@ -11801,7 +11928,8 @@ CL.enClasse = [
     if (v.trim()) E.rep[k] = v;
     else delete E.rep[k];
   }
-  const nbReponses = () => Object.keys(E.rep || {}).length;
+  /* les réponses écrites à côté d'un test à blanc sont rangées sous te|id : comptées à part */
+  const nbReponses = (te) => Object.keys(E.rep || {}).filter((k) => k.startsWith('te|') === !!te).length;
   /* ses réponses tapées sur les pages (visionneuse) ; une page est repérée par « branche|livre|page imprimée » */
   const surPage = (cle) => (E.surp && E.surp[cle]) || [];
   function ecrireSurPage(cle, liste) {
@@ -11810,7 +11938,7 @@ CL.enClasse = [
     if (l.length) E.surp[cle] = l;
     else delete E.surp[cle];
   }
-  const nbSurPage = () => Object.values(E.surp || {}).reduce((a, l) => a + l.length, 0);
+  const nbSurPage = (te) => Object.keys(E.surp || {}).filter((k) => k.startsWith('te|') === !!te).reduce((a, k) => a + E.surp[k].length, 0);
 
   /* ---------- la séance du jour ----------
      D'abord ce qu'il faut revoir aujourd'hui (2 questions par savoir-faire, entremêlées), puis un point à retravailler,
@@ -11990,7 +12118,7 @@ CL.enClasse = [
     jour, plus, ecart, sauver, fiche, niv, reussir, echouer, echeance, aRevoir, aRetravailler, etatChap, ici,
     gagner, niveau, serieJours, semaine, noter, compter, nouveauxTrophees, seance, premierNouveau, total, nbNiv,
     faitManuel, basculerManuel, manuelChap, manuelBranche, nbManuel, manuelRecents,
-    unites, toutesUnites, etatEx, exLigne, basculerEx, exRecents, plages, cleFiche, ficheLue, lireFiche, fichesNouvelles,
+    unites, toutesUnites, etatEx, exLigne, basculerEx, exRecents, plages, cleFiche, ficheLue, lireFiche, fichesNouvelles, etatTest, marquerTest, testsNouveaux,
     REPOS_SEMAINE, repos, reposPossible, basculerRepos, derniersJours,
     enClasse, basculerClasse, ajouterNote, retirerNote, refNote, marquerEnvoyees, reponseA, reponse, ecrireReponse, nbReponses, surPage, ecrireSurPage, nbSurPage,
     exporter, lireCode, remplacer, avec, resume,
@@ -12003,6 +12131,80 @@ CL.enClasse = [
    Pour chaque ligne « Dans tes manuels » (« chapitre|où ») : [extrait, nombre de pages, corrigé, nombre de pages].
    Les extraits sont des PDF chiffrés dans p/ ; p/cle.json donne leur mot de passe à qui a le code. */
 CL.pages = {"m-relatifs|Fichier p. 4":["f539f8f7bb42",1,"988ceb6e2b55",1],"m-relatifs|Livre p. 28–31":["d339bcca825e",4,"3aafe968af29",5],"m-relatifs|Fichier p. 5–7":["55f4cb23c7e3",3,"316d9b704c46",4],"m-relatifs|Fichier p. 8":["bb59f599ad29",1,"ed4082d3ef5d",1],"m-fractions|Fichier p. 9":["93cf46817458",1,"97fb9a4e6327",1],"m-fractions|Livre p. 32–39":["5907f8ceeeb4",8,"85440f7336e5",13],"m-fractions|Fichier p. 10–17":["ad2c7fb7a925",8,"8491b717c262",9],"m-fractions|Fichier p. 18":["c625f75d9fe6",1,"ed4082d3ef5d",1],"m-fractions|Fichier p. 19–20":["b305663bb165",2,"342552308419",3],"m-puissances|Fichier p. 21":["1d00afaada07",1,"14bca21b4594",2],"m-puissances|Livre p. 40–41":["68d3fc942c3b",2,"e7cf1ea0d701",3],"m-puissances|Fichier p. 22":["c973656ab216",1,"14bca21b4594",2],"m-puissances|Fichier p. 24":["13d9338795d3",1,"ed4082d3ef5d",1],"m-notation|Livre p. 41–43":["a405c1d67efb",3,"e198f35fd90a",3],"m-notation|Fichier p. 22–23":["f16733559989",2,"3d7eba7b5ea7",4],"m-notation|Fichier p. 24":["13d9338795d3",1,"ed4082d3ef5d",1],"m-racines|Livre p. 44–47":["02766b29fb2d",4,"f138f30b286c",4],"m-racines|Fichier p. 23":["4f7ad5193952",1,"16aa69baacae",2],"m-racines|Fichier p. 24":["13d9338795d3",1,"ed4082d3ef5d",1],"m-proportion|Fichier p. 57":["d9a823e13ef4",1,"82dd60fbb5c0",2],"m-proportion|Livre p. 98–106":["9904725f5526",9,"58ba464923a5",10],"m-proportion|Fichier p. 58–62":["b69623da3ee8",5,"350b022eae83",6],"m-proportion|Fichier p. 66":["d1c40cc3fac4",1,"c9fc3007b98c",1],"m-litteral|Fichier p. 70":["1ea35fdc8e9d",1,"d39300d34db0",1],"m-litteral|Livre p. 124–130":["4d19aee98f1b",7,"5c3a3de7c0a5",12],"m-litteral|Fichier p. 71–75":["27e78b70f815",5,"7e7d077b3ae2",6],"m-litteral|Fichier p. 76":["8df49fbfc1f1",1,"c9fc3007b98c",1],"m-litteral|Fichier p. 79":["de5f07a96591",1,"85322510cebd",1],"m-litteral|Fichier p. 80–84":["4c190d5a15ff",5,"84142fea33ba",5],"m-equations|Fichier p. 100":["d4b3684f4b00",1,"45e945d1e187",1],"m-equations|Livre p. 142–159":["b2e771f92d17",18,"4b102cae78b4",18],"m-equations|Fichier p. 101–105":["7b2fdb392b9a",5,"075af5269af8",6],"m-equations|Fichier p. 106–107":["70f4b38da44b",2,"c9fc3007b98c",1],"m-equations|Fichier p. 108":["fd003429f7c1",1,"023be3560df5",2],"m-equations|Fichier p. 109–112":["d89f3da50d92",4,"91f83f25605e",6],"m-pythagore|Fichier p. 175":["add43828976f",1,"5496df124cd1",1],"m-pythagore|Livre p. 238–245":["3ac313260015",8,"4c8fc5d68a04",8],"m-pythagore|Fichier p. 176":["63ef40df3fed",1,"",0],"m-pythagore|Fichier p. 177":["af882b2f365a",1,"189ec1838f3d",2],"m-pythagore|Fichier p. 178":["97486e3fffae",1,"",0],"m-identites|Livre p. 131–134":["4f79bbc03a3d",4,"8f3e329df794",8],"m-identites|Fichier p. 85–87":["7d9b04587645",3,"6fa6928ab002",2],"m-identites|Fichier p. 88":["0e3f58155843",1,"c9fc3007b98c",1],"m-factorisation|Livre p. 135–139":["bcd23344f825",5,"e7fa1a0a1b49",8],"m-factorisation|Fichier p. 89–93":["7c3588462911",5,"d175bb0a1149",4],"m-factorisation|Fichier p. 94":["217a1d7490ee",1,"c9fc3007b98c",1],"m-factorisation|Fichier p. 95–99":["36a8c9a9a09f",5,"2517c2d45261",5],"m-equations2|Livre p. 166–175":["f652d6c2fcbc",10,"3ac45e1a989d",9],"m-equations2|Fichier p. 114":["97256e504c83",1,"dd19d7edaf33",2],"m-equations2|Fichier p. 115–117":["d195fa59f72e",3,"ed4f9bc03bb3",1],"m-systemes|Livre p. 160–166":["c9adb81f8e6b",7,"2993e7867ff3",5],"m-systemes|Fichier p. 113":["2f00546ae525",1,"3dda8d487f0a",2],"m-systemes|Fichier p. 114":["97256e504c83",1,"dd19d7edaf33",2],"m-fonctions|Fichier p. 33":["5e408f715058",1,"d0f158df18f2",2],"m-fonctions|Livre p. 74–86":["4f4d273aafa4",13,"08e1b4e65715",26],"m-fonctions|Fichier p. 34–40":["d139588a0d6d",7,"be929a15e90c",7],"m-fonctions|Fichier p. 41":["f325d3168027",1,"ed4082d3ef5d",1],"m-fonctions|Fichier p. 44":["469417a0b637",1,"200f5eb97d5e",2],"m-fonctions|Livre p. 87–97":["ae871d3e21ea",11,"c7f582e95103",14],"m-fonctions|Fichier p. 45–53":["7ce477438ab1",9,"13d578828c5d",11],"m-fonctions|Fichier p. 54":["a31e30046586",1,"8dbc6f0edb43",2],"m-thales|Fichier p. 179":["dfe2e7b4c8af",1,"2f69214a5877",2],"m-thales|Livre p. 202–205":["6bf32ca00127",4,"1a9cc9d5b02c",4],"m-thales|Livre p. 246–251":["30a57ad4e24a",6,"6869c6aab59d",11],"m-thales|Fichier p. 180–188":["94f24de65089",9,"e697f7525ddb",8],"m-thales|Fichier p. 189":["469f4688d772",1,"8d6c2903822f",1],"m-thales|Fichier p. 190–192":["bf303021ba28",3,"4b7dba4e1cc8",3],"m-proba|Fichier p. 25":["642ead4d7806",1,"a80014298528",1],"m-proba|Livre p. 50–57":["bd5fdc17ab3c",8,"529740e4a352",6],"m-proba|Fichier p. 26":["30ce2d12390b",1,"2e9d89b655f1",2],"m-proba|Fichier p. 27":["1ca2c14c4a84",1,"ed4082d3ef5d",1],"m-proba|Fichier p. 28":["4678804f98e2",1,"",0],"m-diagrammes|Livre p. 115–121":["cfd31b49f4a6",7,"129c94f2810d",6],"m-diagrammes|Fichier p. 68–69":["907b4a518d28",2,"0763135b178c",2],"m-angles|Fichier p. 119":["b763e7ee2574",1,"e194c4e410c4",2],"m-angles|Livre p. 190–194":["4364a51c9cbd",5,"6fd88a00895c",7],"m-angles|Livre p. 195–201":["bd8942a50a7e",7,"d58f00dd9aa6",11],"m-angles|Fichier p. 120–128":["0925c1894d2e",9,"a4bda0bd37f7",12],"m-angles|Fichier p. 129":["f1d4a9814964",1,"87688e6bddf8",1],"m-angles|Fichier p. 130–131":["9eb888ab50d9",2,"",0],"m-transfo|Fichier p. 141":["a5632a358baa",1,"a64ebc3a0f61",2],"m-transfo|Livre p. 220–224":["907900435d12",5,"fb8302247b7a",17],"m-transfo|Fichier p. 142–159":["8f45d69acfae",18,"ba51155ad0f6",19],"m-transfo|Fichier p. 160":["2e3df2eae030",1,"87688e6bddf8",1],"m-transfo|Fichier p. 161":["12e7190f453b",1,"",0],"m-aires|Fichier p. 171":["0d601e8451d0",1,"",0],"m-aires|Livre p. 234–237":["af99606542ed",4,"8001648fdce9",5],"m-aires|Fichier p. 172–174":["c944ccafc4af",3,"9dfb5c814cac",3],"m-solides|Fichier p. 132":["2548e3afa6ef",1,"b232a57cf9d0",1],"m-solides|Livre p. 208–217":["a50414f83489",10,"39493a2980d1",18],"m-solides|Fichier p. 133–138":["a9726ae473d7",6,"31787a739f45",4],"m-solides|Fichier p. 139":["290ab6f21465",1,"87688e6bddf8",1],"m-solides|Fichier p. 193":["af847b86276d",1,"fb66861528f5",2],"m-solides|Livre p. 254–274":["7fece6ba5363",21,"6442110d9dcf",17],"m-solides|Fichier p. 194–195":["a104aa0687cc",2,"cb31e203157d",3],"m-solides|Fichier p. 196":["09514c4e7fc0",1,"8d6c2903822f",1],"m-solides|Fichier p. 197–198":["80f77a1805d3",2,"6d66c92dbd02",3],"m-solides|Fichier p. 199":["326977556eef",1,"8d6c2903822f",1],"m-grandeurs|Livre p. 107–114":["056eda6b9f43",8,"04ea01ba19c1",8],"m-grandeurs|Fichier p. 63–65":["224b2cfd17f3",3,"bbba3d67ac7c",3],"m-grandeurs|Fichier p. 201":["22148ba9ee03",1,"044fc59d8b6d",2],"m-grandeurs|Livre p. 276–284":["9c69b753b7c3",9,"9d22fcdeb563",7],"m-grandeurs|Fichier p. 202–203":["f6501260ce93",2,"3b341d5ca3a8",4],"m-grandeurs|Fichier p. 204":["e50a6ecfe3cc",1,"8d6c2903822f",1],"f-classes|Atelier p. 12–13":["5049029b419a",2,"743be90e899a",3],"f-classes|Atelier p. 90–95":["caae1a2b1ba7",6,"86a40ea18c08",4],"f-classes|Atelier p. 96–101":["6cfb21621d00",6,"4e7a4443ef9e",4],"f-classes|Livre unique p. 266–283":["aafaff547eb1",18,"7ddb7b01f2ca",8],"f-fonctions|Atelier p. 14–15":["9a1548da0092",2,"d237e1ee073a",2],"f-fonctions|Atelier p. 120–125":["e99a2e9db41f",6,"6044f549a5ac",4],"f-fonctions|Atelier p. 126–131":["680874d4ce1d",6,"029a121f9d87",5],"f-fonctions|Atelier p. 132–137":["12127cb96d29",6,"5df5ecbbeaad",4],"f-fonctions|Livre unique p. 292–297":["d8e5364360da",6,"dc278012a4b7",4],"f-complements|Atelier p. 140–145":["0a65c97cc7a2",6,"63d08df6c4ce",5],"f-complements|Atelier p. 146–151":["9e74d0360088",6,"9c1088445264",5],"f-complements|Atelier p. 152–155":["e16c2d913c8f",4,"bb4122ad51ee",4],"f-complements|Atelier p. 156–159":["323b16f77514",4,"97fe4e884711",3],"f-complements|Atelier p. 160–163":["b94ff83ae015",4,"194550529302",4],"f-complements|Livre unique p. 300–309":["189b2abeda4d",10,"275e8653dac0",6],"f-subordonnees|Atelier p. 112–117":["873bf3f2a8e5",6,"fa996c5f5e68",5],"f-subordonnees|Atelier p. 182–187":["8abd9b51cd26",6,"96cb75a37861",5],"f-subordonnees|Livre unique p. 284–291":["b69faa4b8a09",8,"6a6dd3ec97bf",5],"f-subordonnees|Livre unique p. 298–299":["43e5ca509c12",2,"ab434c9606eb",2],"f-phrases|Atelier p. 106–111":["b3f6926b11b8",6,"b03beb8d7ad5",4],"f-phrases|Livre unique p. 316–321":["a62a577a7021",6,"5ddda043bc39",5],"f-accords|Atelier p. 236–239":["fa8bfcdc9389",4,"815a86af3d86",4],"f-accords|Atelier p. 240–243":["e9c5419c5f8f",4,"a90ce3eb2eaa",4],"f-accords|Livre unique p. 344–353":["3dc930eb8708",10,"af8b9a3725a2",4],"f-participe|Atelier p. 244–247":["f4e89b6c732c",4,"ab7991210501",5],"f-participe|Atelier p. 248–251":["07976339088f",4,"98a2025806a9",6],"f-homophones|Atelier p. 224–227":["d856b5c8fdd0",4,"12661c5a5c86",4],"f-homophones|Atelier p. 228–231":["14f0843a70cf",4,"ce2eb5669bed",5],"f-homophones|Atelier p. 232–235":["314161b675a7",4,"a4cb21159fb4",5],"f-confusions|Atelier p. 252–255":["ad06c855555d",4,"f29223981867",3],"f-confusions|Atelier p. 256–259":["57e34b9bfec7",4,"e85c3f2891a0",5],"f-recit|Atelier p. 30–35":["90f9fc71875c",6,"3294b02fd704",4],"f-recit|Atelier p. 264–267":["e597640b67a5",4,"edfd0dbff50d",5],"f-recit|Atelier p. 268–271":["cf94eb87cad2",4,"1abfe35dca0a",4],"f-recit|Livre unique p. 330–333":["66196aff7263",4,"a9afd54720c2",2],"f-temps-composes|Atelier p. 272–275":["b3ad0d6fb047",4,"61c9b55d5128",5],"f-temps-composes|Atelier p. 280–283":["07640a931d1a",4,"496a6fee598a",4],"f-temps-composes|Livre unique p. 324–327":["8c60123c05ae",4,"ab3c5146017b",4],"f-temps-composes|Atelier p. 290–295":["4e0071d1a032",6,"",0],"f-modes|Atelier p. 276–279":["9fdd7a726c08",4,"c269d1bb2f1b",4],"f-modes|Livre unique p. 334–335":["7129ada4371b",2,"0891d407de2a",2],"f-enonciation|Atelier p. 24–29":["fe6a8cda02c5",6,"75d9982acc8e",5],"f-enonciation|Atelier p. 42–47":["8be7cac24043",6,"2d0090dd7be2",6],"f-enonciation|Livre unique p. 310–315":["b4d06f4236c4",6,"c6461be1b954",5],"f-enonciation|Livre unique p. 336–337":["a113c4b68254",2,"a7ce3fe3f74e",3],"f-argumenter|Atelier p. 64–69":["8aa430a6cab6",6,"25e662679ccf",5],"f-argumenter|Atelier p. 70–75":["6ba3ac44f2cd",6,"0bdfbb24d831",4],"f-argumenter|Atelier p. 76–81":["7fe4e14d33e2",6,"b9ef894581cf",5],"f-argumenter|Livre unique p. 160–185":["b57f53549e98",26,"50167bb680c6",15],"f-argumenter|Livre unique p. 186–207":["a40bd9843b81",22,"6967cf100c79",13],"f-argumenter|Livre unique p. 340–341":["21de5be19b5d",2,"59a88096d409",1],"f-mots|Atelier p. 192–195":["4b4df8a9bbfb",4,"5e1746808bcd",4],"f-mots|Atelier p. 220–223":["fab0f808108b",4,"35d4e536beb7",5],"f-mots|Livre unique p. 354–357":["93c91565214d",4,"1f8126da5964",4],"f-figures|Atelier p. 196–199":["9fd539f5bef1",4,"ddf8db02179b",3],"f-figures|Livre unique p. 364–367":["303e88897869",4,"a87fd5f73e70",3],"f-recits|Livre unique p. 16–41":["cdf229683e8e",26,"89c240256342",11],"f-recits|Livre unique p. 42–73":["062f1315e753",32,"5db9b0a8d7cc",22],"f-recits|Livre unique p. 94–123":["ae8ca95e671b",30,"002ac986f204",19],"f-recits|Livre unique p. 124–159":["879256dd6e24",36,"544c60b97c9f",15],"f-recits|Livre unique p. 362–363":["7dfe3e82f9e6",2,"a32eb8ca4689",2],"f-recits|Atelier p. 50–55":["7c327e668024",6,"16be31e8a65b",4],"f-poesie|Livre unique p. 74–93":["4d5303e1a566",20,"2afb47d31439",12],"f-poesie|Livre unique p. 368–371":["002669f9064e",4,"79bebb1ed731",3],"f-theatre|Livre unique p. 208–241":["3a7c4f4df157",34,"9b30a8f2bfaf",20],"f-theatre|Livre unique p. 360–361":["5b4a429a124f",2,"26b292dca146",2],"f-theatre|Atelier p. 102–105":["d4bc6039b130",4,"da96876f8aff",4],"f-presse|Livre unique p. 242–265":["ca4afdf90fb5",24,"8d1147e4f2b5",11],"d-verbes|Arbeitsbuch p. 86–87":["3024e554668e",2,"",0],"d-satzbau|Kursbuch p. 83–84":["0a0b1bad14b6",2,"",0],"d-kasus|Kursbuch p. 84 · Kursbuch p. 87":["29adbb36b1e8",2,"",0],"d-perfekt|Arbeitsbuch p. 86–87":["3024e554668e",2,"",0],"d2-k1|Kursbuch p. 7–14":["39d397fa6bd2",8,"146bf8d5c743",8],"d2-k1|Arbeitsbuch p. 7–14":["2b3f36fbab93",8,"3c7c82d0331e",1],"d2-k1|Wort-Schatz p. 4–11":["34619cb273aa",8,"ec9663de5673",1],"d2-k2|Kursbuch p. 15–22":["929bd2b3ad2e",8,"231b839a723a",8],"d2-k2|Arbeitsbuch p. 15–22":["bc67b15baae9",8,"185c82cd61ff",2],"d2-k2|Wort-Schatz p. 12–18":["711535bc0492",7,"ec9663de5673",1],"d2-k3|Kursbuch p. 23–30":["c1a7968814e9",8,"f9bfa5f71c3e",8],"d2-k3|Arbeitsbuch p. 23–30":["7b31ca58d9d8",8,"090c8f98749f",2],"d2-k3|Wort-Schatz p. 19–25":["05267f75a578",7,"ec9663de5673",1],"d2-k4|Kursbuch p. 31–38":["6fdbdf176563",8,"8037d12a1726",8],"d2-k4|Arbeitsbuch p. 31–38":["d7e09111df87",8,"a354f19991a4",1],"d2-k4|Wort-Schatz p. 26–32":["be5ea4f299af",7,"ec9663de5673",1],"d2-k4|Kursbuch p. 39–44":["4ceda5a5b4f3",6,"4b58754baadd",6],"d2-k4|Arbeitsbuch p. 39–44":["bbfe558fe76d",6,"e7980e8d3c27",1],"d2-k5|Kursbuch p. 45–52":["568ab65f68d9",8,"538c6b4b6515",8],"d2-k5|Arbeitsbuch p. 45–52":["fe0c8a27ad69",8,"0bd05c0e0987",1],"d2-k5|Wort-Schatz p. 33–38":["30e26b9dbebb",6,"ec9663de5673",1],"d2-k6|Kursbuch p. 53–60":["edadf7f83a91",8,"cafb0ae973fb",8],"d2-k6|Arbeitsbuch p. 53–60":["1574b3b1e5b2",8,"c3e49c88037f",2],"d2-k6|Wort-Schatz p. 39–44":["f2b5f7a2f8fa",6,"ec9663de5673",1],"d2-k7|Kursbuch p. 61–68":["619801de9a80",8,"ffb8e7f09463",8],"d2-k7|Arbeitsbuch p. 61–68":["4ea707d661f4",8,"f7ee5ddb1885",2],"d2-k7|Wort-Schatz p. 45–50":["4d1310a1a5b3",6,"ec9663de5673",1],"d2-k8|Kursbuch p. 69–76":["610ca4aae8a0",8,"e0c87a0c86f7",8],"d2-k8|Arbeitsbuch p. 69–76":["70c36a280031",8,"4a563db7f67d",1],"d2-k8|Wort-Schatz p. 51–55":["c7781ab90847",5,"ec9663de5673",1],"d2-k8|Kursbuch p. 77–82":["4608ceb8f6d9",6,"6fb64cd65054",6],"d2-k8|Arbeitsbuch p. 77–82":["19da20d2e495",6,"e7980e8d3c27",1],"e-verbes|Student's Book p. 98":["8576a696c626",1,"",0],"e-verbes|Language Builder p. 82–85":["4aef350e13f1",4,"",0],"e-u1|Student's Book p. 6–11":["53e4357caa4d",6,"163a43786329",17],"e-u1|Workbook p. 4–10":["b0f7013e9ff1",7,"9e1cde5bd23e",3],"e-u1|Language Builder p. 2–11":["b1a5733629e3",10,"8bbd59ba9dfc",2],"e-u2|Student's Book p. 12–17":["87f9475d4be4",6,"2654606432f8",15],"e-u2|Workbook p. 11–17":["811a47f3e52d",7,"c5a9244b1eb4",3],"e-u2|Language Builder p. 12–21":["d12497d2d779",10,"547edbc39578",2],"e-u2|Student's Book p. 18–19":["9932a24f070f",2,"bb7eec8af848",4],"e-u2|Workbook p. 18–21":["2c859b0081d9",4,"b12d009a78e6",3],"e-u3|Student's Book p. 20–25":["ad2d9dcfd1ea",6,"d835b1fdf27b",16],"e-u3|Workbook p. 22–28":["ae697af8b0a3",7,"d1b305f31269",3],"e-u3|Language Builder p. 22–31":["4dee7fe22abb",10,"ac1e6389e50f",2],"e-u4|Student's Book p. 26–31":["3d1a6b683719",6,"61aa36ce60ea",17],"e-u4|Workbook p. 29–35":["7bfceb0d7911",7,"c09a19ff330c",4],"e-u4|Language Builder p. 32–41":["f252debcbeb3",10,"4c2bd9d1e7ec",2],"e-u4|Student's Book p. 32–33":["65a10bca30dc",2,"ebea209a7a96",4],"e-u4|Workbook p. 36–39":["59aa32e13f44",4,"69c3f9f6dd20",3],"e-u5|Student's Book p. 34–39":["2aa94fc138f7",6,"bfa183a18d4b",18],"e-u5|Workbook p. 40–47":["a3437110ea8b",8,"d391ece76a49",4],"e-u5|Language Builder p. 42–51":["7731a94a8f47",10,"ac4926f3a432",2],"e-u6|Student's Book p. 40–45":["274ec8c49b5f",6,"0b93730f8935",12],"e-u6|Workbook p. 48–55":["562a6f5ed9eb",8,"fcb5455a752d",3],"e-u6|Language Builder p. 52–61":["f6b5d8290837",10,"dd22c06c67e6",2],"e-u6|Student's Book p. 46–47":["d2f8f4e70a2d",2,"7500ee53d424",4],"e-u6|Workbook p. 56–59":["f0659d8e044f",4,"3e4ad564a124",3],"e-u7|Student's Book p. 48–53":["c6376d4f344d",6,"69848b2311d4",17],"e-u7|Workbook p. 60–67":["f8531cad95c5",8,"a4e93b76f678",4],"e-u7|Language Builder p. 62–71":["3387d2b7fa42",10,"7d785572ea65",2],"e-u8|Student's Book p. 54–59":["4f6fed280ac0",6,"625da941e15b",13],"e-u8|Workbook p. 68–75":["cb1c95da6a19",8,"69f57fe9a6fb",3],"e-u8|Language Builder p. 72–81":["4f92e83c3220",10,"a8f757c68cb6",1],"e-u8|Student's Book p. 60–61":["869b37801193",2,"360daa716610",4],"e-u8|Workbook p. 76–79":["3861fd1c0e6d",4,"a8f357661811",2],"s-cardio|Fiche de synthèse S11-17":["5176ba454af2",1,"",0],"s-cardio|Fiche de synthèse S11-18":["e006c19013f9",1,"",0],"s-cardio|Fiches de synthèse S11-19–20":["b270ceceb3b7",2,"",0],"s-cardio|Fiches de synthèse S11-21–22":["080abfa61c17",2,"",0],"s-cardio|Fiche de synthèse S11-23":["d82b176f023d",1,"",0],"s-cardio|Cahier « Le sang » p. 7":["c0593351a45d",1,"",0],"s-cardio|Fiches de travail S11-3–4":["",0,"6d7c651accf9",3],"s-cardio|Fiches de travail S11-5–9":["",0,"0d441866550e",5],"s-cardio|Fiche de travail S11-10":["",0,"8968e0dc372a",2],"s-cardio|Fiches de travail S11-11–16":["",0,"1aab8788e6a0",6],"s-energie|Fiches de synthèse S7-21–23":["14320ab50344",3,"",0],"s-energie|Fiches de synthèse S7-24–26":["21f0a1d332b3",3,"",0],"s-energie|Fiches de synthèse S7-27–33":["0ef7678c2d84",7,"",0],"s-energie|Fiches de synthèse S7-34–37":["9fd784adc4a0",4,"",0],"s-energie|Fiches de synthèse S7-38–39":["8dcb7c21cf04",2,"",0],"s-energie|Fiches de travail S7-3–6":["c078d36dbf67",4,"328e1ede8dc8",6],"s-energie|Fiches de travail S7-7–12":["2defaf8126fe",6,"bcde03cd40a3",10],"s-energie|Fiches de travail S7-13–16":["dfb1875d1884",4,"fe622ae41605",7],"s-energie|Fiches de travail S7-17–20":["0dca3205c791",4,"e9aaeac930b8",7],"s-electricite|Fiches de synthèse S8-25–28":["76c0e325b59c",4,"",0],"s-electricite|Fiches de synthèse S8-29–30":["abce7a218553",2,"",0],"s-electricite|Fiches de synthèse S8-31–35":["cc93909ffaae",5,"",0],"s-electricite|Fiches de synthèse S8-36–38":["1836dc501a05",3,"",0],"s-electricite|Fiches de synthèse S8-39–43":["77f8b8030e00",5,"",0],"s-electricite|Fiches de synthèse S8-44–45":["2273cbecd4dc",2,"",0],"s-electricite|Fiches de travail S8-3–8":["0ef5f69f55ec",6,"c7773aa62b98",7],"s-electricite|Fiches de travail S8-9–20":["1f64675368eb",12,"8da20d09d03e",15],"s-electricite|Fiches de travail S8-21–24":["49105d4bb3d7",4,"5b64127478b7",6],"g-eau-intro|Diapos intro p. 1–13":["e3db9c94a7b2",13,"",0],"g-eau-intro|Livre p. 8–11":["c7ca1571d0e0",4,"",0],"g-eau-ressource|Diapos A p. 1–19":["44580b7da70a",19,"",0],"g-eau-ressource|Livre p. 12–19 · Fichier p. 1–4":["d10bf1188ba2",12,"",0],"g-eau-usages|Diapos B p. 1–10":["8e92840b8331",10,"",0],"g-eau-usages|Livre p. 20–25 · Fichier p. 5–8":["90125ed13cd6",10,"",0],"g-eau-cours|Diapos C p. 1–8":["ea44658d26c2",8,"",0],"g-eau-cours|Livre p. 26–31 · Fichier p. 9–10":["6511a12bb8d4",8,"",0],"g-eau-mers|Diapos D p. 1–12":["5fe67d543f91",12,"",0],"g-eau-mers|Livre p. 32–37 · Fichier p. 11–12":["b8189a6f346c",8,"",0],"g-eau-enjeux|Diapos E p. 1–12":["1ab8837cf2ee",12,"",0],"g-eau-enjeux|Livre p. 38–45 · Fichier p. 13–16":["7c17c0df8e83",12,"",0],"g-eau-fm|Diapos Franches-Montagnes p. 1–8":["06e277f55558",8,"",0],"g-eau-durable|Livre p. 46–51 · Fichier p. 17–20":["8b6e13459b70",10,"",0],"g-eau-durable|Livre p. 52–57 · Fichier p. 21–24":["5bf0acd077f4",10,"",0],"g-energie|Livre p. 58–61":["e36c8e1466b6",4,"",0],"g-energie|Livre p. 62–67 · Fichier p. 25–26":["7c1109f11bc0",8,"",0],"g-energie|Livre p. 68–73 · Fichier p. 27–28":["ee18acaee7f6",8,"",0],"g-energie|Livre p. 74–79 · Fichier p. 29–30":["0c3936ee2cbe",8,"",0],"g-energie|Livre p. 80–87 · Fichier p. 31–34":["1c3f59fe5a45",12,"",0],"g-energie|Livre p. 88–95 · Fichier p. 35–38":["f793cfe1e97c",12,"",0],"g-energie|Livre p. 96–101 · Fichier p. 39–42":["41f9160ac6a6",10,"",0],"g-energie|Livre p. 102–109 · Fichier p. 43–46":["7d292fb6ba59",12,"",0],"g-info|Livre p. 110–113":["854323c5c703",4,"",0],"g-info|Livre p. 114–117 · Fichier p. 47–48":["00ff6f0d93df",6,"",0],"g-info|Livre p. 118–121 · Fichier p. 49–50":["c9536f2c6acb",6,"",0],"g-info|Livre p. 122–129 · Fichier p. 51–54":["fae732240997",12,"",0],"g-info|Livre p. 130–137 · Fichier p. 55–58":["6a378837faba",12,"",0],"g-info|Livre p. 138–141 · Fichier p. 59–60":["9da319eb6548",6,"",0],"g-info|Livre p. 142–145 · Fichier p. 61–62":["eb8a2e002997",6,"",0],"g-info|Livre p. 146–151 · Fichier p. 63–66":["2b97f8e3c489",10,"",0],"g-info|Livre p. 152–157 · Fichier p. 67–72":["e3089fde8ab4",12,"",0],"g-outils|Outils p. 31":["801641767112",1,"",0],"g-outils|Outils p. 33":["a05deed9aa5f",1,"",0],"g-outils|Outils p. 46–51":["741e36e250b8",6,"",0],"g-outils|Outils p. 72":["bcf60476bd9a",1,"",0],"g-cartes|Diapos cartes p. 1–10":["5df745890fed",10,"",0],"g-mots|Livre p. 158–160":["9d586f6cba1a",3,"",0],"h-siecle|Livre p. 6–25":["63aa3cb0df24",20,"",0],"h-siecle|Fichier p. 1–8":["997787ef1821",8,"",0],"h-14-18|Livre p. 26–41":["a4f712b4216c",16,"",0],"h-14-18|Fichier p. 9–16":["1eae3b80269a",8,"",0],"h-dictatures|Livre p. 42–59":["2cabb4a1e36e",18,"",0],"h-dictatures|Fichier p. 17–24":["0d552b3ee079",8,"",0],"h-39-45|Livre p. 60–77":["c1cb34a9717d",18,"",0],"h-39-45|Fichier p. 25–32":["5e4a80c98a31",8,"",0],"h-crimes|Livre p. 78–91":["b154e54e518a",14,"",0],"h-crimes|Livre p. 92–93":["d51d2c497c76",2,"",0],"h-crimes|Fichier p. 33–38":["8056c30c7170",6,"",0],"h-crimes|Fichier p. 39–42":["67258dbd13a6",4,"",0],"h-decolonisation|Livre p. 94–109":["6652ef22db2c",16,"",0],"h-decolonisation|Fichier p. 43–48":["c3015614fcaa",6,"",0],"h-guerre-froide|Livre p. 110–125":["c7f1e78bca6a",16,"",0],"h-guerre-froide|Fichier p. 49–56":["04cd48889886",8,"",0],"h-moyen-orient|Livre p. 126–143":["9629d4d7dcdd",18,"",0],"h-moyen-orient|Fichier p. 57–64":["7fea5866d2c4",8,"",0],"h-europe|Livre p. 144–159":["593303e00127",16,"",0],"h-europe|Fichier p. 65–72":["985d010b2c66",8,"",0],"h-art|Livre p. 160–173":["17ba27fe6988",14,"",0],"h-art|Fichier p. 73–84":["e18222a8eff7",12,"",0],"h-outils|Livre p. 174–175":["d733e7fa52e2",2,"",0],"h-outils|Outils p. 18–21":["4327144226ae",4,"",0],"h-outils|Outils p. 22–29":["17f74cb8d240",8,"",0],"h-outils|Outils p. 44–45":["50e9f94e2764",2,"",0]};
+</script>
+<script>/* tests.js */
+'use strict';
+/* Cap Lycée — les tests à blanc préparés par l'enseignant, rangés par branche (page #tests, en haut de la page de chaque branche).
+   Chaque test a trois PDF dans te-blanc/ : <id>.pdf (le test, avec la place pour répondre), <id>-corrige.pdf (corrigé et barème)
+   et <id>-marche-a-suivre.pdf. outils/tests.py les chiffre dans dist/t/ comme les pages des manuels et écrit tests-pdf.js.
+   Pour ajouter un test : ses trois PDF dans te-blanc/, une entrée CL.te ci-dessous (le plus récent en dernier), puis python outils/tests.py. */
+(function () {
+  CL.tests = [];
+  CL.te = (t) => CL.tests.push(t);
+
+  /* ================= Maths ================= */
+  CL.te({
+    id: 'te-blanc-solides',
+    branche: 'maths',
+    chap: 'm-solides',
+    titre: 'Solides et diverses mesures',
+    date: '10 décembre 2026',
+    duree: 45,
+    points: 38,
+    texte: 'Prisme, cylindre, cône, sphère, pyramide et un problème composé. Calculatrice permise.',
+    objectifs: [
+      'Calculer le volume et l’aire d’un prisme, d’un cylindre, d’un cône, d’une pyramide et d’une sphère',
+      'Trouver une longueur cachée avec Pythagore (côté oblique, hauteur, apothème)',
+      'Convertir les unités de volume et de capacité (cm³, dm³, litres)',
+      'Retrouver une dimension à partir du volume',
+      'Résoudre un problème avec plusieurs solides',
+    ],
+  });
+
+  /* ================= Français ================= */
+  CL.te({
+    id: 'te-blanc-cvd-cvi',
+    branche: 'francais',
+    chap: 'f-fonctions',
+    titre: 'La fonction complément de verbe (1)',
+    date: '11 décembre 2026',
+    duree: 40,
+    points: 39,
+    texte: 'Un premier entraînement : CVD ou CVI, le piège du « de », la classe grammaticale, les pronoms. L’atelier du langage, chapitre 16.',
+    objectifs: [
+      'Reconnaître un CVD et un CVI, et dire quel verbe il complète',
+      'Ne pas confondre « de » article (des, du) et « de » préposition',
+      'Donner la classe grammaticale d’un complément de verbe',
+      'Remplacer un complément par un pronom (le, lui, y, en)',
+      'Distinguer un CVD d’un attribut du sujet ou d’un complément de phrase',
+    ],
+  });
+  CL.te({
+    id: 'te-blanc-cvd-cvi-2',
+    branche: 'francais',
+    chap: 'f-fonctions',
+    titre: 'La fonction complément de verbe (2)',
+    date: '14 décembre 2026',
+    duree: 40,
+    points: 40,
+    texte: 'Le test calé sur ta fiche d’objectifs (L’atelier du langage, chapitre 16), avec les cas difficiles : « de » + infinitif, les CVD à l’intérieur d’un CVD, les pronoms me, te, nous, vous.',
+    objectifs: [
+      'Repérer les CVD, les CVI et les sujets dans un texte ou dans des phrases',
+      'Identifier les verbes transitifs directs et indirects',
+      'Identifier les verbes intransitifs (sans CVD ni CVI)',
+      'Identifier la classe grammaticale des CVD et des CVI, phrases subordonnées comprises',
+      'Trouver le CVI introduit par « à » ou par « de »',
+      'Reconnaître un CVD à l’infinitif introduit par « de », sans le confondre avec un CVI',
+      'Utiliser toutes les classes grammaticales du CVD et du CVI',
+    ],
+  });
+})();
+</script>
+<script>/* tests-pdf.js */
+'use strict';
+/* Produit par outils/tests.py : ne pas modifier à la main.
+   Pour chaque test à blanc : e (le test), c (corrigé et barème), m (marche à suivre) = [fichier chiffré dans t/, nombre de pages]. */
+CL.testsPdf = {"te-blanc-cvd-cvi":{"e":["7da36f36c698",4],"c":["26a724f57b02",3],"m":["5726d611c3fd",5]},"te-blanc-cvd-cvi-2":{"e":["917f02e3569a",3],"c":["d7c7a2fcf55d",3],"m":["86bc691f6b46",4]},"te-blanc-solides":{"e":["53fd909f690e",5],"c":["a1a39df529ea",2],"m":["6975dcce5b01",6]}};
 </script>
 <script>/* medias.js */
 'use strict';
@@ -13288,10 +13490,15 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       const b = aFaire[0];
       h += `<div class="point"><b>${b.point.titre}</b><p>${pl(pointFile(b).length, 'question')} pour repérer ce que tu sais déjà. La séance du jour s'adapte ensuite : ce qui est acquis n'est plus proposé comme nouveau.</p>${aFaire.length > 1 ? `<p class="petit">Encore ${pl(aFaire.length - 1, 'branche')} après celle-ci, une à la fois.</p>` : ''}<button class="btn" data-a="point" data-b="${b.id}">Faire le point</button></div>`;
     }
-    const nouvF = P.fichesNouvelles();
-    if (nouvF.length) {
-      const d = nouvF[nouvF.length - 1];
-      h += `<section><h2>De ton enseignant</h2><div class="liste"><a class="ligne" href="#questions"><span class="l-corps"><b>${d.titre}</b><small>${nouvF.length > 1 ? `Et ${pl(nouvF.length - 1, 'autre fiche')} à lire, dans Questions` : 'Une nouvelle fiche à lire, dans Questions'}</small></span><span class="etiq e-nouv">Nouvelle</span></a></div></section>`;
+    const nouvF = P.fichesNouvelles(),
+      nouvT = P.testsNouveaux();
+    if (nouvF.length || nouvT.length) {
+      const d = nouvF[nouvF.length - 1],
+        tt = nouvT[nouvT.length - 1];
+      h += `<section><h2>De ton enseignant</h2><div class="liste">`;
+      if (tt) h += `<a class="ligne" href="#tests">${glyphe(BR[tt.branche])}<span class="l-corps"><b>Test à blanc : ${tt.titre}</b><small>${nouvT.length > 1 ? `Et ${pl(nouvT.length - 1, 'autre test', 'autres tests')} à faire, dans Tests à blanc` : `${BR[tt.branche].nom} · ${tt.duree} minutes · à faire avant le vrai test`}</small></span><span class="etiq e-nouv">Nouveau</span></a>`;
+      if (d) h += `<a class="ligne" href="#questions"><span class="l-corps"><b>${d.titre}</b><small>${nouvF.length > 1 ? `Et ${pl(nouvF.length - 1, 'autre fiche', 'autres fiches')} à lire, dans Questions` : 'Une nouvelle fiche à lire, dans Questions'}</small></span><span class="etiq e-nouv">Nouvelle</span></a>`;
+      h += `</div></section>`;
     }
     if (E.notes.length) {
       const ne = E.notes.filter((n) => !n.env).length;
@@ -13315,6 +13522,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       for (const id of dus) h += `<button class="ligne" data-a="serie" data-sav="${id}">${glyphe(SAV[id].b)}<span class="l-corps"><b>${SAV[id].s.titre}</b><small>${SAV[id].c.titre}</small></span><span class="etiq e-cons">Révision</span></button>`;
       h += `</div></section>`;
     }
+    if ((CL.tests || []).length) h += `<section><h2>Tests à blanc</h2><div class="liste">${ligneTests()}</div></section>`;
     h += `<section><h2>Les branches</h2>${tuiles()}</section>`;
     poser(h);
     majRecherche();
@@ -13335,6 +13543,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         ? `<div class="actions"><button class="btn-2" data-a="point" data-b="${b.id}">Refaire le point (dernier : ${dateCourte(fait)})</button></div>`
         : `<div class="point"><b>${b.point.titre}</b><p>${b.point.texte} ${pl(pointFile(b).length, 'question')}, à ton rythme : tu peux t'arrêter en route, ce qui est fait reste enregistré.</p><button class="btn" data-a="point" data-b="${b.id}">Commencer</button></div>`;
     }
+    const tb = testsDe(b.id);
+    if (tb.length) h += `<section><h2>Tests à blanc · ${tb.length}</h2>${tb.slice().reverse().map((x) => testHTML(x)).join('')}</section>`;
     for (const p of b.parties) {
       h += `<section><h2>${p.titre}</h2>${p.note ? `<p class="note">${p.note}</p>` : ''}<ol class="sentier">`;
       for (const c of p.chapitres) {
@@ -13346,6 +13556,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       }
       h += `</ol></section>`;
     }
+    const fb = fichesDe(b.id);
+    if (fb.length) h += `<section><h2>Les fiches de ton enseignant · ${fb.length}</h2>${fb.slice().reverse().map((d) => ficheHTML(d, false, true)).join('')}</section>`;
     poser(h);
   }
   function leconHTML(lecon) {
@@ -13624,6 +13836,16 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         'Exercice par exercice, ces 7 derniers jours :',
         ...ex.map((x) => `- ${x.b.nom}, ${x.c.titre} : ${x.quoi} (${x.ou}) : ${[x.corr.length ? 'fait et corrigé ' + P.plages(x.U, x.corr) : '', x.fait.length ? 'fait, pas encore corrigé ' + P.plages(x.U, x.fait) : ''].filter(Boolean).join(' ; ')}.`)
       );
+    const TT = (CL.tests || []).filter((x) => P.etatTest(x.id).o);
+    if (TT.length)
+      L.push(
+        '',
+        'Tests à blanc :',
+        ...TT.map((x) => {
+          const e = P.etatTest(x.id);
+          return `- ${BR[x.branche].nom}, ${x.titre} : ${e.f ? 'terminé le ' + dateCourte(e.f) : 'commencé le ' + dateCourte(e.o) + ', pas encore terminé'}${repTest(x.id) ? ' (réponses écrites dans l\'appli)' : ''}.`;
+        })
+      );
     const nr = P.nbReponses();
     if (nr) L.push('', `Réponses écrites dans l'appli pour ${pl(nr, 'exercice du manuel', 'exercices du manuel')} (sous « Dans tes manuels », dans chaque chapitre).`);
     const ns = P.nbSurPage();
@@ -13636,10 +13858,10 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
      Envoyer : la feuille de partage du téléphone (WhatsApp, SMS, mail) quand la page est ouverte seule, sinon une copie.
      Les fiches de réponse sont écrites dans fiches.js (CL.prof), avec pour: le numéro court de sa question. */
   let qMsg = '';
-  function ficheHTML(d, dansChap) {
+  function ficheHTML(d, dansChap, sousBranche) {
     const ch = d.chap && CHAP[d.chap],
       nouv = !P.presentation && !P.ficheLue(d),
-      sous = [d.pour ? 'Réponse à ta question' : 'De ton enseignant', d.date, !dansChap && ch ? ch.b.nom + ' · ' + ch.c.titre : ''].filter(Boolean).join(' · ');
+      sous = [d.pour ? 'Réponse à ta question' : 'De ton enseignant', d.date, !dansChap && ch ? (sousBranche ? '' : ch.b.nom + ' · ') + ch.c.titre : ''].filter(Boolean).join(' · ');
     return (
       `<details class="lecon prof" data-fiche="${echap(P.cleFiche(d))}"><summary><span>${nouv ? '<span class="etiq e-nouv f-nouv">Nouvelle</span>' : ''}${d.titre}<small>${sous}</small></span></summary><div class="lecon-corps">` +
       (d.question ? `<div class="fiche-q"><small>Ta question</small>${CL.ecr.rendu(d.question)}</div>` : '') +
@@ -13663,8 +13885,10 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     );
   }
   const nonEnvoyees = () => P.E.notes.filter((n) => !n.env);
+  /* les fiches d'une branche (par le chapitre), dans l'ordre où elles ont été écrites ; null : celles qui ne vont dans aucun chapitre */
+  const fichesDe = (bid) => (CL.fichesProf || []).filter((d) => (bid ? d.chap && CHAP[d.chap] && CHAP[d.chap].b.id === bid : !d.chap || !CHAP[d.chap]));
   function vueQuestions() {
-    const F = (CL.fichesProf || []).slice().reverse();
+    const F = CL.fichesProf || [];
     let h = `<header><h1>Questions</h1><p class="chapeau">${
       P.presentation ? 'Les fiches écrites par ton enseignant, de la plus récente à la plus ancienne.' : "Une question entre deux séances ? Écris-la ici, puis envoie-la à ton enseignant. Il te répondra par une fiche, qui arrivera en bas de cette page."
     }</p></header>`;
@@ -13683,8 +13907,62 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
           `<div id="zone-vider"><button class="lien-b" data-a="notes-vider">Tout retirer après la séance</button></div>`;
       h += `</section>`;
     }
-    h += `<section><h2>Les fiches de ton enseignant</h2>${F.length ? F.map((d) => ficheHTML(d)).join('') : `<div class="bloc"><p style="margin:0">Pas encore de fiche : elles arriveront ici.</p></div>`}</section>`;
+    /* rangées par branche, la plus récente en haut de chaque branche */
+    const groupes = CL.branches.map((b) => [b, fichesDe(b.id)]).concat([[{ nom: 'Autres' }, fichesDe(null)]]).filter(([, l]) => l.length);
+    h += `<section><h2>Les fiches de ton enseignant</h2>${
+      F.length
+        ? groupes.map(([b, l]) => `<h3 class="f-groupe">${b.nom}<small>${pl(l.length, 'fiche')}${P.presentation ? '' : ((n) => (n ? ' · ' + pl(n, 'nouvelle') : ''))(P.fichesNouvelles().filter((d) => l.includes(d)).length)}</small></h3>` + l.slice().reverse().map((d) => ficheHTML(d, false, !!b.id)).join('')).join('')
+        : `<div class="bloc"><p style="margin:0">Pas encore de fiche : elles arriveront ici.</p></div>`
+    }</section>`;
+    if ((CL.tests || []).length) h += `<section><h2>Tests à blanc</h2><div class="liste">${ligneTests()}</div></section>`;
     qMsg = '';
+    poser(h);
+  }
+  /* ---------- tests à blanc (tests.js) : par branche, le test à faire sur les pages, puis le corrigé et la marche à suivre ----------
+     Le corrigé et la marche à suivre s'ouvrent une fois qu'elle a touché « J'ai terminé le test » (tout est ouvert en présentation). */
+  const testsDe = (bid) => (CL.tests || []).filter((x) => x.branche === bid);
+  const repTest = (id) => !!P.reponse('te', id) || Object.keys(P.E.surp || {}).some((k) => k.startsWith('te|' + id + '|'));
+  function ligneTests() {
+    const T = CL.tests || [],
+      nv = P.presentation ? [] : P.testsNouveaux(),
+      noms = CL.branches.filter((b) => testsDe(b.id).length).map((b) => b.nom.toLowerCase());
+    return `<a class="ligne" href="#tests"><span class="glyphe te-g" aria-hidden="true">TE</span><span class="l-corps"><b>${pl(T.length, 'test à blanc', 'tests à blanc')}</b><small>${noms.join(', ').replace(/^./, (c) => c.toUpperCase())}${nv.length ? ` · ${pl(nv.length, 'nouveau', 'nouveaux')}` : ''}</small></span>${nv.length ? '<span class="etiq e-nouv">Nouveau</span>' : '<span class="chev" aria-hidden="true">›</span>'}</a>`;
+  }
+  const DOCS_TE = [
+    ['c', 'Corrigé et barème', 'Les réponses, les points et l’échelle de notes'],
+    ['m', 'Marche à suivre', 'Exercice par exercice : comment s’y prendre, et pourquoi'],
+  ];
+  function testHTML(x, avecBranche) {
+    const e = P.etatTest(x.id),
+      libre = P.presentation || !!e.f,
+      pdf = (CL.testsPdf || {})[x.id] || {},
+      ch = x.chap && CHAP[x.chap],
+      sous = [avecBranche && BR[x.branche] ? BR[x.branche].nom : '', ch ? ch.c.titre : '', x.date].filter(Boolean).join(' · ');
+    let h = `<div class="te-carte" id="te-${x.id}"><div class="te-tete"><span class="l-corps"><b>${x.titre}</b><small>${sous}</small></span>${
+      P.presentation ? '' : e.f ? `<span class="etiq e-nouv">Terminé le ${dateCourte(e.f)}</span>` : e.o ? '<span class="etiq e-cons">Commencé</span>' : '<span class="etiq e-nouv">Nouveau</span>'
+    }</div>`;
+    h += `<p class="te-info"><span>${x.duree} minutes</span><span>${x.points} points</span>${pdf.e ? `<span>${pl(pdf.e[1], 'page')}</span>` : ''}</p>`;
+    if (x.texte) h += `<p class="te-texte">${x.texte}</p>`;
+    if (x.objectifs && x.objectifs.length) h += `<details class="te-obj"><summary>Ce que le test vérifie</summary><ul>${x.objectifs.map((o) => `<li>${o}</li>`).join('')}</ul></details>`;
+    h += `<div class="actions"><button class="btn" data-a="te-ouvrir" data-te="${x.id}" data-doc="e">${P.presentation ? 'Ouvrir le test' : e.f ? 'Revoir mes réponses' : e.o ? 'Reprendre le test' : 'Commencer le test'}</button>${!P.presentation && !e.f ? `<button class="btn-2" data-a="te-fini" data-te="${x.id}">J'ai terminé</button>` : ''}</div>`;
+    if (!P.presentation && !e.f) h += `<p class="petit te-aide">Comme en classe : ${x.duree} minutes, sans tes cours. Écris tes réponses sur les pages (bouton « Écrire ») ou dans « Mes réponses ». Quand tu as fini, touche « J'ai terminé » : le corrigé s'ouvre.${repTest(x.id) ? ' Tes réponses sont enregistrées.' : ''}</p>`;
+    const docs = DOCS_TE.filter(([d]) => pdf[d]);
+    if (docs.length)
+      h += `<div class="liste te-docs">${docs
+        .map(([d, nom, txt]) =>
+          libre
+            ? `<button class="ligne" data-a="te-ouvrir" data-te="${x.id}" data-doc="${d}"><span class="l-corps"><b>${nom}</b><small>${txt}</small></span><span class="chev" aria-hidden="true">›</span></button>`
+            : `<div class="ligne ferme"><span class="l-corps"><b>${nom}</b><small>S'ouvre quand tu as terminé le test</small></span><span class="etiq e-ferme">Après le test</span></div>`
+        )
+        .join('')}</div>`;
+    if (!P.presentation && e.f) h += `<p class="petit" style="margin:6px 0 0"><button class="lien-b te-annuler" data-a="te-pas-fini" data-te="${x.id}">Je ne l'avais pas terminé</button></p>`;
+    return h + `</div>`;
+  }
+  function vueTests() {
+    const bs = CL.branches.filter((b) => testsDe(b.id).length);
+    let h = `<a class="retour-lien" href="#branches">‹ Parcours</a><header><h1>Tests à blanc</h1><p class="chapeau">Des tests comme en classe, pour t'entraîner avant le vrai. Fais-les en temps limité, sans tes cours, puis corrige-toi : le corrigé donne les points, la marche à suivre explique chaque exercice.</p></header>`;
+    if (!bs.length) h += `<div class="bloc"><p style="margin:0">Pas encore de test : ils arriveront ici, rangés par branche.</p></div>`;
+    for (const b of bs) h += `<section><h2>${b.nom} · ${testsDe(b.id).length}</h2>${testsDe(b.id).slice().reverse().map((x) => testHTML(x)).join('')}</section>`;
     poser(h);
   }
   /* la pastille de l'onglet Questions : une fiche pas encore ouverte */
@@ -13820,6 +14098,9 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     } else if (h === 'questions' || h === 'a-voir') {
       vueQuestions();
       onglet = 'questions';
+    } else if (h === 'tests') {
+      vueTests();
+      onglet = 'branches';
     } else vueAccueil();
     $$('#barre a').forEach((a) => (a.dataset.n === onglet ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     majPastille();
@@ -14414,6 +14695,26 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
           }
         );
       else copier();
+    } else if (a === 'te-ouvrir' || a === 'te-fini' || a === 'te-pas-fini') {
+      /* un test à blanc : l'ouvrir (la première fois, il n'est plus « nouveau »), le marquer terminé, ou revenir en arrière */
+      const id = el.dataset.te,
+        y = window.scrollY;
+      let change = false;
+      if (!P.presentation) {
+        if (a === 'te-ouvrir' && el.dataset.doc === 'e') change = P.marquerTest(id, 'o');
+        else if (a === 'te-fini') change = P.marquerTest(id, 'o') | P.marquerTest(id, 'f');
+        else if (a === 'te-pas-fini') change = P.marquerTest(id, 'f', false);
+      }
+      if (change) {
+        P.sauver();
+        route();
+        window.scrollTo(0, y);
+        if (a === 'te-fini') {
+          const c = $('#te-' + id + ' .te-docs');
+          if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }
+      if (a === 'te-ouvrir' && CL.lecteur) CL.lecteur.ouvrirTest(id, el.dataset.doc);
     } else if (a === 'fiche-ouvrir') {
       const d = $$('details[data-fiche]').find((x) => x.dataset.fiche === el.dataset.f);
       if (d) {
@@ -14652,6 +14953,14 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     else if (S.etat === 'r' || S.etat === 'intro') suivante();
   });
 
+  /* en fermant un test à blanc : la carte dessous dit maintenant « Commencé » et que ses réponses sont enregistrées */
+  document.addEventListener('cl-test', () => {
+    const h = location.hash.replace(/^#/, '');
+    if (h !== 'tests' && !BR[h]) return;
+    const y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
+  });
   /* la visionneuse écrit aussi dans « Mes réponses » : remettre à jour la ligne du chapitre ouvert dessous */
   document.addEventListener('cl-reponse', (ev) => {
     const { cid, k } = ev.detail || {};
@@ -14781,28 +15090,63 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     if (ch) ch.focus();
   }
 
-  async function ouvrir(cid, k, type) {
-    const { c } = CL.P.CHAP[cid],
-      [ou, quoi] = c.faire[k],
-      info = CL.pages && CL.pages[cid + '|' + ou];
-    if (!info) return;
-    const id = type === 'c' ? info[2] : info[0];
-    if (!id) return;
+  /* ce qu'on ouvre : une ligne « Dans tes manuels » { cid, k, type } (type 'c' = son corrigé),
+     ou un test à blanc { te, doc } (doc : 'e' le test, 'c' le corrigé et le barème, 'm' la marche à suivre ; fichiers dans t/) */
+  const NOMS_TE = { e: 'Test à blanc', c: 'Corrigé et barème', m: 'Marche à suivre' };
+  function infos(a) {
+    if (a.te) {
+      const t = (CL.tests || []).find((x) => x.id === a.te),
+        f = t && CL.testsPdf && CL.testsPdf[t.id] && CL.testsPdf[t.id][a.doc];
+      if (!f) return null;
+      return {
+        id: f[0],
+        dossier: 't/',
+        titre: NOMS_TE[a.doc] + ' : ' + t.titre,
+        sous: a.doc === 'e' ? `${t.duree} min · ${t.points} points · écris tes réponses sur les pages` : 'à lire une fois le test terminé',
+        annotable: a.doc === 'e',
+        cles: (n) => Array.from({ length: n }, (_, i) => 'te|' + t.id + '|' + (i + 1)),
+        rep: ['te', t.id],
+        quoi: t.titre,
+      };
+    }
+    const { c, b } = CL.P.CHAP[a.cid],
+      [ou, quoi] = c.faire[a.k],
+      info = CL.pages && CL.pages[a.cid + '|' + ou],
+      id = info && (a.type === 'c' ? info[2] : info[0]);
+    if (!id) return null;
+    return {
+      id,
+      dossier: 'p/',
+      titre: (a.type === 'c' ? 'Corrigé : ' : '') + quoi.replace(/<[^>]+>/g, ''),
+      sous: ou + (a.type === 'c' ? ' · fais l’exercice avant de regarder' : ''),
+      annotable: a.type !== 'c',
+      cles: (n) => clesPages(b.id, ou, n),
+      rep: [c.id, ou],
+      quoi: quoi.replace(/<[^>]+>/g, ''),
+    };
+  }
+  const ouvrir = (cid, k, type) => lancer({ cid, k, type });
+  const ouvrirTest = (te, doc) => lancer({ te, doc });
+  async function lancer(a) {
+    const inf = infos(a);
+    if (!inf) return;
+    const id = inf.id;
     const el = cadre();
     if (el.hidden) {
       retourFocus = document.activeElement;
       el.hidden = false;
       document.documentElement.classList.add('lc-ouvert');
     }
-    $('#lc-titre').textContent = (type === 'c' ? 'Corrigé : ' : '') + quoi.replace(/<[^>]+>/g, '');
-    $('#lc-sous').textContent = ou + (type === 'c' ? ' · fais l’exercice avant de regarder' : '');
-    /* on écrit sur les pages à faire, pas sur le corrigé */
+    $('#lc-titre').textContent = inf.titre;
+    $('#lc-sous').textContent = inf.sous;
+    /* on écrit sur les pages à faire, pas sur le corrigé ; Claude ne voit que les pages des manuels */
     fermerChamp();
     hist = [];
-    $('[data-a="lc-annoter"]').hidden = type === 'c';
-    if (type === 'c') outilsOuverts = false;
+    $('[data-a="lc-annoter"]').hidden = !inf.annotable;
+    $('[data-a="ia"][data-ctx="v"]').hidden = !!a.te;
+    if (!inf.annotable) outilsOuverts = false;
     majOutils();
-    attente = { cid, k, type };
+    attente = a;
     if (!$('#lc-rep').hidden) panneau(true);
     if (!mdp) return demanderCode();
     message('<p>Ouverture des pages…</p>');
@@ -14813,7 +15157,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     try {
       [lib, data] = await Promise.all([
         chargerPdfjs(),
-        fetch('p/' + id + '.pdf').then((r) => {
+        fetch(inf.dossier + id + '.pdf').then((r) => {
           if (!r.ok) throw new Error(r.status === 404 ? 'absent' : 'pdf');
           return r.arrayBuffer();
         }),
@@ -14847,8 +15191,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     if (!ouvert || ouvert.demande !== demande) return doc.destroy();
     ouvert.doc = doc;
     ouvert.id = id;
-    ouvert.annotable = type !== 'c';
-    ouvert.cles = clesPages(CL.P.CHAP[cid].b.id, ou, doc.numPages);
+    ouvert.annotable = inf.annotable;
+    ouvert.cles = inf.cles(doc.numPages);
     await poserPages();
   }
 
@@ -15290,23 +15634,21 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     z.hidden = !ouvrir;
     b.setAttribute('aria-pressed', ouvrir);
     $('#lecteur').classList.toggle('avec-rep', ouvrir);
-    if (!ouvrir || !attente) return (z.innerHTML = '');
-    const { c } = CL.P.CHAP[attente.cid],
-      [ou, quoi] = c.faire[attente.k],
-      txt = CL.P.reponse(c.id, ou);
+    const inf = ouvrir && attente && infos(attente);
+    if (!inf) return (z.innerHTML = '');
+    const txt = CL.P.reponse(inf.rep[0], inf.rep[1]);
     z.innerHTML =
-      `<div class="lc-rep-tete"><label class="tb-lab" for="lc-rep-t">Mes réponses</label><small>${CL.ecr.esc(quoi.replace(/<[^>]+>/g, ''))}</small></div>${CL.ecr.barre('lc-rep-t')}` +
+      `<div class="lc-rep-tete"><label class="tb-lab" for="lc-rep-t">Mes réponses</label><small>${CL.ecr.esc(inf.quoi)}</small></div>${CL.ecr.barre('lc-rep-t')}` +
       `<textarea id="lc-rep-t" class="rep-lc" rows="6" spellcheck="false" autocapitalize="off" placeholder="Numéro de l'exercice, puis ta réponse.">${CL.ecr.esc(txt)}</textarea>` +
       `<div class="ec ec-apercu" id="lc-rep-ap"${CL.ecr.mis(txt) ? '' : ' hidden'}>${CL.ecr.rendu(txt)}</div><p class="petit" style="margin:6px 0 0">Enregistré au fur et à mesure.</p>`;
   }
   let minuteurRep = null;
   document.addEventListener('input', (ev) => {
-    if (ev.target.id !== 'lc-rep-t' || !attente) return;
-    const { c } = CL.P.CHAP[attente.cid],
-      ou = c.faire[attente.k][0],
-      v = ev.target.value,
+    const inf = ev.target.id === 'lc-rep-t' && attente && infos(attente);
+    if (!inf) return;
+    const v = ev.target.value,
       ap = $('#lc-rep-ap');
-    CL.P.ecrireReponse(c.id, ou, v);
+    CL.P.ecrireReponse(inf.rep[0], inf.rep[1], v);
     ap.hidden = !CL.ecr.mis(v);
     if (!ap.hidden) ap.innerHTML = CL.ecr.rendu(v);
     clearTimeout(minuteurRep);
@@ -15314,7 +15656,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       minuteurRep = null;
       CL.P.sauver();
     }, 400);
-    document.dispatchEvent(new CustomEvent('cl-reponse', { detail: { cid: c.id, k: attente.k } }));
+    if (attente.cid) document.dispatchEvent(new CustomEvent('cl-reponse', { detail: { cid: attente.cid, k: attente.k } }));
   });
 
   function fermer() {
@@ -15330,7 +15672,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       minuteurRep = null;
       CL.P.sauver();
     }
-    if (attente) document.dispatchEvent(new CustomEvent('cl-reponse', { detail: { cid: attente.cid, k: attente.k } }));
+    if (attente && attente.cid) document.dispatchEvent(new CustomEvent('cl-reponse', { detail: { cid: attente.cid, k: attente.k } }));
+    const test = attente && attente.te;
     attente = null;
     const el = $('#lecteur');
     if (el) {
@@ -15339,7 +15682,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       panneau(false);
     }
     document.documentElement.classList.remove('lc-ouvert');
-    if (retourFocus && retourFocus.focus) retourFocus.focus();
+    if (test) document.dispatchEvent(new CustomEvent('cl-test', { detail: { te: test } }));
+    if (retourFocus && retourFocus.focus && retourFocus.isConnected) retourFocus.focus();
   }
 
   document.addEventListener('click', (ev) => {
@@ -15347,6 +15691,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     if (!el) return;
     const a = el.dataset.a;
     if (a === 'lc-ouvrir') ouvrir(el.dataset.c, +el.dataset.k, el.dataset.t);
+    else if (a === 'lc-test') ouvrirTest(el.dataset.te, el.dataset.doc);
     else if (a === 'lc-fermer') fermer();
     else if (a === 'lc-zoom') zoomer(+el.dataset.z);
     else if (a === 'lc-rep') {
@@ -15354,7 +15699,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       panneau(ouvrir);
       if (ouvrir && window.matchMedia('(hover: hover)').matches) $('#lc-rep-t').focus({ preventScroll: true });
     }
-    else if (a === 'lc-reessayer' && attente) ouvrir(attente.cid, attente.k, attente.type);
+    else if (a === 'lc-reessayer' && attente) lancer(attente);
     /* écrire sur la page */
     else if (a === 'lc-annoter') {
       fermerChamp();
@@ -15406,7 +15751,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       return;
     }
     garder(m);
-    if (attente) ouvrir(attente.cid, attente.k, attente.type);
+    if (attente) lancer(attente);
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape' || !$('#lecteur') || $('#lecteur').hidden) return;
@@ -15419,7 +15764,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   });
 
   /* deverrouiller, garder et cle servent aussi aux audios et aux vidéos (ecoute.js) */
-  CL.lecteur = { ouvrir, fermer, composer, deverrouiller, garder, cle: () => mdp, aCode: () => !!mdp, contexte: () => attente && { cid: attente.cid, k: attente.k, type: attente.type } };
+  CL.lecteur = { ouvrir, ouvrirTest, fermer, composer, deverrouiller, garder, cle: () => mdp, aCode: () => !!mdp, contexte: () => attente && attente.cid && { cid: attente.cid, k: attente.k, type: attente.type } };
 })();
 </script>
 <script>/* ia.js */
