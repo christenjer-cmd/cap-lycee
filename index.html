@@ -847,11 +847,68 @@ html.pres .balise::after{display:none}
 .fc-bilan{text-align:center;padding:24px 18px}
 .fc-bilan h1{font-size:26px;margin:0 0 8px}
 .fc-bilan .actions{justify-content:center}
+/* ---------- styles à choisir (decor.js) : un décor en silhouette derrière tout, discret pour que le texte reste lisible ---------- */
+#deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#app,#serie{position:relative;z-index:1}
+#deco .d1,#deco .d2,.st-scene .d1,.st-scene .d2{position:absolute;left:0;right:0;bottom:0;display:block;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-size:auto 100%;mask-size:auto 100%}
+#deco .d1{height:min(32vh,250px);background:var(--d1)}
+#deco .d2{height:min(24vh,185px);background:var(--d2)}
+#deco .parts{position:absolute;inset:0}
+#deco .parts i{position:absolute;display:block;background:var(--pt)}
+.p-petales i{width:10px;height:7px;border-radius:70% 0 70% 0;opacity:.85;animation:d-chute var(--dur) linear var(--del) infinite}
+.p-neige i{width:7px;height:7px;border-radius:50%;opacity:.9;animation:d-chute var(--dur) linear var(--del) infinite}
+.p-etoiles i{width:3px;height:3px;border-radius:50%;transform:scale(var(--t));animation:d-scint calc(var(--dur) / 3) ease-in-out var(--del) infinite}
+.p-pixels i{width:5px;height:5px;animation:d-scint calc(var(--dur) / 3) steps(2) var(--del) infinite}
+@keyframes d-chute{from{transform:translate3d(0,-6vh,0) rotate(0)}to{transform:translate3d(var(--dx),108vh,0) rotate(320deg)}}
+@keyframes d-scint{0%,100%{opacity:.15}50%{opacity:.85}}
+.st-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.st-carte{position:relative;display:flex;flex-direction:column;padding:0;border:2px solid var(--trait);border-radius:var(--r-carte);background:var(--feuille);color:var(--encre);text-align:left;cursor:pointer;overflow:hidden;min-width:0}
+.st-carte[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-doux)}
+.st-scene{position:relative;display:block;height:88px;background:var(--papier);overflow:hidden}
+.st-scene .d1{height:72px;background:var(--d1)}
+.st-scene .d2{height:54px;background:var(--d2)}
+.st-bouton{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:var(--r-petit);background:var(--accent);color:var(--sur-accent);font:700 13px/1 var(--f-titre)}
+.st-nom{display:flex;flex-direction:column;gap:2px;padding:9px 12px 11px}
+.st-nom b{font:700 16px/1.2 var(--f-titre)}
+.st-nom small{font-size:12.5px;line-height:1.3;color:var(--encre-2)}
+.st-coche{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--sur-accent);font-weight:800;font-size:15px}
+.ligne.st-ligne .st-mini{flex:none;width:44px;height:44px;border-radius:12px;position:relative;overflow:hidden;background:var(--papier);border:1px solid var(--trait)}
+.st-mini .d1,.st-mini .d2{position:absolute;left:0;right:0;bottom:0;display:block;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-size:auto 100%;mask-size:auto 100%}
+.st-mini .d1,.st-mini .d2{-webkit-mask-position:right bottom;mask-position:right bottom}
+.st-mini .d1{height:34px;background:var(--d1)} .st-mini .d2{height:26px;background:var(--d2)}
+.st-mini b{position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:4px;background:var(--accent)}
+
+/* ---------- les points en jeu, avant de répondre ; « Presque ! » ---------- */
+.mise{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:4px 10px;border-radius:99px;background:var(--or-fond);color:var(--or);font:800 13px/1 var(--f-titre);font-variant-numeric:tabular-nums}
+.mise svg{width:14px;height:14px}
+.mise s{opacity:.6;font-weight:600}
+.champ-t.presque{border-color:var(--vu);background:var(--vu-fond)}
+.q-aide.presque{color:var(--vu)}
+
+/* ---------- la fin de série fêtée ---------- */
+.fin-haut.fete .anneau{animation:fete-pop .6s ease-out}
+@keyframes fete-pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:none}}
+.niv-fin{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 16px;border-radius:var(--r-carte);background:var(--feuille);border:1px solid var(--trait)}
+.niv-fin .l-corps{flex:1;min-width:0}
+.niv-fin b{font:700 17px/1.2 var(--f-titre)}
+.niv-fin .jauge i{background:var(--or);transition:width 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+.niv-fin.monte{background:var(--or-fond);border:1.5px solid var(--or)}
+.niv-fin.monte .losange{animation:los-pop .7s ease-out .3s both}
+@keyframes los-pop{0%{transform:rotate(45deg) scale(.5)}60%{transform:rotate(45deg) scale(1.15)}100%{transform:rotate(45deg)}}
+.t-nouveau.t-jour{background:var(--flamme-fond);border-color:var(--flamme)}
+.t-nouveau.t-jour .t-ic{color:var(--flamme)}
+.t-nouveau .t-ic{flex:none;width:46px;height:46px;margin:8px;display:grid;place-items:center;color:var(--or)}
+.t-nouveau .t-ic svg{width:38px;height:38px}
+.confettis.beaucoup i{width:8px;height:8px}
+html.pres .mise,html.pres .niv-fin{display:none!important}
 @media (prefers-reduced-motion: reduce){
   .fc-carte.tourne{animation:none}
   .cv-bat path{animation:none}
   .secoue,.combo.pop,.retour.ok{animation:none}
   .xp-pop,.confettis{display:none}
+  #deco .parts i,.fin-haut.fete .anneau,.niv-fin.monte .losange{animation:none}
+  .p-petales,.p-neige{display:none}
+  .niv-fin .jauge i{transition:none}
   .a-plein,.s-cases i,.btn,.btn-2,.btn-clair,.choix-b{transition:none}
 }
 </style>
@@ -1361,6 +1418,23 @@ html.pres .balise::after{display:none}
       .replace(/\s+/g, ' ')
       .trim();
 
+  /* une seule faute de frappe : une lettre en trop, en moins ou changée, ou deux lettres voisines inversées */
+  function uneFaute(a, b) {
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0,
+      ja = a.length - 1,
+      jb = b.length - 1;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    while (ja >= i && jb >= i && a[ja] === b[jb]) {
+      ja--;
+      jb--;
+    }
+    const ra = ja - i + 1,
+      rb = jb - i + 1;
+    return (ra <= 1 && rb <= 1) || (ra === 2 && rb === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]);
+  }
+  CL.uneFaute = uneFaute;
+
   CL.verifier = function (q, saisies) {
     if (q.type === 'qcm') {
       if (saisies[0] === null || saisies[0] === undefined) return { incomplet: true };
@@ -1370,7 +1444,10 @@ html.pres .balise::after{display:none}
       if (saisies.some((s) => !String(s).trim())) return { incomplet: true };
       const cmp = q.langue === 'de' ? normDE : q.langue === 'en' ? normEN : q.souple ? normSouple : norm;
       const details = q.champs.map((c, i) => c.rep.split('|').some((a) => cmp(a) === cmp(saisies[i])));
-      return { ok: details.every(Boolean), details };
+      const ok = details.every(Boolean);
+      /* « presque » : chaque ligne fausse n'a qu'une faute de frappe sur un mot d'au moins 4 lettres ; l'appli laisse alors corriger une fois */
+      const presque = !ok && details.every((d, i) => d || q.champs[i].rep.split('|').some((a) => cmp(a).length >= 4 && uneFaute(cmp(a), cmp(saisies[i]))));
+      return presque ? { ok, details, presque } : { ok, details };
     }
     const vals = saisies.map((s) => lire(s) || lireExpr(s));
     if (vals.some((v) => !v)) return saisies.every((s) => String(s == null ? '' : s).trim()) ? { incomplet: true, illisible: true } : { incomplet: true };
@@ -11387,7 +11464,7 @@ CL.enClasse = [
      lus : les fiches de l'enseignant qu'elle a ouvertes ; qbr : le brouillon de sa question, dans l'onglet Questions ;
      fc : ses cartes, fc[id] = [boîte, jour où la carte revient] ; mc : les cartes qu'elle a écrites (cartes.js) ;
      te : les tests à blanc, te[id] = { o: jour de la première ouverture, f: jour où elle l'a terminé } (tests.js) */
-  const vide = () => ({ v: 1, sav: {}, jours: {}, point: {}, theme: 'auto', cree: jour(), xp: 0, troph: {}, obj: 12, rec: 0, c: {}, man: {}, repos: {}, classe: {}, notes: [], sauv: null, rep: {}, surp: {}, ex: {}, exj: {}, lus: {}, qbr: null, fc: {}, mc: [], te: {} });
+  const vide = () => ({ v: 1, sav: {}, jours: {}, point: {}, theme: 'auto', cree: jour(), xp: 0, troph: {}, obj: 12, rec: 0, recQ: 0, recPts: 0, c: {}, man: {}, repos: {}, classe: {}, notes: [], sauv: null, rep: {}, surp: {}, ex: {}, exj: {}, lus: {}, qbr: null, fc: {}, mc: [], te: {} });
   const valide = (o) => !!(o && o.v === 1 && o.sav && o.jours);
   /* les questions faites, et tout ce qu'il y aurait à perdre (questions, notes, réponses, pages cochées, points faits) */
   const questions = (o) => Object.values((o && o.sav) || {}).reduce((a, f) => a + ((f && f.n) || 0), 0);
@@ -11667,7 +11744,22 @@ CL.enClasse = [
     });
 
   /* ---------- enregistrer une réponse ---------- */
-  function noter(sid, ok, passe, ms) {
+  /* les records : le plus de bonnes réponses de suite, le plus de points en une série ; rend ceux qui viennent d'être battus
+     (celui des points seulement s'il y en avait déjà un : la toute première série n'est pas un record) */
+  function records(suite, pts) {
+    const r = [];
+    if (suite >= 3 && suite > (E.recQ || 0)) {
+      r.push({ type: 'suite', n: suite, avant: E.recQ || 0 });
+      E.recQ = suite;
+    }
+    if (pts > (E.recPts || 0)) {
+      if (E.recPts) r.push({ type: 'pts', n: pts, avant: E.recPts });
+      E.recPts = pts;
+    }
+    return r;
+  }
+  /* gain : les points d'une réponse juste quand l'appli les fixe (selon la question, moitié après de l'aide) ; sinon les points habituels */
+  function noter(sid, ok, passe, ms, gain) {
     const f = fiche(sid),
       auj = jour(),
       j = jourRec(),
@@ -11681,7 +11773,7 @@ CL.enClasse = [
     j.q++;
     if (ok) j.ok++;
     j.ms += Math.min(ms, 180000);
-    let xp = gagner(ok ? XP.juste : passe ? XP.passe : XP.faux),
+    let xp = gagner(gain > 0 ? gain : ok ? XP.juste : passe ? XP.passe : XP.faux),
       objectif = false;
     if (avant < E.obj && j.q >= E.obj) {
       xp += gagner(XP.objectif);
@@ -12116,7 +12208,7 @@ CL.enClasse = [
       E = charger();
     },
     jour, plus, ecart, sauver, fiche, niv, reussir, echouer, echeance, aRevoir, aRetravailler, etatChap, ici,
-    gagner, niveau, serieJours, semaine, noter, compter, nouveauxTrophees, seance, premierNouveau, total, nbNiv,
+    gagner, niveau, serieJours, semaine, noter, records, compter, nouveauxTrophees, seance, premierNouveau, total, nbNiv,
     faitManuel, basculerManuel, manuelChap, manuelBranche, nbManuel, manuelRecents,
     unites, toutesUnites, etatEx, exLigne, basculerEx, exRecents, plages, cleFiche, ficheLue, lireFiche, fichesNouvelles, etatTest, marquerTest, testsNouveaux,
     REPOS_SEMAINE, repos, reposPossible, basculerRepos, derniersJours,
@@ -13206,6 +13298,209 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   Object.assign(CL.fc, { vue, lien, stop: () => (J = null) });
 })();
 </script>
+<script>/* decor.js */
+'use strict';
+/* Cap Lycée — les styles à choisir : des couleurs et un décor (paysage en silhouette, et parfois des pétales, de la neige ou des étoiles).
+   Le style est une préférence de l'appareil (comme la taille du mode présentation), pas une partie de la progression :
+   il n'entre ni dans le code de sauvegarde ni dans le mode présentation.
+   Chaque style a ses couleurs en clair et en sombre ; « Apparence » (clair, sombre, comme l'appareil) continue de choisir entre les deux.
+   Le décor reste discret, juste un peu plus foncé (ou plus clair) que le fond, pour que le texte se lise toujours aussi bien.
+   Chargé avant app.js ; testable hors du navigateur (sans document, il ne pose rien). */
+(function () {
+  const CLE = 'cap-lycee-style';
+  const DOC = typeof document !== 'undefined';
+
+  /* couleurs : fond (papier), feuille, traits, accent… ; d1 et d2 = les deux plans du décor, pt = les particules */
+  const STYLES = [
+    {
+      id: 'classique', nom: 'Classique', txt: 'Le papier et l’encre bleue',
+      /* les couleurs de base de la page (page.html), pour que sa carte d'aperçu les montre même quand un autre style est posé */
+      clair: { papier: '#f2f4f9', feuille: '#ffffff', trait: '#d3d9ea', grille: '#e4e9f6', accent: '#2742c4', fonce: '#1a2f95', doux: '#e5eafb', sur: '#ffffff', d1: 'transparent', d2: 'transparent', pt: 'transparent' },
+      sombre: { papier: '#141d1b', feuille: '#1c2825', trait: '#33433d', grille: '#25332f', accent: '#a9c0ff', fonce: '#7e98e6', doux: '#26324f', sur: '#0f1836', d1: 'transparent', d2: 'transparent', pt: 'transparent' },
+    },
+    {
+      id: 'sakura', nom: 'Sakura', txt: 'Cerisiers en fleurs', parts: 'petales',
+      clair: { papier: '#fbf1f5', trait: '#ecd3dd', grille: '#f6e5ec', accent: '#c2336b', fonce: '#94204f', doux: '#f9dde8', sur: '#ffffff', d1: '#f4dde7', d2: '#ecc9d8', pt: '#ee9fbd' },
+      sombre: { papier: '#1c1420', feuille: '#261b2a', trait: '#46304b', grille: '#30223a', accent: '#ff9cc2', fonce: '#e778a6', doux: '#46253b', sur: '#2a0f1e', d1: '#261a2b', d2: '#322236', pt: '#b0607f' },
+    },
+    {
+      id: 'pixel', nom: 'Pixel', txt: 'Jeu vidéo rétro', parts: 'pixels',
+      clair: { papier: '#eef2ff', trait: '#d4dbf5', grille: '#e3e8fb', accent: '#6b3fd4', fonce: '#4f2aa8', doux: '#e6ddff', sur: '#ffffff', d1: '#dde3fa', d2: '#cbd4f4', pt: '#9a8ae6' },
+      sombre: { papier: '#0f1226', feuille: '#171b36', trait: '#2c3262', grille: '#1e2347', accent: '#57e3ff', fonce: '#2fc3e6', doux: '#1c3550', sur: '#04131c', d1: '#191e40', d2: '#232a58', pt: '#ff5fd2' },
+    },
+    {
+      id: 'foret', nom: 'Forêt', txt: 'Pâturages et sapins',
+      clair: { papier: '#eff5ee', trait: '#cfe0d0', grille: '#e0ebe0', accent: '#2f7a45', fonce: '#1f5a31', doux: '#dcefdf', sur: '#ffffff', d1: '#dde9da', d2: '#c7dbc4', pt: '#a8c9a5' },
+      sombre: { papier: '#111b15', feuille: '#19261e', trait: '#2d4033', grille: '#203027', accent: '#8fdca4', fonce: '#6cc285', doux: '#1f3a28', sur: '#0b1f12', d1: '#17251c', d2: '#1f3226', pt: '#3e5f47' },
+    },
+    {
+      id: 'stade', nom: 'Stade', txt: 'Terrain de sport',
+      clair: { papier: '#f3f5f9', trait: '#d6dce8', grille: '#e6eaf2', accent: '#c2410c', fonce: '#9a3209', doux: '#fde3d6', sur: '#ffffff', d1: '#e1e6ef', d2: '#d0d8e6', pt: '#c5cede' },
+      sombre: { papier: '#10151f', feuille: '#18202d', trait: '#2c3647', grille: '#1d2635', accent: '#ff9b63', fonce: '#f07b3c', doux: '#3f2618', sur: '#2a1206', d1: '#171f2e', d2: '#202a3d', pt: '#34405a' },
+    },
+    {
+      id: 'espace', nom: 'Espace', txt: 'Planètes et étoiles', parts: 'etoiles',
+      clair: { papier: '#f1f0fb', trait: '#d9d5f3', grille: '#e6e3f8', accent: '#4b3fc4', fonce: '#352b99', doux: '#e3e0fb', sur: '#ffffff', d1: '#e0ddf6', d2: '#cfcaf0', pt: '#a79de4' },
+      sombre: { papier: '#0c0b1d', feuille: '#15142b', trait: '#2b2950', grille: '#1c1a3a', accent: '#b6a8ff', fonce: '#9584f5', doux: '#2a2552', sur: '#120c33', d1: '#18173a', d2: '#221f48', pt: '#fff3b0' },
+    },
+    {
+      id: 'hiver', nom: 'Hiver', txt: 'Neige, jusqu’au 6 janvier', parts: 'neige', saison: ['12-01', '01-06'],
+      clair: { papier: '#eef5fa', trait: '#d3e2ee', grille: '#e2edf5', accent: '#1f6fa8', fonce: '#155480', doux: '#dbeaf6', sur: '#ffffff', d1: '#dce9f3', d2: '#c8dcec', pt: '#9fbad3' },
+      sombre: { papier: '#0f1a24', feuille: '#162430', trait: '#2a3d4e', grille: '#1c2c3a', accent: '#8fcbff', fonce: '#6db3f0', doux: '#1d3449', sur: '#071a2a', d1: '#162636', d2: '#1f3346', pt: '#e8f3ff' },
+    },
+  ];
+  const PAR_ID = {};
+  STYLES.forEach((s) => (PAR_ID[s.id] = s));
+
+  /* ---------- le décor : deux plans en silhouette (masques SVG, teintés par les couleurs du style), 600 × 200, posés en bas ---------- */
+  const sapin = (x, y, h, w) =>
+    `M${x} ${y - h}L${x + w * 0.36} ${y - h * 0.55}H${x + w * 0.18}L${x + w * 0.5} ${y - h * 0.16}H${x + w * 0.24}L${x + w * 0.6} ${y}H${x - w * 0.6}L${x - w * 0.24} ${y - h * 0.16}H${x - w * 0.5}L${x - w * 0.18} ${y - h * 0.55}H${x - w * 0.36}Z`;
+  const ronds = (l) => l.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  const DECOR = {
+    sakura: [
+      '<path d="M0 200V150C60 130 120 120 180 132C230 142 262 118 300 72L330 40C340 31 350 31 360 40L400 86C430 115 470 128 520 126C560 124 585 132 600 140V200Z"/>',
+      '<path d="M0 200V178C80 166 160 172 240 168C320 164 420 170 600 160V200Z"/><path d="M455 172C458 150 452 128 440 110L448 106C458 120 463 134 465 146C470 130 482 118 498 110L503 116C488 126 476 140 472 172Z"/>' +
+        ronds([[430, 100, 26], [462, 84, 30], [500, 96, 28], [527, 113, 20], [410, 118, 18], [482, 114, 22]]),
+    ],
+    pixel: [
+      '<path d="M0 200V140H40V120H80V140H120V100H160V130H200V90H240V120H280V80H320V110H360V95H400V125H440V105H480V135H520V115H560V130H600V200Z"/>',
+      '<path d="M0 200V170H600V200Z"/><path d="M60 170V150H100V170ZM100 170V130H140V170Z"/><path d="M270 118H350V132H270ZM420 96H476V110H420Z"/>' +
+        '<path d="M520 170V146H528V170ZM508 146V122H516V114H532V122H540V146Z"/><path d="M300 98H308V106H300ZM320 98H328V106H320ZM440 76H448V84H440Z"/>',
+    ],
+    foret: [
+      '<path d="M0 200V120C80 100 160 96 240 108C320 120 380 96 460 92C520 89 570 100 600 108V200Z"/><circle cx="130" cy="58" r="20"/>',
+      '<path d="M0 200V176C120 168 240 174 360 170C460 167 540 172 600 168V200Z"/>' +
+        `<path d="${sapin(70, 178, 72, 42)}${sapin(108, 178, 50, 30)}${sapin(430, 172, 84, 48)}${sapin(472, 172, 60, 36)}${sapin(522, 170, 74, 42)}"/>`,
+    ],
+    stade: [
+      '<path d="M0 200V120H90V110H180V100H420V110H510V120H600V200Z"/><path d="M60 120V40H66V120ZM40 28H86V46H40ZM534 120V40H540V120ZM514 28H560V46H514Z"/>',
+      '<path d="M0 200V170H600V200Z"/><path d="M240 170V130H245V170ZM355 170V130H360V170ZM240 126H360V131H240Z"/><circle cx="462" cy="160" r="10"/>',
+    ],
+    espace: [
+      '<circle cx="470" cy="72" r="36"/><ellipse cx="470" cy="72" rx="66" ry="13" fill="none" stroke="#000" stroke-width="6" transform="rotate(-14 470 72)"/><circle cx="120" cy="52" r="15"/><circle cx="300" cy="28" r="6"/>',
+      '<path d="M0 200V160C60 150 110 158 160 154C220 149 260 162 330 156C400 150 460 158 520 152C560 148 585 152 600 154V200Z"/>' +
+        '<path d="M552 96C562 108 566 126 564 150H540C538 126 542 108 552 96ZM540 136L530 154H540ZM564 136L574 154H564Z"/>',
+    ],
+    hiver: [
+      '<path d="M0 200V130L80 70L130 110L200 40L280 120L340 80L420 140L500 60L600 130V200Z"/>',
+      '<path d="M0 200V172C100 164 220 170 320 166C420 162 520 168 600 164V200Z"/>' +
+        `<path d="${sapin(80, 174, 70, 40)}${sapin(122, 174, 48, 28)}${sapin(486, 168, 76, 44)}"/>` +
+        ronds([[330, 154, 14], [330, 131, 10]]),
+    ],
+  };
+  const masque = (svg) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200">${svg}</svg>`)}")`;
+
+  /* ---------- la saison : un style de saison n'est proposé (et appliqué) que pendant sa période ---------- */
+  function enSaison(s, d) {
+    if (!s || !s.saison) return true;
+    const t = d || (typeof CL !== 'undefined' && CL.maintenant ? CL.maintenant() : new Date()),
+      md = String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'),
+      [a, z] = s.saison;
+    return a <= z ? md >= a && md <= z : md >= a || md <= z;
+  }
+  const dispo = (d) => STYLES.filter((s) => enSaison(s, d));
+
+  /* ---------- la préférence ---------- */
+  function lire() {
+    try {
+      return localStorage.getItem(CLE);
+    } catch (e) {
+      return null;
+    }
+  }
+  /* le style à afficher : celui qui est choisi, s'il existe et qu'il est de saison ; sinon Classique */
+  function actuel(d) {
+    const s = PAR_ID[lire()];
+    return s && enSaison(s, d) ? s : PAR_ID.classique;
+  }
+  const choisi = () => !!PAR_ID[lire()];
+
+  /* ---------- les règles CSS de chaque style, en clair et en sombre (aussi pour les cartes d'aperçu, .st-<id>) ---------- */
+  function regles(c) {
+    return (
+      `--papier:${c.papier};--trait:${c.trait};--grille:${c.grille};--accent:${c.accent};--accent-fonce:${c.fonce};--accent-doux:${c.doux};--sur-accent:${c.sur};` +
+      `--d1:${c.d1};--d2:${c.d2};--pt:${c.pt};${c.feuille ? `--feuille:${c.feuille};` : ''}`
+    );
+  }
+  function css() {
+    let h = '';
+    for (const s of STYLES) {
+      const r = `:root[data-style="${s.id}"]`,
+        p = `.st-${s.id}`;
+      h += `${r},${p}{${regles(s.clair)}}`;
+      h += `@media (prefers-color-scheme: dark){${r}:not([data-theme="light"]),:root:not([data-theme="light"]) ${p}{${regles(s.sombre)}}}`;
+      h += `${r}[data-theme="dark"],:root[data-theme="dark"] ${p}{${regles(s.sombre)}}`;
+      if (!DECOR[s.id]) continue;
+      const [m1, m2] = DECOR[s.id];
+      /* le décor de la page (dans #deco) et celui des cartes d'aperçu (.st-…) ne se mélangent pas, quel que soit le style posé */
+      h += `[data-style="${s.id}"] #deco .d1,.st-${s.id} .d1{-webkit-mask-image:${masque(m1)};mask-image:${masque(m1)}}`;
+      h += `[data-style="${s.id}"] #deco .d2,.st-${s.id} .d2{-webkit-mask-image:${masque(m2)};mask-image:${masque(m2)}}`;
+    }
+    return h;
+  }
+
+  /* ---------- les particules : pétales, pixels, étoiles ou flocons, placés d'avance (pas de hasard : la page reste la même d'une fois à l'autre) ---------- */
+  function particules(type) {
+    if (!type) return '';
+    const n = type === 'etoiles' ? 18 : type === 'pixels' ? 12 : 14;
+    let h = '';
+    for (let k = 0; k < n; k++) {
+      const x = (k * 37 + 11) % 100,
+        y = (k * 53 + 7) % 62,
+        dur = 9 + ((k * 7) % 8),
+        del = -((k * 29) % 14),
+        dx = ((k % 2 ? 1 : -1) * (14 + ((k * 13) % 30))).toFixed(0),
+        t = 0.7 + ((k * 17) % 7) / 10;
+      h += `<i style="left:${x}%;top:${type === 'etoiles' || type === 'pixels' ? y + '%' : '-4%'};--dur:${dur}s;--del:${del}s;--dx:${dx}px;--t:${t}"></i>`;
+    }
+    return `<span class="parts p-${type}">${h}</span>`;
+  }
+
+  /* ---------- poser le style sur la page ---------- */
+  let poseCss = false;
+  function appliquer() {
+    if (!DOC) return;
+    if (!poseCss) {
+      const st = document.createElement('style');
+      st.id = 'styles-decor';
+      st.textContent = css();
+      document.body.appendChild(st); /* après la feuille de la page : à précision égale, ces règles passent devant */
+      poseCss = true;
+    }
+    const s = actuel(),
+      r = document.documentElement;
+    if (s.id === 'classique') delete r.dataset.style;
+    else r.dataset.style = s.id;
+    let d = document.getElementById('deco');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'deco';
+      d.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(d, document.body.firstChild);
+    }
+    d.innerHTML = s.id === 'classique' ? '' : `<i class="d1"></i><i class="d2"></i>${particules(s.parts)}`;
+  }
+  function choisir(id) {
+    if (!PAR_ID[id]) return false;
+    try {
+      localStorage.setItem(CLE, id);
+    } catch (e) {}
+    appliquer();
+    return true;
+  }
+
+  /* ---------- la carte d'aperçu d'un style, pour la page « Choisis ton style » ---------- */
+  function carte(s, actif) {
+    return (
+      `<button class="st-carte st-${s.id}" data-a="style" data-s="${s.id}" aria-pressed="${actif}">` +
+      `<span class="st-scene" aria-hidden="true">${DECOR[s.id] ? '<i class="d1"></i><i class="d2"></i>' : ''}<span class="st-bouton">OK</span></span>` +
+      `<span class="st-nom"><b>${s.nom}</b><small>${s.txt}</small></span>${actif ? '<span class="st-coche" aria-hidden="true">✓</span>' : ''}</button>`
+    );
+  }
+
+  CL.decor = { STYLES, enSaison, dispo, actuel, choisi, appliquer, choisir, carte, css, particules };
+})();
+</script>
 <script>/* app.js */
 'use strict';
 /* Cap Lycée — l'appli : écrans, séries d'exercices, gestes. La progression elle-même est dans progres.js.
@@ -13478,6 +13773,11 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     h += `<div class="semaine" role="img" aria-label="Jours travaillés cette semaine">${P.semaine()
       .map((x) => `<div class="${x.actif ? 'fait' : x.repos ? 'repos' : ''}${x.auj ? ' auj' : ''}"><span>${x.lettre}</span><i></i></div>`)
       .join('')}</div><p class="semaine-txt">${phraseSerie(sj)} <button class="lien-r" data-a="repos-ouvrir" aria-expanded="${reposOuvert}" aria-controls="repos">Jours de repos</button></p>${reposOuvert ? panneauRepos() : ''}`;
+    /* nouveau : les styles, proposés jusqu'à ce qu'elle en ait choisi un (même Classique) */
+    if (!P.presentation && !CL.decor.choisi()) {
+      const noms = CL.decor.dispo().filter((s) => s.id !== 'classique').map((s) => s.nom);
+      h += `<div class="point"><b>Nouveau : choisis ton style</b><p>${noms.slice(0, -1).join(', ')} ou ${noms[noms.length - 1]} : des couleurs et un décor pour ton appli.</p><div class="actions"><a class="btn" href="#style">Voir les styles</a></div></div>`;
+    }
     /* mettre la progression à l'abri : dès 12 questions, puis toutes les 30 questions, ou au bout de 3 jours s'il y a du nouveau */
     const depuis = P.total() - (E.sauvQ || 0);
     if (!codeMis && P.total() >= 12 && (!E.sauv || depuis >= 30 || (depuis >= 6 && P.ecart(E.sauv, P.jour()) >= 3))) {
@@ -13965,6 +14265,21 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     for (const b of bs) h += `<section><h2>${b.nom} · ${testsDe(b.id).length}</h2>${testsDe(b.id).slice().reverse().map((x) => testHTML(x)).join('')}</section>`;
     poser(h);
   }
+  /* ---------- les styles : couleurs et décor (decor.js), une préférence de l'appareil ---------- */
+  const cartesStyle = () => {
+    const act = CL.decor.actuel().id;
+    return CL.decor.dispo().map((s) => CL.decor.carte(s, s.id === act)).join('');
+  };
+  function vueStyle() {
+    let h = `<a class="retour-lien" href="#bilan">‹ Progrès</a><header><h1>Ton style</h1><p class="chapeau">Choisis les couleurs et le décor de ton appli. Ça ne change rien à tes exercices, seulement leur allure. Le clair ou le sombre se règle toujours dans « Apparence ».</p></header>`;
+    h += `<div class="st-grille" id="st-grille">${cartesStyle()}</div><p class="petit" id="style-msg" role="status" style="margin:12px 0 0"></p>`;
+    if (CL.decor.STYLES.some((s) => s.saison && !CL.decor.enSaison(s))) h += `<p class="petit" style="margin:6px 0 0">D'autres styles arrivent avec les saisons.</p>`;
+    poser(h);
+  }
+  const ligneStyle = () => {
+    const s = CL.decor.actuel();
+    return `<a class="ligne st-ligne" href="#style"><span class="st-mini st-${s.id}" aria-hidden="true"><i class="d1"></i><i class="d2"></i><b></b></span><span class="l-corps"><b>${s.nom}</b><small>${s.txt}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+  };
   /* la pastille de l'onglet Questions : une fiche pas encore ouverte */
   function majPastille() {
     const p = $('#barre a[data-n="questions"] .pastille');
@@ -14006,6 +14321,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     }
     h += `<section><h2>Partager</h2><div class="bloc"><p style="margin:0 0 10px">Un résumé en texte, à coller dans un message avant une séance avec ton enseignant.</p><button class="btn-2" data-a="copier">Copier le bilan</button><textarea class="copie" id="copie" readonly hidden aria-label="Bilan en texte"></textarea><p class="petit" id="copie-msg" role="status" style="margin:8px 0 0"></p></div></section>`;
     h += `<section><h2>Réglages</h2><div class="bloc"><b>Objectif du jour</b><div class="segments">${[[6, 'Court · 6'], [12, 'Normal · 12'], [18, 'Long · 18']].map(([v, n]) => `<button data-a="objectif" data-n="${v}" aria-pressed="${E.obj === v}">${n}</button>`).join('')}</div><p class="petit" style="margin:8px 0 0">Le nombre de questions de la séance du jour. Un jour compte pour ta série dès ${P.SEUIL_JOUR} questions.</p></div>`;
+    h += `<div class="bloc"><b>Style</b><div class="liste" style="margin-top:8px">${ligneStyle()}</div></div>`;
     h += `<div class="bloc"><b>Apparence</b><div class="segments">${[['auto', 'Comme l\'appareil'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([v, n]) => `<button data-a="theme" data-t="${v}" aria-pressed="${E.theme === v}">${n}</button>`).join('')}</div></div>`;
     h += `<div class="bloc"><b>Mode présentation</b><p class="petit" style="margin:6px 0 0">Pour montrer l'appli pendant une séance, en partage d'écran ou sur un grand écran : tout s'affiche en grand, sans points ni série. Rien de ce qui est fait pendant la présentation n'est enregistré : en sortant, la progression revient telle qu'elle était.</p><div class="actions"><button class="btn-2" data-a="pres-entrer">Passer en mode présentation</button></div></div>`;
     const cpB = !P.presentation && P.copieDispo();
@@ -14101,6 +14417,9 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     } else if (h === 'tests') {
       vueTests();
       onglet = 'branches';
+    } else if (h === 'style') {
+      vueStyle();
+      onglet = 'bilan';
     } else vueAccueil();
     $$('#barre a').forEach((a) => (a.dataset.n === onglet ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     majPastille();
@@ -14124,7 +14443,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   let S = null;
   const cle = (q) => q.cle || q.enonce + (q.modele || '') + (q.fig || '');
   function demarrer(o) {
-    S = { o, titre: o.titre, mode: o.mode, file: o.file, tags: o.tags || null, i: -1, res: [], vus: new Set(), lus: new Set(), xp: 0, combo: 0, niv0: P.niveau().n, objectif: false };
+    S = { o, titre: o.titre, mode: o.mode, file: o.file, tags: o.tags || null, i: -1, res: [], vus: new Set(), lus: new Set(), xp: 0, xp0: P.E.xp, combo: 0, comboMax: 0, niv0: P.niveau().n, objectif: false };
     $('#app').hidden = true;
     $('#serie').hidden = false;
     window.scrollTo(0, 0);
@@ -14184,7 +14503,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       n++;
     } while (S.vus.has(cle(q)) && n < 12);
     S.vus.add(cle(q));
-    Object.assign(S, { sid, q, etat: 'q', t0: Date.now(), sel: null, actif: 0, brouillon: '', indices: 0 });
+    Object.assign(S, { sid, q, etat: 'q', t0: Date.now(), sel: null, actif: 0, brouillon: '', indices: 0, presque: false });
     if (q.type === 'qcm') S.ordre = q.fixe ? q.choix.map((_, i) => i) : melange(q.choix.map((_, i) => i));
     peindre();
   }
@@ -14291,9 +14610,24 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     shs: ['Repère le verbe de la consigne : décris, situe, explique, compare…', "Cherche l'information dans le document ou la page indiquée : titre, légende, date, source.", 'Réponds par une phrase complète qui reprend les mots de la question.', 'Pour expliquer, relie les idées : « parce que », « donc », « c\'est pourquoi ».'],
   };
   const methode = (b) => METHODE[b.id] || (b.id === 'anglais' || b.id === 'allemand' ? METHODE.langue : b.id === 'geographie' || b.id === 'histoire' ? METHODE.shs : METHODE.maths);
+  /* les points en jeu, affichés avant de répondre : 10 pour un choix, 15 pour une réponse à écrire ;
+     la moitié après avoir décortiqué ou corrigé une faute de frappe (« Presque ! ») */
+  const MISE = { choix: 10, ecrit: 15 };
+  const miseBase = () => (S.q.type === 'qcm' ? MISE.choix : MISE.ecrit);
+  const mise = () => (S.indices > 0 || S.presque ? Math.ceil(miseBase() / 2) : miseBase());
+  const miseHTML = () => {
+    if (!S || S.etat !== 'q' || !S.q) return '';
+    const m = mise(),
+      b = miseBase();
+    return `<span class="mise" id="s-mise" aria-label="Points en jeu : ${m}">${LOSANGE}${m < b ? `<s>${b}</s>` : ''}${m} pts</span>`;
+  };
+  const majMise = () => {
+    const m = $('#s-mise');
+    if (m) m.outerHTML = miseHTML();
+  };
   const infoHTML = () => {
     const tag = S.tags && TAGS[S.tags[S.i]];
-    return `<div class="s-info" id="s-info">${tag ? `<span class="etiq ${tag[1]}">${tag[0]}</span>` : ''}${S.combo >= 2 ? `<span class="combo" id="combo">${S.combo} de suite</span>` : ''}<span class="xp" id="s-xp">${S.xp ? '+' + S.xp + ' pts' : ''}</span></div>`;
+    return `<div class="s-info" id="s-info">${tag ? `<span class="etiq ${tag[1]}">${tag[0]}</span>` : ''}${S.combo >= 2 ? `<span class="combo" id="combo">${S.combo} de suite</span>` : ''}<span class="xp" id="s-xp">${S.xp ? '+' + S.xp + ' pts' : ''}</span>${miseHTML()}</div>`;
   };
   function peindre() {
     const q = S.q,
@@ -14347,10 +14681,11 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     largeur(el);
     $('#q-aide').hidden = true;
   }
-  function aide(msg) {
+  function aide(msg, presque) {
     const a = $('#q-aide');
     a.textContent = msg;
     a.hidden = false;
+    a.classList.toggle('presque', !!presque);
     const q = $('#q');
     q.classList.remove('secoue');
     void q.offsetWidth;
@@ -14372,14 +14707,24 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       S.saisies = saisies;
       if (r.illisible) return aide("Je n'arrive pas à lire ta réponse. Vérifie les symboles et les parenthèses.");
       if (r.incomplet) return aide(q.type === 'qcm' ? 'Choisis une réponse.' : q.type === 'texte' ? (q.champs.length > 1 ? 'Remplis les deux lignes.' : 'Écris ta réponse.') : saisies.length > 1 ? 'Remplis toutes les cases.' : 'Écris ta réponse avec le clavier ci-dessous.');
+      /* une seule faute de frappe : une deuxième chance, une fois, pour la moitié des points */
+      if (r.presque && !S.presque) {
+        S.presque = true;
+        $$('.champ-t').forEach((c) => c.classList.toggle('presque', !r.details[+c.dataset.i]));
+        majMise();
+        const ch = $$('.champ-t').find((c) => !r.details[+c.dataset.i]);
+        if (ch && window.matchMedia('(hover: hover)').matches) ch.focus({ preventScroll: true });
+        return aide(`Presque ! Une lettre ne va pas${q.champs.length > 1 ? ' sur la ligne en orange' : ''}. Relis l'orthographe et corrige${P.presentation ? '.' : ', pour la moitié des points.'}`, true);
+      }
     }
     S.etat = 'r';
     S.passe = passe;
     /* juste après avoir décortiqué : bravo, mais elle reviendra pour être faite seule */
-    const aidee = !passe && r.ok && S.indices > 0,
+    const corrigee = !passe && r.ok && S.presque && !S.indices,
+      aidee = !passe && r.ok && (S.indices > 0 || S.presque),
       okCompte = r.ok && !aidee;
-    /* enregistrer */
-    const g = P.noter(S.sid, okCompte, passe, Date.now() - S.t0);
+    /* enregistrer : une réponse juste rapporte la mise affichée */
+    const g = P.noter(S.sid, okCompte, passe, Date.now() - S.t0, r.ok ? mise() : 0);
     if (S.mode === 'point') {
       if (okCompte) P.reussir(P.fiche(S.sid));
       else P.echouer(P.fiche(S.sid), false);
@@ -14388,13 +14733,14 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     S.res.push({ sid: S.sid, ok: okCompte, aidee });
     S.xp += g.xp;
     S.combo = okCompte ? S.combo + 1 : 0;
+    S.comboMax = Math.max(S.comboMax, S.combo);
     const dc = $('#decort');
     if (dc) dc.querySelectorAll('button, .petit').forEach((x) => x.remove());
     if (g.objectif) S.objectif = true;
     /* figer la question et montrer la correction */
     $$('.champ,.champ-t').forEach((c) => {
       c.readOnly = true;
-      c.classList.remove('actif');
+      c.classList.remove('actif', 'presque');
       if (!passe) c.classList.add(r.details ? (r.details[+c.dataset.i] ? 'ok' : 'ko') : r.ok ? 'ok' : 'ko');
     });
     $$('.choix-b').forEach((b, k) => {
@@ -14407,11 +14753,11 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     const cl = $('#clavier');
     if (cl) cl.hidden = true;
     $('#s-corps').classList.add('court');
-    const titre = passe ? 'Voici comment faire' : aidee ? 'Juste, avec de l’aide' : r.ok ? (S.combo >= 3 ? `Juste, ${S.combo} de suite` : 'Juste') : 'Pas tout à fait';
+    const titre = passe ? 'Voici comment faire' : corrigee ? 'Juste, après correction' : aidee ? 'Juste, avec de l’aide' : r.ok ? (S.combo >= 3 ? `Juste, ${S.combo} de suite` : 'Juste') : 'Pas tout à fait';
     $('#retour').innerHTML =
       `<div class="retour ${passe || aidee ? 'vu' : r.ok ? 'ok' : 'ko'}" role="status"><p class="r-titre">${titre}</p>` +
       (r.msg ? `<p class="r-msg">${t(r.msg)}</p>` : '') +
-      (aidee ? `<p class="r-msg">Bien joué de l'avoir menée jusqu'au bout. Comme tu l'as décortiquée, elle reviendra bientôt pour que tu la fasses seule.</p>` : '') +
+      (corrigee ? `<p class="r-msg">Bien vu. Elle reviendra bientôt pour que tu l'écrives juste du premier coup.</p>` : aidee ? `<p class="r-msg">Bien joué de l'avoir menée jusqu'au bout. Comme tu l'as décortiquée, elle reviendra bientôt pour que tu la fasses seule.</p>` : '') +
       (g.objectif ? `<p class="r-msg"><b>Objectif du jour atteint.</b></p>` : '') +
       (r.ok ? '' : `<p class="r-rep"><span>Réponse :</span> ${bonneReponse(q)}</p>`) +
       `<details class="r-sol"${r.ok ? '' : ' open'}><summary>Correction pas à pas</summary><div class="etapes">${q.sol.map((l) => `<p>${t(l)}</p>`).join('')}</div></details></div>` +
@@ -14443,9 +14789,34 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     const dem = (S.brouillon || '').trim().slice(0, 600);
     return Object.assign({ type, b: b.id, chap: c.id, sav: s.id, q: enonce.slice(0, 400), rep: rep.slice(0, 200), attendu: texte(bonneReponse(q).replace(/<br>/g, ' ; ')).slice(0, 200) }, dem ? { dem } : {});
   }
-  function confettis() {
-    const coul = ['var(--accent)', 'var(--flamme)', 'var(--or)', 'var(--juste)'];
-    return `<div class="confettis" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${4 + ((k * 37) % 92)}%;background:${coul[k % 4]};animation-delay:${((k * 53) % 600) / 1000}s"></i>`).join('')}</div>`;
+  function confettis(beaucoup) {
+    const coul = ['var(--accent)', 'var(--flamme)', 'var(--or)', 'var(--juste)'],
+      n = beaucoup ? 44 : 22;
+    return `<div class="confettis${beaucoup ? ' beaucoup' : ''}" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i style="left:${2 + ((k * 37) % 96)}%;background:${coul[k % 4]};animation-delay:${((k * 53) % (beaucoup ? 1100 : 600)) / 1000}s"></i>`).join('')}</div>`;
+  }
+  const FLAMME_G = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.2-.6 5-2 6.6C8.6 10.2 7 12 7 14.6 7 18 9.2 21 12 21s5-2.4 5-5.6c0-2.2-1-3.8-2.2-5 .1 1.6-.4 2.8-1.6 3.4.6-3.6-.8-7.4-1.2-10.8z"/></svg>';
+  /* la fin fêtée : les points qui montent, la jauge du niveau qui avance (sans animation si l'appareil la refuse) */
+  function animerFin(total, deP, aP) {
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      gx = $('#g-xp'),
+      jg = $('#niv-jauge');
+    if (jg) {
+      jg.style.width = (calme ? aP : deP) + '%';
+      if (!calme) setTimeout(() => (jg.style.width = aP + '%'), 60);
+    }
+    if (!gx || calme || total <= 0) return;
+    const t0 = performance.now(),
+      d = 1000;
+    const pas = (tm) => {
+      if (!document.body.contains(gx)) return;
+      const k = Math.min(1, (tm - t0) / d);
+      gx.textContent = '+' + Math.round(total * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(pas);
+    };
+    gx.textContent = '+0';
+    requestAnimationFrame(pas);
+    /* un onglet en arrière-plan ralentit les images : le total juste arrive quoi qu'il en soit */
+    setTimeout(() => (gx.textContent = '+' + total), d + 150);
   }
   function fin() {
     const E = P.E,
@@ -14481,7 +14852,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     const trophees = P.nouveauxTrophees(),
       nv = P.niveau(),
       sj = P.serieJours(),
-      j = E.jours[P.jour()] || { q: 0 };
+      j = E.jours[P.jour()] || { q: 0 },
+      recs = P.presentation ? [] : P.records(S.comboMax, S.xp);
     P.sauver();
 
     let verdict,
@@ -14530,17 +14902,27 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         pistes = (AVANT[chapId] || []).filter((l) => P.etatChap(CHAP[l.id].c) < 2);
       if (pistes.length) aideH = `<section style="margin-top:18px"><h2>Ce qui peut t'aider</h2><div class="liste">${pistes.map((l) => lienHTML(l, true)).join('')}</div></section>`;
     }
+    /* le niveau : la jauge part de là où elle était avant la série (de zéro si un niveau vient d'être passé) */
+    const monte = nv.n > S.niv0,
+      pc = (x) => Math.max(0, Math.min(100, Math.round(((x - nv.bas) / (nv.haut - nv.bas)) * 100))),
+      deP = monte ? 0 : pc(S.xp0),
+      aP = pc(nv.xp),
+      nivH = `<div class="niv-fin${monte ? ' monte' : ''}">${losange(nv.n)}<div class="l-corps">${monte ? '<span class="petit">Niveau supérieur !</span>' : ''}<b>Niveau ${nv.n}</b><span class="jauge"><i id="niv-jauge" style="width:${deP}%"></i></span><small class="petit">${pl(nv.haut - nv.xp, 'point')} avant le niveau ${nv.n + 1}</small></div></div>`;
     const recomp =
-      trophees.map((x) => `<div class="t-nouveau">${losange(x.g)}<p><span class="petit">Nouveau trophée</span><b>${x.nom}</b>${x.txt}</p></div>`).join('') +
-      (nv.n > S.niv0 ? `<div class="t-nouveau">${losange(nv.n)}<p><span class="petit">Niveau supérieur</span><b>Niveau ${nv.n}</b>${pl(nv.xp, 'point')} au compteur</p></div>` : '');
+      recs.map((x) => `<div class="t-nouveau t-jour"><span class="t-ic">${FLAMME_G}</span><p><span class="petit">Nouveau record</span><b>${x.type === 'suite' ? `${x.n} réponses justes de suite` : `${x.n} points en une série`}</b>${x.avant ? `Ton ancien record : ${x.avant}.` : 'Ton premier record, à battre la prochaine fois.'}</p></div>`).join('') +
+      trophees.map((x) => `<div class="t-nouveau">${losange(x.g)}<p><span class="petit">Nouveau trophée</span><b>${x.nom}</b>${x.txt}</p></div>`).join('');
+    const reussie = S.mode === 'point' ? n > 0 && ok * 2 >= n : ratio >= seuil,
+      fete = parfait || S.objectif || trophees.length || monte || recs.length || reussie;
     $('#serie').innerHTML =
       `<header class="s-tete"><button class="s-fermer" data-a="quitter" aria-label="Fermer">✕</button><div class="s-titre">${S.titre}</div></header>` +
-      `<div class="fin">${parfait || S.objectif || trophees.length ? confettis() : ''}<div class="fin-haut">${anneau(ratio, 96, 10, `${ok}<small>sur ${n}</small>`, ratio >= seuil ? 'bien' : '')}<div><p class="verdict">${verdict}</p>${sous ? `<p>${sous}</p>` : ''}</div></div>` +
-      `<div class="gains"><div class="g-xp"><b>+${S.xp}</b><span>points</span></div><div class="g-fl"><b>${sj.n}</b><span>${sj.fait ? (sj.n > 1 ? 'jours de série' : 'jour de série') : `encore ${Math.max(0, P.SEUIL_JOUR - j.q)} pour valider le jour`}</span></div><div><b>${j.q}<small style="font-size:.6em;font-weight:600;color:var(--encre-2)"> / ${E.obj}</small></b><span>${j.q >= E.obj ? 'objectif atteint' : "questions aujourd'hui"}</span></div></div>` +
+      `<div class="fin">${fete ? confettis(parfait || monte) : ''}<div class="fin-haut${reussie ? ' fete' : ''}">${anneau(ratio, 96, 10, `${ok}<small>sur ${n}</small>`, ratio >= seuil ? 'bien' : '')}<div><p class="verdict">${verdict}</p>${sous ? `<p>${sous}</p>` : ''}</div></div>` +
+      `<div class="gains"><div class="g-xp"><b id="g-xp">+${S.xp}</b><span>points</span></div><div class="g-fl"><b>${sj.n}</b><span>${sj.fait ? (sj.n > 1 ? 'jours de série' : 'jour de série') : `encore ${Math.max(0, P.SEUIL_JOUR - j.q)} pour valider le jour`}</span></div><div><b>${j.q}<small style="font-size:.6em;font-weight:600;color:var(--encre-2)"> / ${E.obj}</small></b><span>${j.q >= E.obj ? 'objectif atteint' : "questions aujourd'hui"}</span></div></div>` +
+      nivH +
       recomp +
       `<div class="liste">${lignes}</div>${aideH}<div class="actions">${boutons}</div></div>`;
     S.etat = 'fin';
     window.scrollTo(0, 0);
+    if (!P.presentation) animerFin(S.xp, deP, aP);
   }
 
   /* ---------- gestes ---------- */
@@ -14588,6 +14970,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       if (!S || S.etat !== 'q') return;
       S.indices = (S.indices || 0) + 1;
       $('#decort').outerHTML = decortHTML();
+      majMise();
       const b = $('[data-a="decort"]');
       if (b) b.focus({ preventScroll: true });
       const l = $$('.d-etapes li').pop();
@@ -14726,6 +15109,15 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         [ou, quoi] = c.faire[+el.dataset.k],
         dem = P.reponse(c.id, ou).trim().slice(0, 600);
       ouvrirNote($('#rep-q' + el.dataset.k), Object.assign({ type: 'aide', b: b.id, chap: c.id, q: `Exercice du manuel : ${texte(quoi)} (${ou})` }, dem ? { dem } : {}));
+    } else if (a === 'style') {
+      CL.decor.choisir(el.dataset.s);
+      const g = $('#st-grille'),
+        s = CL.decor.actuel();
+      if (g) g.innerHTML = cartesStyle();
+      const m = $('#style-msg');
+      if (m) m.textContent = `Style ${s.nom} choisi.`;
+      const nb = $(`[data-a="style"][data-s="${s.id}"]`);
+      if (nb) nb.focus({ preventScroll: true });
     } else if (a === 'theme') {
       P.E.theme = el.dataset.t;
       P.sauver();
@@ -14980,6 +15372,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   /* ---------- départ ---------- */
   CL.serieEnCours = () => S; /* pour les essais */
   appliquerTheme();
+  CL.decor.appliquer();
   appliquerPres();
   barre();
   route();
