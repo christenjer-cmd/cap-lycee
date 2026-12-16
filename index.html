@@ -14697,28 +14697,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     h += `<section><h2>Réglages</h2><div class="bloc"><b>Objectif du jour</b><div class="segments">${[[6, 'Court · 6'], [12, 'Normal · 12'], [18, 'Long · 18']].map(([v, n]) => `<button data-a="objectif" data-n="${v}" aria-pressed="${E.obj === v}">${n}</button>`).join('')}</div><p class="petit" style="margin:8px 0 0">Le nombre de questions de la séance du jour. Un jour compte pour ta série dès ${P.SEUIL_JOUR} questions.</p></div>`;
     h += `<div class="bloc"><b>Style et apparence</b><div class="liste" style="margin-top:8px">${ligneStyle()}</div></div>`;
     h += `<div class="bloc"><b>Mode présentation</b><p class="petit" style="margin:6px 0 0">Pour montrer l'appli pendant une séance, en partage d'écran ou sur un grand écran : tout s'affiche en grand, sans points ni série. Rien de ce qui est fait pendant la présentation n'est enregistré : en sortant, la progression revient telle qu'elle était.</p><div class="actions"><button class="btn-2" data-a="pres-entrer">Passer en mode présentation</button></div></div>`;
-    const cpB = !P.presentation && P.copieDispo();
-    if (msgReprise) plis.sauvegarde = true;
     h += `</section>`;
-    h +=
-      `<section class="plis">` +
-      pli('sauvegarde', "Changer d'appareil", 'Ta progression en un code, à coller sur un autre téléphone', `<div id="sauvegarde"><p class="petit" style="margin:0">${
-        P.stockOK
-          ? "Ta progression n'est enregistrée que sur cet appareil, dans ce navigateur. Ton code de sauvegarde la contient en entier : copie-le et garde-le dans un message, à toi-même ou à ton enseignant. Sur un autre appareil, ou si celui-ci a tout effacé, colle-le ici pour tout retrouver."
-          : "Ce navigateur refuse d'enregistrer : la progression sera perdue à la fermeture de la page. Copie ton code de sauvegarde avant de partir, ou essaie hors navigation privée."
-      }${P.stockOK && P.durable ? ' Ce navigateur s’est engagé à ne pas l’effacer de lui-même.' : ''}${E.sauv ? ` Dernière copie du code : le ${dateCourte(E.sauv)}.` : ''}</p>` +
-      (cpB ? `<p class="petit" style="margin:6px 0 0">Cet appareil garde une copie de secours plus complète (${pl(P.avec(cpB.etat, P.total), 'question')}). <button class="lien-b" data-a="copie-reprendre">La retrouver</button></p>` : '') +
-      `<div class="actions"><button class="btn-2" data-a="code-copier">Copier mon code</button><button class="btn-2" data-a="code-reprendre">Reprendre une sauvegarde</button></div>` +
-      `<textarea class="copie code" id="code-zone" readonly hidden aria-label="Code de sauvegarde"></textarea><p class="petit" id="code-msg" role="status" style="margin:8px 0 0"></p><div id="code-apercu"></div>` +
-      `<div id="zone-effacer"><button class="lien-b" data-a="effacer">Effacer toute la progression</button></div></div>`) +
-      `</section>`;
     poser(h);
-    preparerCode();
-    if (msgReprise) {
-      $('#code-msg').textContent = msgReprise;
-      msgReprise = null;
-      setTimeout(() => $('#sauvegarde') && $('#sauvegarde').scrollIntoView({ block: 'center' }), 0);
-    }
   }
   function apercuCode() {
     const r = P.avec(codeLu, P.resume),
