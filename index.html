@@ -885,6 +885,21 @@ html.pres .balise::after{display:none}
 .champ-t.presque{border-color:var(--vu);background:var(--vu-fond)}
 .q-aide.presque{color:var(--vu)}
 
+/* ---------- le défi du jour ---------- */
+.defi{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:var(--r-carte);background:var(--feuille);border:1.5px solid var(--accent)}
+.defi .l-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.defi b{font:700 17px/1.25 var(--f-titre)}
+.defi small{font-size:13px;line-height:1.35;color:var(--encre-2)}
+.defi .jauge{margin:6px 0 2px}
+.defi-ic{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--accent-doux);color:var(--accent)}
+.defi-ic svg{width:26px;height:26px}
+.defi.fait{border-color:var(--juste);background:var(--juste-fond)}
+.defi.fait .defi-ic{background:var(--feuille);color:var(--juste)}
+.defi.fait .jauge i{background:var(--juste)}
+.fin .defi{margin-top:10px}
+.t-nouveau.t-defi{background:var(--juste-fond);border-color:var(--juste)}
+.t-nouveau.t-defi .t-ic{color:var(--juste)}
+html.pres .defi{display:none!important}
 /* ---------- la fin de série fêtée ---------- */
 .fin-haut.fete .anneau{animation:fete-pop .6s ease-out}
 @keyframes fete-pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:none}}
@@ -11464,7 +11479,7 @@ CL.enClasse = [
      lus : les fiches de l'enseignant qu'elle a ouvertes ; qbr : le brouillon de sa question, dans l'onglet Questions ;
      fc : ses cartes, fc[id] = [boîte, jour où la carte revient] ; mc : les cartes qu'elle a écrites (cartes.js) ;
      te : les tests à blanc, te[id] = { o: jour de la première ouverture, f: jour où elle l'a terminé } (tests.js) */
-  const vide = () => ({ v: 1, sav: {}, jours: {}, point: {}, theme: 'auto', cree: jour(), xp: 0, troph: {}, obj: 12, rec: 0, recQ: 0, recPts: 0, c: {}, man: {}, repos: {}, classe: {}, notes: [], sauv: null, rep: {}, surp: {}, ex: {}, exj: {}, lus: {}, qbr: null, fc: {}, mc: [], te: {} });
+  const vide = () => ({ v: 1, sav: {}, jours: {}, point: {}, theme: 'auto', cree: jour(), xp: 0, troph: {}, obj: 12, rec: 0, recQ: 0, recPts: 0, defi: null, c: {}, man: {}, repos: {}, classe: {}, notes: [], sauv: null, rep: {}, surp: {}, ex: {}, exj: {}, lus: {}, qbr: null, fc: {}, mc: [], te: {} });
   const valide = (o) => !!(o && o.v === 1 && o.sav && o.jours);
   /* les questions faites, et tout ce qu'il y aurait à perdre (questions, notes, réponses, pages cochées, points faits) */
   const questions = (o) => Object.values((o && o.sav) || {}).reduce((a, f) => a + ((f && f.n) || 0), 0);
@@ -11666,7 +11681,7 @@ CL.enClasse = [
   }
 
   /* ---------- points et niveau ---------- */
-  const XP = { juste: 10, faux: 3, passe: 1, sansFaute: 20, seance: 30, objectif: 20, manuel: 10, exo: 2 };
+  const XP = { juste: 10, faux: 3, passe: 1, sansFaute: 20, seance: 30, objectif: 20, manuel: 10, exo: 2, defi: 30 };
   function gagner(n) {
     E.xp += n;
     const j = jourRec();
@@ -11775,13 +11790,105 @@ CL.enClasse = [
     j.ms += Math.min(ms, 180000);
     let xp = gagner(gain > 0 ? gain : ok ? XP.juste : passe ? XP.passe : XP.faux),
       objectif = false;
+    /* pour le défi du jour : la suite de réponses justes, les bonnes réponses et les points par branche */
+    const bid = SAV[sid] && SAV[sid].b.id;
+    j.fil = ok ? (j.fil || 0) + 1 : 0;
+    j.filMax = Math.max(j.filMax || 0, j.fil);
+    if (bid) {
+      j.xpb = j.xpb || {};
+      j.xpb[bid] = (j.xpb[bid] || 0) + xp;
+      if (ok) {
+        j.okb = j.okb || {};
+        j.okb[bid] = (j.okb[bid] || 0) + 1;
+      }
+    }
     if (avant < E.obj && j.q >= E.obj) {
       xp += gagner(XP.objectif);
       objectif = true;
     }
     E.rec = Math.max(E.rec || 0, serieJours().n);
-    return { xp, objectif };
+    const defiFait = verifierDefi();
+    if (defiFait) xp += XP.defi;
+    return { xp, objectif, defi: defiFait };
   }
+
+  /* ---------- le défi du jour : un petit but différent chaque jour, à la place d'un classement (elle travaille seule).
+     Tiré d'après la date (pas deux jours de suite le même), réglé sur son objectif du jour ; réussi, il rapporte XP.defi une fois. ---------- */
+  const DEFIS = ['pts', 'suite', 'branche', 'premier', 'parfaite', 'deux', 'hier'];
+  const arrondi10 = (x) => Math.max(10, Math.round(x / 10) * 10);
+  function choisirDefi(auj) {
+    const o = E.obj || 12,
+      num = Math.round(new Date(auj + 'T12:00') / 864e5),
+      hier = (E.jours[plus(auj, -1)] || {}).xp || 0;
+    /* la branche du jour : à tour de rôle parmi celles dont un chapitre est travaillé en classe (sinon parmi toutes) */
+    const avecSav = CL.branches.filter((b) => b.savoirs.length),
+      enCl = avecSav.filter((b) => b.parties.some((p) => p.chapitres.some((c) => enClasse(c.id)))),
+      lot = enCl.length ? enCl : avecSav;
+    const depart = num + Math.floor(num / 7); /* décalé chaque semaine : pas toujours le même défi le même jour */
+    for (let k = 0; k < DEFIS.length; k++) {
+      const type = DEFIS[(depart + k) % DEFIS.length],
+        d = { j: auj, type };
+      if (type === 'hier' && (hier < 40 || hier > o * 16)) continue;
+      if (type === 'branche' && !lot.length) continue;
+      if (type === 'pts') d.n = arrondi10(o * 14);
+      else if (type === 'suite') d.n = o >= 18 ? 8 : o >= 12 ? 6 : 4;
+      else if (type === 'branche') {
+        d.b = lot[num % lot.length].id;
+        d.n = arrondi10(o * 5);
+      } else if (type === 'premier') d.n = Math.round(o * 0.75);
+      else if (type === 'parfaite') d.n = 1;
+      else if (type === 'deux') d.n = o >= 12 ? 4 : 3;
+      else if (type === 'hier') {
+        d.hier = hier;
+        d.n = hier + 1;
+      }
+      return d;
+    }
+    return { j: auj, type: 'pts', n: arrondi10(o * 14) };
+  }
+  function texteDefi(d) {
+    const b = BR[d.b];
+    return {
+      pts: `Gagne ${d.n} points aujourd'hui`,
+      suite: `Réponds juste ${d.n} fois de suite`,
+      branche: `Gagne ${d.n} points en ${b ? b.nom.toLowerCase() : ''}`,
+      premier: `Réussis ${d.n} questions du premier coup`,
+      parfaite: 'Termine une série sans faute',
+      deux: `Travaille deux branches : ${d.n} bonnes réponses dans chacune`,
+      hier: `Fais mieux qu'hier : plus de ${d.hier} points`,
+    }[d.type];
+  }
+  const SOUS_DEFI = { premier: 'Sans Décortiquer ni correction.', parfaite: 'Une série d’au moins 4 questions, toutes justes du premier coup.', suite: 'Sans Décortiquer ni correction, d’une série à l’autre.' };
+  /* le défi d'aujourd'hui, avec où elle en est (cur sur but) */
+  function defi() {
+    const auj = jour();
+    if (!E.defi || E.defi.j !== auj || (E.defi.type === 'branche' && !BR[E.defi.b])) E.defi = choisirDefi(auj);
+    const d = E.defi,
+      j = E.jours[auj] || {};
+    let cur = 0;
+    if (d.type === 'pts' || d.type === 'hier') cur = j.xp || 0;
+    else if (d.type === 'suite') cur = j.filMax || 0;
+    else if (d.type === 'branche') cur = (j.xpb && j.xpb[d.b]) || 0;
+    else if (d.type === 'premier') cur = j.ok || 0;
+    else if (d.type === 'parfaite') cur = j.parf || 0;
+    else if (d.type === 'deux') cur = Object.values(j.okb || {}).filter((x) => x >= d.n).length;
+    const but = d.type === 'deux' ? 2 : d.n;
+    return Object.assign({}, d, { cur: Math.min(cur, but), but, fait: !!d.fait, txt: texteDefi(d), sous: SOUS_DEFI[d.type] || '' });
+  }
+  /* réussi pour la première fois aujourd'hui ? alors le bonus, une fois (jamais en présentation) */
+  function verifierDefi() {
+    if (pres) return false;
+    const d = defi();
+    if (d.fait || d.cur < d.but) return false;
+    E.defi.fait = true;
+    compter('defis');
+    gagner(XP.defi);
+    return true;
+  }
+  const serieParfaite = () => {
+    const j = jourRec();
+    j.parf = (j.parf || 0) + 1;
+  };
 
   /* ---------- trophées ---------- */
   const total = () => Object.keys(E.sav).reduce((a, id) => a + (SAV[id] ? E.sav[id].n : 0), 0);
@@ -11973,6 +12080,8 @@ CL.enClasse = [
     { id: 'man20', g: '20 ✓', nom: 'Vingt activités', txt: 'Cocher vingt activités des manuels', ok: () => nbManuel() >= 20 },
     { id: 'tour', g: '7', nom: 'Tour des branches', txt: 'Travailler dans les sept branches', ok: () => branchesVues() >= 7 },
     { id: 'niv5', g: 'N5', nom: 'Niveau 5', txt: 'Atteindre le niveau 5', ok: () => niveau().n >= 5 },
+    { id: 'defi1', g: '◎', nom: 'Défi relevé', txt: 'Réussir un premier défi du jour', ok: () => (E.c.defis || 0) >= 1 },
+    { id: 'defi10', g: '10 ◎', nom: 'Dix défis', txt: 'Réussir dix défis du jour', ok: () => (E.c.defis || 0) >= 10 },
   ];
   function nouveauxTrophees() {
     const out = [];
@@ -12208,7 +12317,7 @@ CL.enClasse = [
       E = charger();
     },
     jour, plus, ecart, sauver, fiche, niv, reussir, echouer, echeance, aRevoir, aRetravailler, etatChap, ici,
-    gagner, niveau, serieJours, semaine, noter, records, compter, nouveauxTrophees, seance, premierNouveau, total, nbNiv,
+    gagner, niveau, serieJours, semaine, noter, records, defi, verifierDefi, serieParfaite, compter, nouveauxTrophees, seance, premierNouveau, total, nbNiv,
     faitManuel, basculerManuel, manuelChap, manuelBranche, nbManuel, manuelRecents,
     unites, toutesUnites, etatEx, exLigne, basculerEx, exRecents, plages, cleFiche, ficheLue, lireFiche, fichesNouvelles, etatTest, marquerTest, testsNouveaux,
     REPOS_SEMAINE, repos, reposPossible, basculerRepos, derniersJours,
@@ -13773,6 +13882,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     h += `<div class="semaine" role="img" aria-label="Jours travaillés cette semaine">${P.semaine()
       .map((x) => `<div class="${x.actif ? 'fait' : x.repos ? 'repos' : ''}${x.auj ? ' auj' : ''}"><span>${x.lettre}</span><i></i></div>`)
       .join('')}</div><p class="semaine-txt">${phraseSerie(sj)} <button class="lien-r" data-a="repos-ouvrir" aria-expanded="${reposOuvert}" aria-controls="repos">Jours de repos</button></p>${reposOuvert ? panneauRepos() : ''}`;
+    if (!P.presentation) h += defiHTML(P.defi());
     /* nouveau : les styles, proposés jusqu'à ce qu'elle en ait choisi un (même Classique) */
     if (!P.presentation && !CL.decor.choisi()) {
       const noms = CL.decor.dispo().filter((s) => s.id !== 'classique').map((s) => s.nom);
@@ -14265,6 +14375,21 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     for (const b of bs) h += `<section><h2>${b.nom} · ${testsDe(b.id).length}</h2>${testsDe(b.id).slice().reverse().map((x) => testHTML(x)).join('')}</section>`;
     poser(h);
   }
+  /* ---------- le défi du jour (progres.js) : la carte, sur l'accueil et à la fin des séries ---------- */
+  const CIBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>';
+  function avanceDefi(d) {
+    if (d.fait) return 'Réussi ! Un nouveau défi t’attend demain.';
+    if (d.type === 'suite') return `Ta meilleure suite aujourd'hui : ${d.cur} sur ${d.but}`;
+    if (d.type === 'parfaite') return "Pas encore aujourd'hui";
+    if (d.type === 'deux') return `${d.cur} branche${d.cur > 1 ? 's' : ''} sur 2`;
+    if (d.type === 'premier') return `${d.cur} sur ${d.but}`;
+    if (d.type === 'hier') return `${d.cur} points aujourd'hui, ${d.hier} hier`;
+    return `${d.cur} sur ${d.but} points`;
+  }
+  function defiHTML(d) {
+    const pc = Math.round((d.cur / d.but) * 100);
+    return `<div class="defi${d.fait ? ' fait' : ''}"><span class="defi-ic">${CIBLE}</span><div class="l-corps"><span class="petit">Défi du jour · ${d.fait ? 'réussi' : `+${P.XP.defi} points`}</span><b>${d.txt}</b>${d.sous && !d.fait ? `<small>${d.sous}</small>` : ''}<span class="jauge" aria-hidden="true"><i style="width:${d.fait ? 100 : pc}%"></i></span><small>${avanceDefi(d)}</small></div></div>`;
+  }
   /* ---------- les styles : couleurs et décor (decor.js), une préférence de l'appareil ---------- */
   const cartesStyle = () => {
     const act = CL.decor.actuel().id;
@@ -14737,6 +14862,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     const dc = $('#decort');
     if (dc) dc.querySelectorAll('button, .petit').forEach((x) => x.remove());
     if (g.objectif) S.objectif = true;
+    if (g.defi) S.defi = true;
     /* figer la question et montrer la correction */
     $$('.champ,.champ-t').forEach((c) => {
       c.readOnly = true;
@@ -14759,6 +14885,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       (r.msg ? `<p class="r-msg">${t(r.msg)}</p>` : '') +
       (corrigee ? `<p class="r-msg">Bien vu. Elle reviendra bientôt pour que tu l'écrives juste du premier coup.</p>` : aidee ? `<p class="r-msg">Bien joué de l'avoir menée jusqu'au bout. Comme tu l'as décortiquée, elle reviendra bientôt pour que tu la fasses seule.</p>` : '') +
       (g.objectif ? `<p class="r-msg"><b>Objectif du jour atteint.</b></p>` : '') +
+      (g.defi ? `<p class="r-msg"><b>Défi du jour réussi : +${P.XP.defi} points.</b></p>` : '') +
       (r.ok ? '' : `<p class="r-rep"><span>Réponse :</span> ${bonneReponse(q)}</p>`) +
       `<details class="r-sol"${r.ok ? '' : ' open'}><summary>Correction pas à pas</summary><div class="etapes">${q.sol.map((l) => `<p>${t(l)}</p>`).join('')}</div></details></div>` +
       `<div class="r-signal" id="note-q"><button class="lien-s" data-a="note-q" data-t="aide">Je ne comprends pas</button><button class="lien-s" data-a="note-q" data-t="erreur">Signaler une erreur</button></div>`;
@@ -14849,6 +14976,11 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       P.compter('seances');
       S.xp += P.gagner(P.XP.seance);
     }
+    if (parfait && S.mode !== 'point') P.serieParfaite();
+    if (P.verifierDefi()) {
+      S.xp += P.XP.defi;
+      S.defi = true;
+    }
     const trophees = P.nouveauxTrophees(),
       nv = P.niveau(),
       sj = P.serieJours(),
@@ -14908,11 +15040,14 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       deP = monte ? 0 : pc(S.xp0),
       aP = pc(nv.xp),
       nivH = `<div class="niv-fin${monte ? ' monte' : ''}">${losange(nv.n)}<div class="l-corps">${monte ? '<span class="petit">Niveau supérieur !</span>' : ''}<b>Niveau ${nv.n}</b><span class="jauge"><i id="niv-jauge" style="width:${deP}%"></i></span><small class="petit">${pl(nv.haut - nv.xp, 'point')} avant le niveau ${nv.n + 1}</small></div></div>`;
+    const dj = P.presentation ? null : P.defi(),
+      defiH = !dj ? '' : S.defi ? `<div class="t-nouveau t-defi"><span class="t-ic">${CIBLE}</span><p><span class="petit">Défi du jour réussi</span><b>${dj.txt}</b>+${P.XP.defi} points en bonus. Un nouveau défi t’attend demain.</p></div>` : dj.fait ? '' : defiHTML(dj);
     const recomp =
+      defiH +
       recs.map((x) => `<div class="t-nouveau t-jour"><span class="t-ic">${FLAMME_G}</span><p><span class="petit">Nouveau record</span><b>${x.type === 'suite' ? `${x.n} réponses justes de suite` : `${x.n} points en une série`}</b>${x.avant ? `Ton ancien record : ${x.avant}.` : 'Ton premier record, à battre la prochaine fois.'}</p></div>`).join('') +
       trophees.map((x) => `<div class="t-nouveau">${losange(x.g)}<p><span class="petit">Nouveau trophée</span><b>${x.nom}</b>${x.txt}</p></div>`).join('');
     const reussie = S.mode === 'point' ? n > 0 && ok * 2 >= n : ratio >= seuil,
-      fete = parfait || S.objectif || trophees.length || monte || recs.length || reussie;
+      fete = parfait || S.objectif || trophees.length || monte || recs.length || reussie || S.defi;
     $('#serie').innerHTML =
       `<header class="s-tete"><button class="s-fermer" data-a="quitter" aria-label="Fermer">✕</button><div class="s-titre">${S.titre}</div></header>` +
       `<div class="fin">${fete ? confettis(parfait || monte) : ''}<div class="fin-haut${reussie ? ' fete' : ''}">${anneau(ratio, 96, 10, `${ok}<small>sur ${n}</small>`, ratio >= seuil ? 'bien' : '')}<div><p class="verdict">${verdict}</p>${sous ? `<p>${sous}</p>` : ''}</div></div>` +
