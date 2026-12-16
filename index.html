@@ -939,6 +939,27 @@ html:not(.pres) th,html:not(.pres) td{white-space:normal;hyphens:auto;-webkit-hy
 html:not(.pres) td:last-child{min-width:0}
 html:not(.pres) th{letter-spacing:.03em}
 @media (prefers-reduced-motion: reduce){.fiches-l,.fl-points i{transition:none}.vite:active{transform:none}}
+/* ---------- le panneau Style, ouvert depuis l'accueil ---------- */
+.puce.st-puce{padding:4px 8px;cursor:pointer;font:inherit;color:var(--accent)}
+.puce.st-puce svg{width:20px;height:20px}
+dialog.feuille{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88vh;max-height:88dvh;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--feuille);color:var(--encre);box-shadow:0 -10px 34px rgba(0,0,0,.28);overflow:auto;overscroll-behavior:contain}
+dialog.feuille[open]{animation:f-monte .22s ease-out}
+dialog.feuille::backdrop{background:rgba(8,10,30,.5)}
+@keyframes f-monte{from{transform:translateY(48px);opacity:.4}}
+html:has(dialog.feuille[open]){overflow:hidden}
+.f-corps{padding:10px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.f-poignee{width:42px;height:5px;border-radius:3px;background:var(--trait);margin:0 auto 6px}
+.f-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.f-titre{margin:0;font:800 23px/1.2 var(--f-titre)}
+.f-fermer{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent-doux);color:var(--encre);font:400 26px/1 var(--f-texte);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.f-sous{margin:16px 0 0;font:700 12px/1.2 var(--f-texte);letter-spacing:.07em;text-transform:uppercase;color:var(--encre-2)}
+.feuille .segments button{color:var(--encre);font-size:14.5px}
+.feuille .segments button[aria-pressed="true"]{color:var(--sur-accent)}
+.feuille .st-grille{margin-top:8px}
+.feuille .st-msg{margin:10px 0 0;min-height:1.2em}
+.feuille .btn{width:100%;margin-top:8px}
+button.ligne{font:inherit}
+@media (prefers-reduced-motion: reduce){dialog.feuille[open]{animation:none}}
 /* ---------- le défi du jour ---------- */
 .defi{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:var(--r-carte);background:var(--feuille);border:1.5px solid var(--accent)}
 .defi .l-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -13931,21 +13952,15 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       sj = P.serieJours(),
       nv = P.niveau(),
       se = P.seance();
-    let h = `<header class="tete"><div><p class="date">${d.toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>Cap Lycée</h1></div><div class="puces"><a class="puce flamme${sj.n ? ' vive' : ''}" href="#bilan" aria-label="Série de ${pl(sj.n, 'jour')}">${FLAMME}${sj.n}</a><a class="puce niv" href="#bilan" aria-label="Niveau ${nv.n}">${LOSANGE}${nv.n}</a></div></header>`;
+    let h = `<header class="tete"><div><p class="date">${d.toLocaleDateString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long' })}</p><h1>Cap Lycée</h1></div><div class="puces"><a class="puce flamme${sj.n ? ' vive' : ''}" href="#bilan" aria-label="Série de ${pl(sj.n, 'jour')}">${FLAMME}${sj.n}</a><a class="puce niv" href="#bilan" aria-label="Niveau ${nv.n}">${LOSANGE}${nv.n}</a><button class="puce st-puce" data-a="style-ouvrir" aria-haspopup="dialog" aria-label="Changer le style et le sombre">${PALETTE}</button></div></header>`;
     /* d'abord ce qui protège la progression : un navigateur qui n'enregistre pas, une copie de secours plus complète, un départ à vide */
-    let codeMis = false;
     const cp = !copieMasquee && P.copieDispo();
     if (!P.stockOK) {
-      h += `<div class="point alerte"><b>Ce navigateur n'enregistre pas ta progression</b><p>Tout ce que tu fais ici sera perdu en fermant la page. Ouvre plutôt Cap Lycée dans ton navigateur habituel (Safari, Chrome…), hors navigation privée. Si tu travailles quand même ici, copie ton code de sauvegarde avant de partir.</p><button class="btn" data-a="code-copier">Copier mon code de sauvegarde</button><textarea class="copie code" id="code-zone" readonly hidden aria-label="Code de sauvegarde"></textarea><p class="petit" id="code-msg" role="status" style="margin:0"></p></div>`;
-      codeMis = true;
-      preparerCode();
+      h += `<div class="point alerte"><b>Ce navigateur n'enregistre pas ta progression</b><p>Tout ce que tu fais ici sera perdu en fermant la page. Ouvre plutôt Cap Lycée dans ton navigateur habituel (Safari, Chrome…), hors navigation privée.</p></div>`;
     } else if (cp) {
       const r = P.avec(cp.etat, P.resume),
         ici = P.total();
       h += `<div class="point alerte"><b>${ici ? 'Une copie plus complète de ta progression est ici' : 'Ta progression a disparu ?'}</b><p>Cet appareil en garde une copie de secours${cp.le ? `, enregistrée le ${dateCourte(P.jour(new Date(cp.le)))}` : ''} : niveau ${r.niv}, ${pl(r.total, 'question')}${r.reussis ? ', ' + pl(r.reussis, 'savoir-faire réussi', 'savoir-faire réussis') : ''}.${ici ? ` Ici, il n'y a que ${pl(ici, 'question')} : elles seront remplacées.` : ''}</p><div class="actions"><button class="btn" data-a="copie-reprendre">Retrouver ma progression</button><button class="btn-2" data-a="copie-plus-tard">Pas maintenant</button></div></div>`;
-    } else if (!P.total() && !E.sauv) {
-      h += `<div class="point"><b>Tu avais déjà commencé ?</b><p>Si ta progression a disparu de cet appareil, colle ici ton code de sauvegarde (il commence par CAPLYCEE1) : tu retrouveras tout.</p><div class="actions"><button class="btn-2" data-a="code-reprendre">Coller mon code de sauvegarde</button></div><p class="petit" id="code-msg" role="status" style="margin:0"></p><div id="code-apercu"></div></div>`;
-      codeMis = true;
     }
     /* la séance du jour */
     const fait = j.q >= obj,
@@ -13987,16 +14002,10 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       const b = aFaire[0];
       h += `<div class="point discret"><b>${b.point.titre}</b><p>${pl(pointFile(b).length, 'question')} pour repérer ce que tu sais déjà. La séance du jour s'adapte ensuite : ce qui est acquis n'est plus proposé comme nouveau.</p>${aFaire.length > 1 ? `<p class="petit">Encore ${pl(aFaire.length - 1, 'branche')} après celle-ci, une à la fois.</p>` : ''}<button class="btn-2" data-a="point" data-b="${b.id}">Faire le point</button></div>`;
     }
-    /* mettre la progression à l'abri : dès 12 questions, puis toutes les 30 questions, ou au bout de 3 jours s'il y a du nouveau */
-    const depuis = P.total() - (E.sauvQ || 0);
-    if (!codeMis && P.total() >= 12 && (!E.sauv || depuis >= 30 || (depuis >= 6 && P.ecart(E.sauv, P.jour()) >= 3))) {
-      h += `<div class="point discret"><b>Mets ta progression à l'abri</b><p>Elle n'est enregistrée que sur cet appareil, et un navigateur peut l'effacer. Copie ton code de sauvegarde et envoie-le-toi dans un message, ou à ton enseignant : tu retrouveras tout dans « Progrès ».${E.sauv ? ` Dernière copie le ${dateCourte(E.sauv)}${depuis > 0 ? `, ${pl(depuis, 'question')} depuis` : ''}.` : ''}</p><button class="btn-2" data-a="code-copier">Copier mon code de sauvegarde</button><textarea class="copie code" id="code-zone" readonly hidden aria-label="Code de sauvegarde"></textarea><p class="petit" id="code-msg" role="status" style="margin:0"></p></div>`;
-      preparerCode();
-    }
     /* nouveau : les styles, proposés jusqu'à ce qu'elle en ait choisi un (même Classique) */
     if (!P.presentation && !CL.decor.choisi()) {
       const noms = CL.decor.dispo().filter((s) => s.id !== 'classique').map((s) => s.nom);
-      h += `<div class="point discret"><b>Nouveau : choisis ton style</b><p>${noms.slice(0, -1).join(', ')} ou ${noms[noms.length - 1]} : des couleurs et un décor pour ton appli.</p><div class="actions"><a class="btn-2" href="#style">Voir les styles</a></div></div>`;
+      h += `<div class="point discret"><b>Nouveau : choisis ton style</b><p>${noms.slice(0, -1).join(', ')} ou ${noms[noms.length - 1]} : des couleurs et un décor pour ton appli.</p><div class="actions"><button class="btn-2" data-a="style-ouvrir" aria-haspopup="dialog">Voir les styles</button></div></div>`;
     }
     if (E.notes.length) {
       const ne = E.notes.filter((n) => !n.env).length;
@@ -14162,7 +14171,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       `<label class="tb-lab" for="rep-t${k}">Mes réponses · ${echap(texte(quoi))}</label>${CL.ecr.barre('rep-t' + k)}` +
       `<textarea class="rep-t" id="rep-t${k}" data-c="${c.id}" data-k="${k}" rows="5" spellcheck="false" autocapitalize="off" placeholder="Numéro de l'exercice, puis ta réponse. Par exemple :&#10;3 a) A = 72/360 × π × 20² ≈ 251,3 mm²">${echap(txt)}</textarea>` +
       `<div class="ec ec-apercu" id="rep-ap${k}"${CL.ecr.mis(txt) ? '' : ' hidden'}>${CL.ecr.rendu(txt)}</div>` +
-      `<p class="petit" style="margin:6px 0 0">Enregistré au fur et à mesure, sur cet appareil et dans ton code de sauvegarde.${infoPages(c, ou) && infoPages(c, ou)[0] ? ' Tu peux aussi écrire directement sur les pages : « Ouvrir », puis « Écrire ».' : ''}</p>` +
+      `<p class="petit" style="margin:6px 0 0">Enregistré au fur et à mesure, sur cet appareil.${infoPages(c, ou) && infoPages(c, ou)[0] ? ' Tu peux aussi écrire directement sur les pages : « Ouvrir », puis « Écrire ».' : ''}</p>` +
       `<details class="methode"><summary>Je bloque : comment m'y prendre ?</summary><ol>${methode(CHAP[c.id].b)
         .map((x) => `<li>${x}</li>`)
         .join('')}</ol>${regles(c).length ? `<p class="petit" style="margin:10px 0 4px"><b>La règle du chapitre</b></p>${regles(c).map((r) => `<p class="regle">${t(r)}</p>`).join('')}` : ''}` +
@@ -14448,7 +14457,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     const nr = P.nbReponses();
     if (nr) L.push('', `Réponses écrites dans l'appli pour ${pl(nr, 'exercice du manuel', 'exercices du manuel')} (sous « Dans tes manuels », dans chaque chapitre).`);
     const ns = P.nbSurPage();
-    if (ns) L.push((nr ? '' : '\n') + `Réponses tapées directement sur les pages des manuels : ${ns} (visibles en ouvrant les pages, ou en reprenant son code de sauvegarde).`);
+    if (ns) L.push((nr ? '' : '\n') + `Réponses tapées directement sur les pages des manuels : ${ns} (visibles en ouvrant les pages).`);
     if (E.notes.length) L.push('', notesTexte());
     return L.join('\n');
   }
@@ -14592,8 +14601,54 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   }
   const ligneStyle = () => {
     const s = CL.decor.actuel();
-    return `<a class="ligne st-ligne" href="#style"><span class="st-mini st-${s.id}" aria-hidden="true"><i class="d1"></i><i class="d2"></i><b></b></span><span class="l-corps"><b>${s.nom}</b><small>${s.txt}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+    return `<button class="ligne st-ligne" data-a="style-ouvrir" aria-haspopup="dialog"><span class="st-mini st-${s.id}" aria-hidden="true"><i class="d1"></i><i class="d2"></i><b></b></span><span class="l-corps"><b>${s.nom}</b><small>${s.txt} · ${THEMES[P.E.theme] || THEMES.auto}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
   };
+  /* ---------- le panneau Style : clair ou sombre, puis les styles, tout au même endroit, en un geste depuis l'accueil ---------- */
+  const PALETTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-1 1.3-2-.5-1.1.3-2.2 1.5-2.2H17a4 4 0 0 0 4-4c0-5.5-4-9.8-9-9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11.5" r="1.5" fill="currentColor"/><circle cx="9.5" cy="7.2" r="1.5" fill="currentColor"/><circle cx="14.5" cy="7.2" r="1.5" fill="currentColor"/></svg>';
+  const THEMES = { clair: 'Clair', sombre: 'Sombre', auto: 'Comme le téléphone' };
+  let styleChange = false;
+  function feuilleStyleHTML() {
+    const th = P.E.theme || 'auto';
+    return (
+      `<div class="f-corps"><div class="f-poignee" aria-hidden="true"></div><div class="f-tete"><p class="f-titre" id="fs-titre">Ton style</p><button class="f-fermer" data-a="style-fermer" aria-label="Fermer">×</button></div>` +
+      `<p class="f-sous">Clair ou sombre</p><div class="segments">${['clair', 'sombre', 'auto'].map((v) => `<button data-a="theme" data-t="${v}" aria-pressed="${th === v}">${THEMES[v]}</button>`).join('')}</div>` +
+      `<p class="f-sous">Couleurs et décor</p><div class="st-grille">${cartesStyle()}</div><p class="petit st-msg" role="status"></p>` +
+      `<button class="btn" data-a="style-fermer">C'est bon</button></div>`
+    );
+  }
+  function ouvrirStyle() {
+    let f = $('#feuille-style');
+    if (!f) {
+      f = document.createElement('dialog');
+      f.id = 'feuille-style';
+      f.className = 'feuille';
+      f.setAttribute('aria-labelledby', 'fs-titre');
+      document.body.appendChild(f);
+      /* un toucher sur le fond sombre ferme le panneau */
+      f.addEventListener('click', (e) => {
+        if (e.target === f) fermerStyle();
+      });
+      f.addEventListener('close', apresStyle);
+    }
+    f.innerHTML = feuilleStyleHTML();
+    styleChange = false;
+    if (f.showModal) f.showModal();
+    else f.setAttribute('open', '');
+  }
+  function fermerStyle() {
+    const f = $('#feuille-style');
+    if (!f) return;
+    if (f.close) f.close();
+    else (f.removeAttribute('open'), apresStyle());
+  }
+  /* la page dessous se remet à jour (carte « Nouveau », ligne des Réglages) sans perdre l'endroit où on était */
+  function apresStyle() {
+    if (!styleChange) return;
+    styleChange = false;
+    const y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
+  }
   /* la pastille de l'onglet Questions : une fiche pas encore ouverte */
   function majPastille() {
     const p = $('#barre .pastille');
@@ -14613,7 +14668,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     if (!P.presentation) {
       const nf = P.fichesNouvelles().length,
         ne = E.notes.filter((n) => !n.env).length;
-      h += `<div class="liste raccourcis"><a class="ligne" href="#questions"><span class="r-ic" aria-hidden="true">${ICONES.questions}</span><span class="l-corps"><b>Questions et fiches</b><small>${[nf ? pl(nf, 'fiche nouvelle', 'fiches nouvelles') : 'Les fiches de ton enseignant', E.notes.length ? `${pl(E.notes.length, 'question')}${ne ? `, ${ne} à envoyer` : ''}` : 'tes questions pour lui'].join(' · ')}</small></span>${nf ? '<span class="etiq e-nouv">Nouveau</span>' : '<span class="chev" aria-hidden="true">›</span>'}</a><a class="ligne" href="#tableau"><span class="r-ic" aria-hidden="true">${ICONES.tableau}</span><span class="l-corps"><b>Tableau</b><small>Pour écrire et dessiner en grand, pendant une séance</small></span><span class="chev" aria-hidden="true">›</span></a></div>`;
+      h += `<div class="liste raccourcis"><a class="ligne" href="#questions"><span class="r-ic" aria-hidden="true">${ICONES.questions}</span><span class="l-corps"><b>Questions et fiches</b><small>${[nf ? pl(nf, 'fiche nouvelle', 'fiches nouvelles') : 'Les fiches de ton enseignant', E.notes.length ? `${pl(E.notes.length, 'question')}${ne ? `, ${ne} à envoyer` : ''}` : 'tes questions pour lui'].join(' · ')}</small></span>${nf ? '<span class="etiq e-nouv">Nouveau</span>' : '<span class="chev" aria-hidden="true">›</span>'}</a><button class="ligne" data-a="style-ouvrir" aria-haspopup="dialog"><span class="r-ic" aria-hidden="true">${PALETTE}</span><span class="l-corps"><b>Style et couleurs</b><small>${CL.decor.actuel().nom} · ${THEMES[E.theme] || THEMES.auto}</small></span><span class="chev" aria-hidden="true">›</span></button><a class="ligne" href="#tableau"><span class="r-ic" aria-hidden="true">${ICONES.tableau}</span><span class="l-corps"><b>Tableau</b><small>Pour écrire et dessiner en grand, pendant une séance</small></span><span class="chev" aria-hidden="true">›</span></a></div>`;
     }
     h += `<section><div class="niveau">${losange(nv.n)}<span class="l-corps"><b>Niveau ${nv.n}</b><small>${pl(nv.xp, 'point')} · encore ${nv.haut - nv.xp} pour le niveau ${nv.n + 1}</small><span class="jauge"><i style="width:${Math.round((100 * (nv.xp - nv.bas)) / (nv.haut - nv.bas))}%"></i></span></span></div>`;
     h += `<div class="chiffres" style="margin-top:8px"><div><b>${sj.n}</b><span>${sj.n > 1 ? 'jours de série' : 'jour de série'}</span></div><div><b>${Math.max(E.rec || 0, sj.n)}</b><span>record</span></div><div><b>${P.total()}</b><span>questions en tout</span></div></div></section>`;
@@ -14640,12 +14695,14 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     }
     h += `<section><h2>Partager</h2><div class="bloc"><p style="margin:0 0 10px">Un résumé en texte, à coller dans un message avant une séance avec ton enseignant.</p><button class="btn-2" data-a="copier">Copier le bilan</button><textarea class="copie" id="copie" readonly hidden aria-label="Bilan en texte"></textarea><p class="petit" id="copie-msg" role="status" style="margin:8px 0 0"></p></div></section>`;
     h += `<section><h2>Réglages</h2><div class="bloc"><b>Objectif du jour</b><div class="segments">${[[6, 'Court · 6'], [12, 'Normal · 12'], [18, 'Long · 18']].map(([v, n]) => `<button data-a="objectif" data-n="${v}" aria-pressed="${E.obj === v}">${n}</button>`).join('')}</div><p class="petit" style="margin:8px 0 0">Le nombre de questions de la séance du jour. Un jour compte pour ta série dès ${P.SEUIL_JOUR} questions.</p></div>`;
-    h += `<div class="bloc"><b>Style</b><div class="liste" style="margin-top:8px">${ligneStyle()}</div></div>`;
-    h += `<div class="bloc"><b>Apparence</b><div class="segments">${[['auto', 'Comme l\'appareil'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([v, n]) => `<button data-a="theme" data-t="${v}" aria-pressed="${E.theme === v}">${n}</button>`).join('')}</div></div>`;
+    h += `<div class="bloc"><b>Style et apparence</b><div class="liste" style="margin-top:8px">${ligneStyle()}</div></div>`;
     h += `<div class="bloc"><b>Mode présentation</b><p class="petit" style="margin:6px 0 0">Pour montrer l'appli pendant une séance, en partage d'écran ou sur un grand écran : tout s'affiche en grand, sans points ni série. Rien de ce qui est fait pendant la présentation n'est enregistré : en sortant, la progression revient telle qu'elle était.</p><div class="actions"><button class="btn-2" data-a="pres-entrer">Passer en mode présentation</button></div></div>`;
     const cpB = !P.presentation && P.copieDispo();
+    if (msgReprise) plis.sauvegarde = true;
+    h += `</section>`;
     h +=
-      `<div class="bloc" id="sauvegarde"><b>Ta progression et ton code de sauvegarde</b><p class="petit" style="margin:6px 0 0">${
+      `<section class="plis">` +
+      pli('sauvegarde', "Changer d'appareil", 'Ta progression en un code, à coller sur un autre téléphone', `<div id="sauvegarde"><p class="petit" style="margin:0">${
         P.stockOK
           ? "Ta progression n'est enregistrée que sur cet appareil, dans ce navigateur. Ton code de sauvegarde la contient en entier : copie-le et garde-le dans un message, à toi-même ou à ton enseignant. Sur un autre appareil, ou si celui-ci a tout effacé, colle-le ici pour tout retrouver."
           : "Ce navigateur refuse d'enregistrer : la progression sera perdue à la fermeture de la page. Copie ton code de sauvegarde avant de partir, ou essaie hors navigation privée."
@@ -14653,7 +14710,8 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       (cpB ? `<p class="petit" style="margin:6px 0 0">Cet appareil garde une copie de secours plus complète (${pl(P.avec(cpB.etat, P.total), 'question')}). <button class="lien-b" data-a="copie-reprendre">La retrouver</button></p>` : '') +
       `<div class="actions"><button class="btn-2" data-a="code-copier">Copier mon code</button><button class="btn-2" data-a="code-reprendre">Reprendre une sauvegarde</button></div>` +
       `<textarea class="copie code" id="code-zone" readonly hidden aria-label="Code de sauvegarde"></textarea><p class="petit" id="code-msg" role="status" style="margin:8px 0 0"></p><div id="code-apercu"></div>` +
-      `<div id="zone-effacer"><button class="lien-b" data-a="effacer">Effacer toute la progression</button></div></div></section>`;
+      `<div id="zone-effacer"><button class="lien-b" data-a="effacer">Effacer toute la progression</button></div></div>`) +
+      `</section>`;
     poser(h);
     preparerCode();
     if (msgReprise) {
@@ -15459,18 +15517,26 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       ouvrirNote($('#rep-q' + el.dataset.k), Object.assign({ type: 'aide', b: b.id, chap: c.id, q: `Exercice du manuel : ${texte(quoi)} (${ou})` }, dem ? { dem } : {}));
     } else if (a === 'style') {
       CL.decor.choisir(el.dataset.s);
-      const g = $('#st-grille'),
-        s = CL.decor.actuel();
-      if (g) g.innerHTML = cartesStyle();
-      const m = $('#style-msg');
-      if (m) m.textContent = `Style ${s.nom} choisi.`;
+      styleChange = true;
+      const s = CL.decor.actuel();
+      $$('.st-grille').forEach((g) => (g.innerHTML = cartesStyle()));
+      $$('#style-msg, .st-msg').forEach((m) => (m.textContent = `Style ${s.nom} choisi.`));
       const nb = $(`[data-a="style"][data-s="${s.id}"]`);
       if (nb) nb.focus({ preventScroll: true });
     } else if (a === 'theme') {
       P.E.theme = el.dataset.t;
       P.sauver();
       appliquerTheme();
-      vueBilan();
+      const f = $('#feuille-style');
+      if (f && f.open) {
+        styleChange = true;
+        $$('#feuille-style [data-a="theme"]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === P.E.theme));
+        const m = $('#feuille-style .st-msg');
+        if (m) m.textContent = `${THEMES[P.E.theme]} choisi.`;
+      } else vueBilan();
+    } else if (a === 'style-ouvrir') ouvrirStyle();
+    else if (a === 'style-fermer') {
+      fermerStyle();
     } else if (a === 'manuel') {
       const { c } = CHAP[el.dataset.c],
         it = c.faire[+el.dataset.k],
