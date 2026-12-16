@@ -885,6 +885,60 @@ html.pres .balise::after{display:none}
 .champ-t.presque{border-color:var(--vu);background:var(--vu-fond)}
 .q-aide.presque{color:var(--vu)}
 
+/* ---------- pensé pour le téléphone : « 5 minutes », cartes discrètes, leçon en fiches, parties repliées ---------- */
+.vite{display:flex;align-items:center;gap:14px;width:100%;margin-top:4px;padding:16px;border:2px solid var(--accent);border-radius:var(--r-carte);background:var(--accent-doux);color:var(--encre);text-align:left;cursor:pointer;font:inherit}
+.vite .l-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.vite b{font:800 22px/1.1 var(--f-titre)}
+.vite small{font-size:13.5px;line-height:1.35;color:var(--encre-2)}
+.vite-ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--sur-accent)}
+.vite-ic svg{width:28px;height:28px}
+.vite-go{flex:none;padding:10px 16px;border-radius:99px;background:var(--accent);color:var(--sur-accent);font:700 15px/1 var(--f-titre)}
+.vite:active{transform:scale(.98)}
+.vite+.seance{margin-top:12px}
+.plus-bas{margin-top:26px}
+.point.discret{border:1px solid var(--trait);padding:13px 14px;gap:8px}
+.point.discret b{font-size:16px}
+.point.discret p{font-size:14px}
+.plus-bas .point.discret:first-of-type{margin-top:0}
+.raccourcis{margin-top:14px}
+.raccourcis .r-ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--accent-doux);color:var(--accent)}
+.raccourcis .r-ic svg{width:22px;height:22px}
+.nouveau-chap{margin:-2px 0 10px}
+.essentiel{margin-top:26px}
+.fiches-l{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .2s ease}
+.fiches-l::-webkit-scrollbar{display:none}
+.fiches-l:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r-carte)}
+.fiche-l{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;padding:14px 16px 16px;background:var(--feuille);border:1px solid var(--trait);border-radius:var(--r-carte)}
+.fiche-l>h3{margin:0 0 8px}
+.fiche-l>.fl-num+h3{margin-top:2px}
+.fiche-l>p:first-child,.fiche-l>.regle:first-child{margin-top:0}
+.fl-num{margin:0;font:700 12px/1 var(--f-texte);letter-spacing:.06em;color:var(--encre-2)}
+.fl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.fl-b{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--trait);background:var(--feuille);color:var(--encre);font:400 26px/1 var(--f-texte);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.fl-b:disabled{opacity:.35;cursor:default}
+.fl-points{display:flex;gap:6px;align-items:center}
+.fl-points i{width:7px;height:7px;border-radius:4px;background:var(--trait);transition:width .2s}
+.fl-points i.on{width:18px;background:var(--accent)}
+.fl-pos{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plis{margin-top:26px}
+.pli{background:var(--feuille);border:1px solid var(--trait);border-radius:var(--r-carte)}
+.pli+.pli{margin-top:8px}
+.pli>summary{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none;min-height:58px;box-sizing:border-box}
+.pli>summary::-webkit-details-marker{display:none}
+.pli>summary .l-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pli>summary b{font:700 16px/1.25 var(--f-titre)}
+.pli>summary small{font-size:13px;color:var(--encre-2)}
+.pli>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--encre-2);border-bottom:2px solid var(--encre-2);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
+.pli[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.pli-corps{padding:12px 16px 16px;border-top:1px solid var(--trait)}
+.pli-corps>.manuel:first-child{margin-top:0}
+.pli-corps .livres{margin-top:0}
+.classe-l{margin-top:18px}
+/* les tableaux de leçon passent à la ligne au lieu de déborder (pas en présentation, où l'écran est large) */
+html:not(.pres) th,html:not(.pres) td{white-space:normal;hyphens:auto;-webkit-hyphens:auto}
+html:not(.pres) td:last-child{min-width:0}
+html:not(.pres) th{letter-spacing:.03em}
+@media (prefers-reduced-motion: reduce){.fiches-l,.fl-points i{transition:none}.vite:active{transform:none}}
 /* ---------- le défi du jour ---------- */
 .defi{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:var(--r-carte);background:var(--feuille);border:1.5px solid var(--accent)}
 .defi .l-corps{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -13844,6 +13898,31 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       })
       .join('')}</div>`;
   }
+  /* ---------- « 5 minutes » : une partie courte, pensée pour le téléphone ----------
+     4 savoir-faire, 2 questions chacun : d'abord ce qui est à revoir et ce que la classe travaille (déjà vu), puis du nouveau de la classe,
+     puis ce qui a déjà été vu ailleurs. Un chapitre différent pour chacun quand c'est possible. */
+  const ECLAIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2.500L5 13.500h5.800L9.800 21.500 19 10h-5.900z" fill="currentColor"/></svg>';
+  let rapideFile = null;
+  function fileRapide() {
+    const E = P.E,
+      vu = (id) => !!(E.sav[id] && E.sav[id].n > 0),
+      tous = Object.keys(SAV),
+      enCl = tous.filter((id) => P.enClasse(SAV[id].c.id)),
+      dus = P.aRevoir();
+    const pool = [...new Set([...dus.filter((id) => enCl.includes(id)), ...melange(enCl.filter(vu)), ...dus, ...enCl.filter((id) => !vu(id)), ...melange(tous.filter(vu)), ...P.seance().file])];
+    const choix = [],
+      chaps = new Set();
+    for (const id of pool) if (choix.length < 4 && !chaps.has(SAV[id].c.id)) (choix.push(id), chaps.add(SAV[id].c.id));
+    for (const id of pool) if (choix.length < 4 && !choix.includes(id)) choix.push(id);
+    if (!choix.length) choix.push(tous[0]);
+    const file = melange([...choix, ...choix]);
+    return { file, tags: file.map((id) => (vu(id) ? null : 'nouv')), sujets: [...new Set(choix.map((id) => SAV[id].b.nom.toLowerCase()))] };
+  }
+  function lancerRapide() {
+    const r = rapideFile || fileRapide();
+    rapideFile = null;
+    demarrer({ mode: 'rapide', titre: '5 minutes', file: r.file, tags: r.tags });
+  }
   function vueAccueil() {
     const E = P.E,
       d = CL.maintenant(),
@@ -13876,30 +13955,16 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     if (se.ret.length) lignes.push(`À retravailler : ${savoirsNom(se.ret)}`);
     if (se.nouv.length) lignes.push(`Nouveau : ${savoirsNom(se.nouv)}`);
     if (!lignes.length && se.file.length) lignes.push("Entretien de ce que tu sais déjà");
+    /* d'abord le jeu rapide : quelques minutes sur ce que la classe travaille en ce moment */
+    rapideFile = fileRapide();
+    h += `<button class="vite" data-a="rapide"><span class="vite-ic" aria-hidden="true">${ECLAIR}</span><span class="l-corps"><b>5 minutes</b><small>${pl(rapideFile.file.length, 'question')} · ${rapideFile.sujets.join(', ')}</small></span><span class="vite-go">Jouer</span></button>`;
     h += `<div class="seance">${anneau(j.q / obj, 86, 9, `${j.q}<small>sur ${obj}</small>`)}<div><h2>Aujourd'hui</h2><p class="s-nom">${fait ? 'Objectif atteint' : j.q ? 'Continue ta séance' : 'Séance du jour'}</p></div><ul>${lignes.map((l) => `<li><span>${l}</span></li>`).join('')}</ul>`;
     if (se.file.length) h += `<button class="btn-clair" data-a="seance">${fait ? 'Faire une séance en plus' : j.q ? 'Continuer' : 'Commencer'} · ${pl(se.file.length, 'question')}</button>`;
     h += `</div>`;
+    if (!P.presentation) h += defiHTML(P.defi());
     h += `<div class="semaine" role="img" aria-label="Jours travaillés cette semaine">${P.semaine()
       .map((x) => `<div class="${x.actif ? 'fait' : x.repos ? 'repos' : ''}${x.auj ? ' auj' : ''}"><span>${x.lettre}</span><i></i></div>`)
       .join('')}</div><p class="semaine-txt">${phraseSerie(sj)} <button class="lien-r" data-a="repos-ouvrir" aria-expanded="${reposOuvert}" aria-controls="repos">Jours de repos</button></p>${reposOuvert ? panneauRepos() : ''}`;
-    if (!P.presentation) h += defiHTML(P.defi());
-    /* nouveau : les styles, proposés jusqu'à ce qu'elle en ait choisi un (même Classique) */
-    if (!P.presentation && !CL.decor.choisi()) {
-      const noms = CL.decor.dispo().filter((s) => s.id !== 'classique').map((s) => s.nom);
-      h += `<div class="point"><b>Nouveau : choisis ton style</b><p>${noms.slice(0, -1).join(', ')} ou ${noms[noms.length - 1]} : des couleurs et un décor pour ton appli.</p><div class="actions"><a class="btn" href="#style">Voir les styles</a></div></div>`;
-    }
-    /* mettre la progression à l'abri : dès 12 questions, puis toutes les 30 questions, ou au bout de 3 jours s'il y a du nouveau */
-    const depuis = P.total() - (E.sauvQ || 0);
-    if (!codeMis && P.total() >= 12 && (!E.sauv || depuis >= 30 || (depuis >= 6 && P.ecart(E.sauv, P.jour()) >= 3))) {
-      h += `<div class="point"><b>Mets ta progression à l'abri</b><p>Elle n'est enregistrée que sur cet appareil, et un navigateur peut l'effacer. Copie ton code de sauvegarde et envoie-le-toi dans un message, ou à ton enseignant : tu retrouveras tout dans « Progrès ».${E.sauv ? ` Dernière copie le ${dateCourte(E.sauv)}${depuis > 0 ? `, ${pl(depuis, 'question')} depuis` : ''}.` : ''}</p><button class="btn" data-a="code-copier">Copier mon code de sauvegarde</button><textarea class="copie code" id="code-zone" readonly hidden aria-label="Code de sauvegarde"></textarea><p class="petit" id="code-msg" role="status" style="margin:0"></p></div>`;
-      preparerCode();
-    }
-    /* pour bien démarrer : faire le point, une branche à la fois (la première qui n'est pas faite) */
-    const aFaire = CL.branches.filter((b) => b.point && !E.point[b.id]);
-    if (aFaire.length) {
-      const b = aFaire[0];
-      h += `<div class="point"><b>${b.point.titre}</b><p>${pl(pointFile(b).length, 'question')} pour repérer ce que tu sais déjà. La séance du jour s'adapte ensuite : ce qui est acquis n'est plus proposé comme nouveau.</p>${aFaire.length > 1 ? `<p class="petit">Encore ${pl(aFaire.length - 1, 'branche')} après celle-ci, une à la fois.</p>` : ''}<button class="btn" data-a="point" data-b="${b.id}">Faire le point</button></div>`;
-    }
     const nouvF = P.fichesNouvelles(),
       nouvT = P.testsNouveaux();
     if (nouvF.length || nouvT.length) {
@@ -13907,24 +13972,43 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         tt = nouvT[nouvT.length - 1];
       h += `<section><h2>De ton enseignant</h2><div class="liste">`;
       if (tt) h += `<a class="ligne" href="#tests">${glyphe(BR[tt.branche])}<span class="l-corps"><b>Test à blanc : ${tt.titre}</b><small>${nouvT.length > 1 ? `Et ${pl(nouvT.length - 1, 'autre test', 'autres tests')} à faire, dans Tests à blanc` : `${BR[tt.branche].nom} · ${tt.duree} minutes · à faire avant le vrai test`}</small></span><span class="etiq e-nouv">Nouveau</span></a>`;
-      if (d) h += `<a class="ligne" href="#questions"><span class="l-corps"><b>${d.titre}</b><small>${nouvF.length > 1 ? `Et ${pl(nouvF.length - 1, 'autre fiche', 'autres fiches')} à lire, dans Questions` : 'Une nouvelle fiche à lire, dans Questions'}</small></span><span class="etiq e-nouv">Nouvelle</span></a>`;
+      if (d) h += `<a class="ligne" href="#questions"><span class="l-corps"><b>${d.titre}</b><small>${nouvF.length > 1 ? `Et ${pl(nouvF.length - 1, 'autre fiche', 'autres fiches')} à lire, dans Progrès` : 'Une nouvelle fiche à lire, aussi dans Progrès'}</small></span><span class="etiq e-nouv">Nouvelle</span></a>`;
       h += `</div></section>`;
-    }
-    if (E.notes.length) {
-      const ne = E.notes.filter((n) => !n.env).length;
-      h += `<section><h2>Tes questions</h2><div class="liste"><a class="ligne" href="#questions"><span class="l-corps"><b>${pl(E.notes.length, 'question')}</b><small>${ne ? `${ne} pas encore envoyée${ne > 1 ? 's' : ''} à ton enseignant` : 'Tout est envoyé à ton enseignant'}</small></span><span class="chev" aria-hidden="true">›</span></a></div></section>`;
     }
     if (E.dernier && CHAP[E.dernier]) {
       const { c, b } = CHAP[E.dernier];
       h += `<section><h2>Reprendre</h2><div class="liste"><a class="ligne" href="#${c.id}">${glyphe(b)}<span class="l-corps"><b>${c.titre}</b><small>${b.nom}</small></span>${balise(P.etatChap(c))}</a></div></section>`;
     }
-    h += `<section><h2>Tes branches</h2>${tuiles()}</section>`;
+    /* plus bas, en plus petit : ce qui ne presse pas */
+    const avant = h.length;
+    /* pour bien démarrer : faire le point, une branche à la fois (la première qui n'est pas faite) */
+    const aFaire = CL.branches.filter((b) => b.point && !E.point[b.id]);
+    if (aFaire.length) {
+      const b = aFaire[0];
+      h += `<div class="point discret"><b>${b.point.titre}</b><p>${pl(pointFile(b).length, 'question')} pour repérer ce que tu sais déjà. La séance du jour s'adapte ensuite : ce qui est acquis n'est plus proposé comme nouveau.</p>${aFaire.length > 1 ? `<p class="petit">Encore ${pl(aFaire.length - 1, 'branche')} après celle-ci, une à la fois.</p>` : ''}<button class="btn-2" data-a="point" data-b="${b.id}">Faire le point</button></div>`;
+    }
+    /* mettre la progression à l'abri : dès 12 questions, puis toutes les 30 questions, ou au bout de 3 jours s'il y a du nouveau */
+    const depuis = P.total() - (E.sauvQ || 0);
+    if (!codeMis && P.total() >= 12 && (!E.sauv || depuis >= 30 || (depuis >= 6 && P.ecart(E.sauv, P.jour()) >= 3))) {
+      h += `<div class="point discret"><b>Mets ta progression à l'abri</b><p>Elle n'est enregistrée que sur cet appareil, et un navigateur peut l'effacer. Copie ton code de sauvegarde et envoie-le-toi dans un message, ou à ton enseignant : tu retrouveras tout dans « Progrès ».${E.sauv ? ` Dernière copie le ${dateCourte(E.sauv)}${depuis > 0 ? `, ${pl(depuis, 'question')} depuis` : ''}.` : ''}</p><button class="btn-2" data-a="code-copier">Copier mon code de sauvegarde</button><textarea class="copie code" id="code-zone" readonly hidden aria-label="Code de sauvegarde"></textarea><p class="petit" id="code-msg" role="status" style="margin:0"></p></div>`;
+      preparerCode();
+    }
+    /* nouveau : les styles, proposés jusqu'à ce qu'elle en ait choisi un (même Classique) */
+    if (!P.presentation && !CL.decor.choisi()) {
+      const noms = CL.decor.dispo().filter((s) => s.id !== 'classique').map((s) => s.nom);
+      h += `<div class="point discret"><b>Nouveau : choisis ton style</b><p>${noms.slice(0, -1).join(', ')} ou ${noms[noms.length - 1]} : des couleurs et un décor pour ton appli.</p><div class="actions"><a class="btn-2" href="#style">Voir les styles</a></div></div>`;
+    }
+    if (E.notes.length) {
+      const ne = E.notes.filter((n) => !n.env).length;
+      h += `<section><h2>Tes questions</h2><div class="liste"><a class="ligne" href="#questions"><span class="l-corps"><b>${pl(E.notes.length, 'question')}</b><small>${ne ? `${ne} pas encore envoyée${ne > 1 ? 's' : ''} à ton enseignant` : 'Tout est envoyé à ton enseignant'}</small></span><span class="chev" aria-hidden="true">›</span></a></div></section>`;
+    }
+    if (h.length > avant) h = h.slice(0, avant) + `<section class="plus-bas"><h2>Et aussi</h2>${h.slice(avant)}</section>`;
     poser(h);
   }
 
   /* ---------- parcours ---------- */
   function vueBranches() {
-    let h = `<header><h1>Parcours</h1><p class="chapeau">Chaque branche est un sentier : les chapitres se suivent dans l'ordre du programme de 11e et, quand c'est possible, de tes manuels.</p></header>`;
+    let h = `<header><h1>Exercices</h1><p class="chapeau">Choisis une branche, puis un chapitre : les exercices sont en haut, la leçon en petites fiches juste dessous.</p></header>`;
     h += `<section class="cherche" role="search"><label class="tb-lab" for="cherche">Rechercher un exercice</label><input type="search" id="cherche" class="champ-t" value="${echap(cherche)}" placeholder="174, GM16, fraction, Pythagore…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="cherche-res"></div></section>`;
     const dus = P.presentation ? [] : P.aRevoir().slice(0, 6);
     if (dus.length) {
@@ -13942,10 +14026,11 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       du = {},
       ou = P.ici(b);
     P.aRevoir().forEach((id) => (du[SAV[id].c.id] = (du[SAV[id].c.id] || 0) + 1));
-    let h = `<a class="retour-lien" href="#branches">‹ Parcours</a><header class="b-${b.id}"><h1><span class="sur">${b.nom}</span></h1><p class="chapeau">${b.intro}</p></header>`;
+    let h = `<a class="retour-lien" href="#branches">‹ Exercices</a><header class="b-${b.id}"><h1><span class="sur">${b.nom}</span></h1><p class="chapeau">${b.intro}</p></header>`;
+    let livres = '';
     if (b.manuels) {
       const mb = P.manuelBranche(b);
-      h += `<div class="bloc livres"><b>Tes manuels</b><ul>${b.manuels.livres.map((l) => `<li>${l}</li>`).join('')}</ul>${b.manuels.note ? `<p class="petit">${b.manuels.note}</p>` : ''}${mb.tot ? `<p class="petit">Dans chaque chapitre, la liste « Dans tes manuels » te dit quoi faire et à quelle page${CL.pages ? ', et le bouton « Ouvrir » t’affiche ces pages ici' : ''}.${P.presentation ? '' : ` Tu en as coché ${mb.ok} sur ${mb.tot}.`}</p>` : ''}</div>`;
+      livres = `<div class="bloc livres"><b>Tes manuels</b><ul>${b.manuels.livres.map((l) => `<li>${l}</li>`).join('')}</ul>${b.manuels.note ? `<p class="petit">${b.manuels.note}</p>` : ''}${mb.tot ? `<p class="petit">Dans chaque chapitre, la liste « Dans tes manuels » te dit quoi faire et à quelle page${CL.pages ? ', et le bouton « Ouvrir » t’affiche ces pages ici' : ''}.${P.presentation ? '' : ` Tu en as coché ${mb.ok} sur ${mb.tot}.`}</p>` : ''}</div>`;
     }
     if (b.point && !P.presentation) {
       const fait = E.point[b.id];
@@ -13968,6 +14053,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     }
     const fb = fichesDe(b.id);
     if (fb.length) h += `<section><h2>Les fiches de ton enseignant · ${fb.length}</h2>${fb.slice().reverse().map((d) => ficheHTML(d, false, true)).join('')}</section>`;
+    if (livres) h += P.presentation ? livres : `<section class="plis"><h2>Pour aller plus loin</h2>${pli(b.id + '|livres', 'Tes manuels', pl(b.manuels.livres.length, 'livre'), livres.replace('<div class="bloc livres"><b>Tes manuels</b>', '<div class="livres">'))}</section>`;
     poser(h);
   }
   function leconHTML(lecon) {
@@ -14135,60 +14221,163 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     const R = chercher(cherche);
     z.innerHTML = R.length ? `<p class="petit" role="status" style="margin:8px 0">${pl(R.length, 'résultat')}${R.length === 40 ? ' (les 40 premiers)' : ''}</p><div class="liste">${R.map(resultatHTML).join('')}</div>` : `<p class="petit" role="status" style="margin:8px 0">Rien trouvé. Essaie un numéro de page (174), une activité (GM16) ou un mot (fraction, Pythagore, passé composé).</p>`;
   }
-  function sectionManuel(c) {
+  function sectionManuel(c, plie) {
     const avecPages = c.faire.some(([ou]) => infoPages(c, ou)),
       avecCorr = c.faire.some(([ou]) => (infoPages(c, ou) || [])[2]);
-    let h = `<section><h2>Dans tes manuels</h2><p class="petit" style="margin:-4px 0 10px">${avecPages ? 'Ouvre les pages ici ou dans ton livre, écris tes réponses sous la ligne, puis coche ce que tu as fait' : 'Écris tes réponses sous la ligne, puis coche ce que tu as fait dans tes livres'} : ton enseignant le verra dans ton bilan. <span id="man-compte">${compteManuel(c)}</span></p><div class="liste">`;
+    let h = `${plie ? '<div>' : '<section><h2>Dans tes manuels</h2>'}<p class="petit" style="margin:${plie ? '0' : '-4px'} 0 10px">${avecPages ? 'Ouvre les pages ici ou dans ton livre, écris tes réponses sous la ligne, puis coche ce que tu as fait' : 'Écris tes réponses sous la ligne, puis coche ce que tu as fait dans tes livres'} : ton enseignant le verra dans ton bilan. <span id="man-compte">${compteManuel(c)}</span></p><div class="liste">`;
     c.faire.forEach((it, k) => (h += `<div class="ligne-m">${ligneManuel(c, it, k)}${actionsManuel(c, it, k)}</div>`));
     h += `</div>`;
     if (avecCorr) h += `<p class="petit" style="margin-top:10px"><b>Corrigés.</b> Fais d'abord l'exercice, puis ouvre « Corrigé » pour te corriger. Ce sont les corrigés des enseignants : tu y trouveras les réponses, parfois avec des remarques qui s'adressent à l'enseignant. Quand il n'y a pas de bouton « Corrigé », montre ton travail à ton enseignant.</p>`;
     else if (c.corrige) h += `<p class="petit" style="margin-top:10px"><b>Corrigé.</b> ${c.corrige}</p>`;
-    return h + `</section>`;
+    return h + (plie ? `</div>` : `</section>`);
   }
   const boutonClasse = (c) => {
     const ec = P.enClasse(c.id);
     return `<button class="ligne coche classe-b${ec ? ' fait' : ''}" data-a="classe" data-c="${c.id}" aria-pressed="${ec}"><span class="case-m" aria-hidden="true"></span><span class="l-corps"><b>Ta classe travaille ce chapitre en ce moment</b><small>${ec ? 'La séance du jour le fait passer en premier.' : "Coche-le si c'est le cas : la séance du jour le fera passer en premier."}</small></span></button>`;
   };
+  /* ---------- la leçon en fiches : une fiche par titre « # » (une leçon sans titres est coupée tous les cinq éléments,
+     sans séparer un exemple de ses calculs) ; on les fait défiler du doigt, une à la fois ---------- */
+  function fichesLecon(lecon) {
+    const F = [];
+    let cur = null;
+    for (const l of lecon || []) {
+      if (typeof l === 'string' && l.startsWith('# ')) {
+        cur = { titre: l.slice(2), lignes: [] };
+        F.push(cur);
+        continue;
+      }
+      if (!cur) {
+        cur = { titre: '', lignes: [] };
+        F.push(cur);
+      }
+      cur.lignes.push(l);
+    }
+    const out = [];
+    for (const fi of F) {
+      if (fi.lignes.length <= 7) {
+        out.push(fi);
+        continue;
+      }
+      let part = [];
+      fi.lignes.forEach((l, i) => {
+        part.push(l);
+        const suiv = fi.lignes[i + 1],
+          suite = typeof suiv === 'string' && suiv.startsWith('= ');
+        if (part.length >= 5 && !suite && i < fi.lignes.length - 2) {
+          out.push({ titre: fi.titre, lignes: part });
+          part = [];
+        }
+      });
+      if (part.length) out.push({ titre: fi.titre, lignes: part });
+    }
+    return out.filter((x) => x.lignes.length);
+  }
+  function fichesHTML(c) {
+    const F = fichesLecon(c.lecon),
+      n = F.length;
+    if (!n) return '';
+    const fiches = F.map((x, k) => `<article class="fiche-l" aria-label="Fiche ${k + 1} sur ${n}">${n > 1 ? `<p class="fl-num">${k + 1} / ${n}</p>` : ''}${x.titre ? `<h3>${t(x.titre)}</h3>` : ''}${leconHTML(x.lignes)}</article>`).join('');
+    return (
+      `<section class="essentiel" id="essentiel"><h2>L'essentiel${n > 1 ? ` · ${pl(n, 'fiche')}` : ''}</h2>` +
+      `<div class="fiches-l${n > 1 ? '' : ' seule'}" id="fiches-l" tabindex="0">${fiches}</div>` +
+      (n > 1 ? `<div class="fl-nav"><button class="fl-b" data-a="fl" data-d="-1" aria-label="Fiche précédente" disabled>‹</button><span class="fl-points" aria-hidden="true">${F.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span><span class="fl-pos" id="fl-pos" role="status">1 sur ${n}</span><button class="fl-b" data-a="fl" data-d="1" aria-label="Fiche suivante">›</button></div>` : '') +
+      `</section>`
+    );
+  }
+  /* le défilement des fiches : la hauteur suit la fiche affichée, les points et les flèches aussi */
+  function suivreFiches() {
+    const z = $('#fiches-l');
+    if (!z) return;
+    const F = [...z.children];
+    let att = null;
+    const maj = () => {
+      const k = Math.max(0, Math.min(F.length - 1, Math.round(z.scrollLeft / Math.max(1, z.clientWidth + 12))));
+      z.style.height = F[k].offsetHeight + 'px';
+      const pos = $('#fl-pos');
+      if (pos) pos.textContent = `${k + 1} sur ${F.length}`;
+      $$('.fl-points i').forEach((x, i) => x.classList.toggle('on', i === k));
+      const [av, ap] = $$('.fl-b');
+      if (av) av.disabled = k === 0;
+      if (ap) ap.disabled = k === F.length - 1;
+    };
+    z.addEventListener('scroll', () => {
+      clearTimeout(att);
+      att = setTimeout(maj, 60);
+    });
+    maj();
+    /* les figures et les polices arrivent un peu après : la hauteur se recale */
+    setTimeout(maj, 300);
+  }
+  /* les parties repliées (le manuel, les liens) restent ouvertes ou fermées d'un affichage à l'autre */
+  const plis = {};
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      const d = e.target;
+      if (d && d.dataset && d.dataset.pli) plis[d.dataset.pli] = d.open;
+    },
+    true
+  );
+  const pli = (cle, titre, sous, corps, cl) => `<details class="pli${cl ? ' ' + cl : ''}" data-pli="${cle}"${plis[cle] ? ' open' : ''}><summary><span class="l-corps"><b>${titre}</b>${sous ? `<small>${sous}</small>` : ''}</span></summary><div class="pli-corps">${corps}</div></details>`;
   function vueChapitre({ c, b, p }) {
     const E = P.E,
       auj = P.jour();
     E.dernier = c.id;
     P.sauver();
     const commence = c.savoirs.some((s) => E.sav[s.id] && E.sav[s.id].n);
-    let h = `<a class="retour-lien" href="#${b.id}">‹ ${b.nom}</a><header class="b-${b.id}"><p class="surtitre">${p.titre}</p><h1><span class="sur">${c.titre}</span></h1><p class="chapeau">${c.resume}</p>${c.manuel ? `<p class="manuel"><b>Dans ton manuel.</b> ${c.manuel}</p>` : ''}</header>`;
-    if (!P.presentation) h += `<div class="liste classe-l">${boutonClasse(c)}</div>`;
-    for (const d of (CL.docsProf && CL.docsProf[c.id]) || []) h += ficheHTML(d, true);
-    h += `<details class="lecon"${commence && !P.presentation ? '' : ' open'}><summary>L'essentiel</summary><div class="lecon-corps">${leconHTML(c.lecon)}</div></details>`;
-    /* un atelier interactif (schémas à toucher, animations), monté après l'affichage : CL.ateliers[c.atelier](élément) */
-    const atelier = c.atelier && CL.ateliers && CL.ateliers[c.atelier];
-    if (atelier) h += `<section><h2>Explorer</h2><div class="atelier" id="atelier"></div></section>`;
-    h += `<section><h2>S'entraîner</h2><div class="liste">`;
+    const pres = P.presentation;
+    let h = `<a class="retour-lien" href="#${b.id}">‹ ${b.nom}</a><header class="b-${b.id}"><p class="surtitre">${p.titre}</p><h1><span class="sur">${c.titre}</span></h1><p class="chapeau">${c.resume}</p>${pres && c.manuel ? `<p class="manuel"><b>Dans ton manuel.</b> ${c.manuel}</p>` : ''}</header>`;
+    /* les morceaux de la page */
+    let entr = `<section><h2>S'entraîner</h2>`;
+    if (!pres && !commence && c.lecon && c.lecon.length) entr += `<p class="petit nouveau-chap">Nouveau chapitre ? <button class="lien-r" data-a="vers-essentiel">Lis d'abord L'essentiel</button>, juste en dessous.</p>`;
+    entr += `<div class="liste">`;
     for (const s of c.savoirs) {
       const f = E.sav[s.id],
         n = P.niv(s.id),
         ech = f && n >= 2 ? P.echeance(f) : null,
         du = ech && ech <= auj;
-      h += `<button class="ligne" data-a="serie" data-sav="${s.id}">${cases(n)}<span class="l-corps"><b>${s.titre}</b><small>${NIV[n]}${f && f.n ? ` · ${f.ok} justes sur ${f.n}` : ''}${ech && !du ? ` · à revoir ${quand(ech)}` : ''}</small></span>${du ? `<span class="etiq e-cons">À revoir</span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
+      entr += `<button class="ligne" data-a="serie" data-sav="${s.id}">${cases(n)}<span class="l-corps"><b>${s.titre}</b><small>${NIV[n]}${f && f.n ? ` · ${f.ok} justes sur ${f.n}` : ''}${ech && !du ? ` · à revoir ${quand(ech)}` : ''}</small></span>${du ? `<span class="etiq e-cons">À revoir</span>` : `<span class="chev" aria-hidden="true">›</span>`}</button>`;
     }
-    h += `</div>`;
-    if (c.savoirs.length > 1) h += `<div class="actions"><button class="btn" data-a="melange" data-c="${c.id}">Série mélangée (${N_MELANGE} questions)</button></div>`;
-    if (CL.fc) h += `<div class="liste fc-lien">${CL.fc.lien(c)}</div>`;
-    h += `${P.presentation ? '' : `<p class="petit" style="margin-top:14px">Une série réussie (5 sur 6) remplit deux cases. La troisième se remplit quand tu la réussis de nouveau un autre jour. Ensuite, l'appli te la repropose de plus en plus rarement : après 3 jours, une semaine, deux semaines, un mois.</p>`}</section>`;
-    if (c.faire && c.faire.length) h += sectionManuel(c);
-    if (CL.ecoute) h += CL.ecoute.section(c.id);
+    entr += `</div>`;
+    if (c.savoirs.length > 1) entr += `<div class="actions"><button class="btn" data-a="melange" data-c="${c.id}">Série mélangée (${N_MELANGE} questions)</button></div>`;
+    if (CL.fc) entr += `<div class="liste fc-lien">${CL.fc.lien(c)}</div>`;
+    entr += `${pres ? '' : `<p class="petit" style="margin-top:14px">Une série réussie (5 sur 6) remplit deux cases. La troisième se remplit quand tu la réussis de nouveau un autre jour. Ensuite, l'appli te la repropose de plus en plus rarement : après 3 jours, une semaine, deux semaines, un mois.</p>`}</section>`;
+    const docs = ((CL.docsProf && CL.docsProf[c.id]) || []).map((d) => ficheHTML(d, true)).join('');
+    /* un atelier interactif (schémas à toucher, animations), monté après l'affichage : CL.ateliers[c.atelier](élément) */
+    const atelier = c.atelier && CL.ateliers && CL.ateliers[c.atelier],
+      expl = atelier ? `<section><h2>Explorer</h2><div class="atelier" id="atelier"></div></section>` : '';
     const av = AVANT[c.id] || [],
       ap = APRES[c.id] || [];
+    let liens = '';
     if (av.length || ap.length) {
-      h += `<section><h2>Liens avec les autres chapitres</h2><div class="liens">`;
-      if (av.length) h += `<div><h3>Ce chapitre s'appuie sur</h3><div class="liste">${av.map((l) => lienHTML(l)).join('')}</div></div>`;
-      if (ap.length) h += `<div><h3>Il prépare</h3><div class="liste">${ap.map((l) => lienHTML(l)).join('')}</div></div>`;
-      h += `</div></section>`;
+      liens = `<div class="liens">`;
+      if (av.length) liens += `<div><h3>Ce chapitre s'appuie sur</h3><div class="liste">${av.map((l) => lienHTML(l)).join('')}</div></div>`;
+      if (ap.length) liens += `<div><h3>Il prépare</h3><div class="liste">${ap.map((l) => lienHTML(l)).join('')}</div></div>`;
+      liens += `</div>`;
     }
-    /* en présentation, pas de liste « À voir en séance » (rien n'est enregistré) : seulement Claude, s'il répond */
-    if (P.presentation) h += `<section class="ia-b"><h2>Une question ?</h2><div class="bloc"><div class="actions" style="margin-top:0"><button class="btn" data-a="ia" data-ctx="c" data-c="${c.id}">Demander à Claude</button></div></div></section>`;
-    else h += `<section><h2>Une question ?</h2><div class="bloc" id="note-chap"><p style="margin:0 0 12px">Si quelque chose n'est pas clair dans ce chapitre, <span class="ia-b">demande à Claude de te l'expliquer, ou </span>note-le : ça ira dans l'onglet Questions, pour ton enseignant.</p><div class="actions" style="margin-top:0"><button class="btn ia-b" data-a="ia" data-ctx="c" data-c="${c.id}">Demander à Claude</button><button class="btn-2" data-a="note-c" data-c="${c.id}">Je ne comprends pas quelque chose</button></div></div></section>`;
+    const ecoute = CL.ecoute ? CL.ecoute.section(c.id) : '';
+    if (pres) {
+      /* en présentation : la page d'avant, leçon ouverte et manuel déplié */
+      h += docs + `<details class="lecon" open><summary>L'essentiel</summary><div class="lecon-corps">${leconHTML(c.lecon)}</div></details>` + expl + entr;
+      if (c.faire && c.faire.length) h += sectionManuel(c);
+      h += ecoute;
+      if (liens) h += `<section><h2>Liens avec les autres chapitres</h2>${liens}</section>`;
+      h += `<section class="ia-b"><h2>Une question ?</h2><div class="bloc"><div class="actions" style="margin-top:0"><button class="btn" data-a="ia" data-ctx="c" data-c="${c.id}">Demander à Claude</button></div></div></section>`;
+    } else {
+      h += entr + docs + fichesHTML(c) + expl + ecoute;
+      const autres = [];
+      if (c.faire && c.faire.length) {
+        const m = P.manuelChap(c);
+        autres.push(pli(c.id + '|manuel', 'Avec ton manuel', `${pl(c.faire.length, 'activité')}${m.ok ? ` · ${m.ok} cochée${m.ok > 1 ? 's' : ''}` : ''}`, (c.manuel ? `<p class="manuel"><b>Dans ton manuel.</b> ${c.manuel}</p>` : '') + sectionManuel(c, true)));
+      }
+      if (liens) autres.push(pli(c.id + '|liens', 'Liens avec les autres chapitres', pl(av.length + ap.length, 'chapitre'), liens));
+      if (autres.length) h += `<section class="plis"><h2>Pour aller plus loin</h2>${autres.join('')}</section>`;
+      h += `<section><h2>Une question ?</h2><div class="bloc" id="note-chap"><p style="margin:0 0 12px">Si quelque chose n'est pas clair dans ce chapitre, <span class="ia-b">demande à Claude de te l'expliquer, ou </span>note-le : ça ira dans « Questions et fiches » (onglet Progrès), pour ton enseignant.</p><div class="actions" style="margin-top:0"><button class="btn ia-b" data-a="ia" data-ctx="c" data-c="${c.id}">Demander à Claude</button><button class="btn-2" data-a="note-c" data-c="${c.id}">Je ne comprends pas quelque chose</button></div></div></section>`;
+      h += `<div class="liste classe-l">${boutonClasse(c)}</div>`;
+    }
     poser(h);
     if (atelier && $('#atelier')) atelier($('#atelier'));
+    suivreFiches();
   }
 
   /* ---------- progrès ---------- */
@@ -14370,7 +14559,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   }
   function vueTests() {
     const bs = CL.branches.filter((b) => testsDe(b.id).length);
-    let h = `<a class="retour-lien" href="#branches">‹ Parcours</a><header><h1>Tests à blanc</h1><p class="chapeau">Des tests comme en classe, pour t'entraîner avant le vrai. Fais-les en temps limité, sans tes cours, puis corrige-toi : le corrigé donne les points, la marche à suivre explique chaque exercice.</p></header>`;
+    let h = `<a class="retour-lien" href="#branches">‹ Exercices</a><header><h1>Tests à blanc</h1><p class="chapeau">Des tests comme en classe, pour t'entraîner avant le vrai. Fais-les en temps limité, sans tes cours, puis corrige-toi : le corrigé donne les points, la marche à suivre explique chaque exercice.</p></header>`;
     if (!bs.length) h += `<div class="bloc"><p style="margin:0">Pas encore de test : ils arriveront ici, rangés par branche.</p></div>`;
     for (const b of bs) h += `<section><h2>${b.nom} · ${testsDe(b.id).length}</h2>${testsDe(b.id).slice().reverse().map((x) => testHTML(x)).join('')}</section>`;
     poser(h);
@@ -14407,7 +14596,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   };
   /* la pastille de l'onglet Questions : une fiche pas encore ouverte */
   function majPastille() {
-    const p = $('#barre a[data-n="questions"] .pastille');
+    const p = $('#barre .pastille');
     if (p) p.hidden = P.presentation || !P.fichesNouvelles().length;
   }
   function vueBilan() {
@@ -14421,6 +14610,11 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       nv = P.niveau(),
       sj = P.serieJours();
     let h = `<header><h1>Tes progrès</h1><p class="chapeau">Ta série, tes trophées et ce que tu as travaillé ces deux dernières semaines.</p></header>`;
+    if (!P.presentation) {
+      const nf = P.fichesNouvelles().length,
+        ne = E.notes.filter((n) => !n.env).length;
+      h += `<div class="liste raccourcis"><a class="ligne" href="#questions"><span class="r-ic" aria-hidden="true">${ICONES.questions}</span><span class="l-corps"><b>Questions et fiches</b><small>${[nf ? pl(nf, 'fiche nouvelle', 'fiches nouvelles') : 'Les fiches de ton enseignant', E.notes.length ? `${pl(E.notes.length, 'question')}${ne ? `, ${ne} à envoyer` : ''}` : 'tes questions pour lui'].join(' · ')}</small></span>${nf ? '<span class="etiq e-nouv">Nouveau</span>' : '<span class="chev" aria-hidden="true">›</span>'}</a><a class="ligne" href="#tableau"><span class="r-ic" aria-hidden="true">${ICONES.tableau}</span><span class="l-corps"><b>Tableau</b><small>Pour écrire et dessiner en grand, pendant une séance</small></span><span class="chev" aria-hidden="true">›</span></a></div>`;
+    }
     h += `<section><div class="niveau">${losange(nv.n)}<span class="l-corps"><b>Niveau ${nv.n}</b><small>${pl(nv.xp, 'point')} · encore ${nv.haut - nv.xp} pour le niveau ${nv.n + 1}</small><span class="jauge"><i style="width:${Math.round((100 * (nv.xp - nv.bas)) / (nv.haut - nv.bas))}%"></i></span></span></div>`;
     h += `<div class="chiffres" style="margin-top:8px"><div><b>${sj.n}</b><span>${sj.n > 1 ? 'jours de série' : 'jour de série'}</span></div><div><b>${Math.max(E.rec || 0, sj.n)}</b><span>record</span></div><div><b>${P.total()}</b><span>questions en tout</span></div></div></section>`;
     const gagnes = P.TROPHEES.filter((x) => E.troph[x.id]).length;
@@ -14489,13 +14683,14 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     sortir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4.500A1.500 1.500 0 0 1 20 5.500v13a1.500 1.500 0 0 1-1.500 1.500H14M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
   function barre() {
-    const lien = ([id, nom]) => `<a href="#${id}" data-n="${id}"><span class="n-g">${ICONES[id]}${id === 'questions' ? '<i class="pastille" aria-hidden="true" hidden></i>' : ''}</span><span>${nom}</span></a>`;
+    const lien = ([id, nom]) => `<a href="#${id}" data-n="${id}"><span class="n-g">${ICONES[id]}${id === (P.presentation ? 'questions' : 'bilan') ? '<i class="pastille" aria-hidden="true" hidden></i>' : ''}</span><span>${nom}</span></a>`;
     $('#barre-in').innerHTML = P.presentation
       ? `<p class="b-etat">Mode présentation · rien n'est enregistré</p>` +
-        [['branches', 'Parcours'], ['cartes', 'Cartes'], ['tableau', 'Tableau'], ['questions', 'Questions']].map(lien).join('') +
+        [['branches', 'Exercices'], ['cartes', 'Cartes'], ['tableau', 'Tableau'], ['questions', 'Questions']].map(lien).join('') +
         `<div class="b-item b-taille" role="group" aria-label="Taille de l'affichage"><span class="n-g"><button data-a="pres-taille" data-d="-1" aria-label="Plus petit"${taillePres ? '' : ' disabled'}>A−</button><button data-a="pres-taille" data-d="1" aria-label="Plus grand"${taillePres < TAILLES.length - 1 ? '' : ' disabled'}>A+</button></span><span>Taille</span></div>` +
         `<button class="b-item b-sortir" data-a="pres-quitter"><span class="n-g">${ICONES.sortir}</span><span>Terminer</span></button>`
-      : [['accueil', 'Accueil'], ['branches', 'Parcours'], ['cartes', 'Cartes'], ['tableau', 'Tableau'], ['questions', 'Questions'], ['bilan', 'Progrès']].map(lien).join('');
+      : /* sur le téléphone, quatre onglets : le Tableau (pour les séances) et les questions passent par Progrès */
+        [['accueil', 'Accueil'], ['branches', 'Exercices'], ['cartes', 'Cartes'], ['bilan', 'Progrès']].map(lien).join('');
   }
   function route() {
     /* un mode présentation oublié, ou ouvert par erreur, s'éteint de lui-même au bout de quelques heures */
@@ -14546,6 +14741,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       vueStyle();
       onglet = 'bilan';
     } else vueAccueil();
+    if (!P.presentation && (onglet === 'questions' || onglet === 'tableau')) onglet = 'bilan';
     $$('#barre a').forEach((a) => (a.dataset.n === onglet ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     majPastille();
   }
@@ -14953,7 +15149,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       p.n++;
       if (r.ok) p.ok++;
     });
-    const seuil = S.mode === 'seance' || S.mode === 'erreurs' ? 0.75 : 0.8;
+    const seuil = S.mode === 'seance' || S.mode === 'erreurs' || S.mode === 'rapide' ? 0.75 : 0.8;
     if (S.mode !== 'point')
       for (const sid in par) {
         const p = par[sid],
@@ -14995,11 +15191,15 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       bErreurs = erreurs && S.mode !== 'point' ? `<button class="btn" data-a="erreurs">${erreurs > 1 ? `Reprendre mes ${erreurs} erreurs` : 'Reprendre mon erreur'}</button>` : '',
       /* en présentation, pas d'accueil : on retourne au parcours */
       hAcc = P.presentation ? '#branches' : '#accueil',
-      tAcc = P.presentation ? 'Retour au parcours' : "Retour à l'accueil";
+      tAcc = P.presentation ? 'Retour aux exercices' : "Retour à l'accueil";
     if (S.mode === 'point') {
       verdict = `Tu maîtrises déjà ${pl(ok, 'savoir-faire')} sur ${n}.`;
       sous = 'Les autres sont marqués « en cours » : la séance du jour te les proposera en premier.';
-      boutons = `<a class="btn" href="${hAcc}" data-a="quitter-vers">${tAcc}</a><a class="btn-2" href="#${S.o.branche}" data-a="quitter-vers">Voir le parcours</a>`;
+      boutons = `<a class="btn" href="${hAcc}" data-a="quitter-vers">${tAcc}</a><a class="btn-2" href="#${S.o.branche}" data-a="quitter-vers">Voir la branche</a>`;
+    } else if (S.mode === 'rapide') {
+      verdict = parfait ? 'Sans faute.' : ratio >= 0.75 ? 'Bien joué.' : 'Partie terminée.';
+      sous = erreurs && !P.presentation ? 'Ce qui a coincé reviendra dans ta séance du jour.' : '';
+      boutons = `<button class="btn" data-a="rapide">Encore 5 minutes</button>` + bErreurs.replace('class="btn"', 'class="btn-2"') + `<a class="btn-2" href="${hAcc}" data-a="quitter-vers">${tAcc}</a>`;
     } else if (S.mode === 'seance' || S.mode === 'erreurs') {
       verdict = S.mode === 'erreurs' ? (ratio === 1 ? 'Erreurs corrigées.' : 'Encore un peu de travail sur ces points.') : parfait ? 'Séance sans faute.' : ratio >= 0.75 ? 'Séance réussie.' : 'Séance terminée.';
       sous = S.mode === 'erreurs' ? 'Ils reviendront dans une prochaine séance.' : erreurs ? 'Ce qui a coincé reviendra demain. Tu peux aussi le reprendre tout de suite.' : "Ce que tu as réussi reviendra plus tard, pour l'ancrer.";
@@ -15073,6 +15273,19 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     else if (a === 'melange') lancerMelange(el.dataset.c);
     else if (a === 'point') lancerPoint(el.dataset.b);
     else if (a === 'seance') lancerSeance();
+    else if (a === 'rapide') lancerRapide();
+    else if (a === 'fl') {
+      const z = $('#fiches-l');
+      if (z) z.scrollBy({ left: +el.dataset.d * (z.clientWidth + 12), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      /* une fiche plus courte remonte la page : on garde le haut de L'essentiel en vue */
+      setTimeout(() => {
+        const e = $('#essentiel');
+        if (e && e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }, 450);
+    } else if (a === 'vers-essentiel') {
+      const e = $('#essentiel');
+      if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
     else if (a === 'erreurs') lancerErreurs();
     else if (a === 'refaire') demarrer(Object.assign({}, S.o, S.mode === 'point' ? { file: pointFile(BR[S.o.branche]) } : {}));
     else if (a === 'quitter') fermerSerie();
