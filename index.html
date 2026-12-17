@@ -13513,6 +13513,12 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       sombre: { papier: '#141d1b', feuille: '#1c2825', trait: '#33433d', grille: '#25332f', accent: '#a9c0ff', fonce: '#7e98e6', doux: '#26324f', sur: '#0f1836', d1: 'transparent', d2: 'transparent', pt: 'transparent' },
     },
     {
+      id: 'lilas', nom: 'Lilas', txt: 'Rose et violet', parts: 'petales',
+      /* ses deux couleurs préférées : un accent violet, des fonds et un décor roses et lilas */
+      clair: { papier: '#faf0f8', trait: '#ecd5ea', grille: '#f5e4f2', accent: '#8a35c9', fonce: '#6a2399', doux: '#fbdcee', sur: '#ffffff', d1: '#f6dcec', d2: '#e7cdf3', pt: '#f09ccb' },
+      sombre: { papier: '#1a1024', feuille: '#251634', trait: '#462c5a', grille: '#2f1c40', accent: '#f4a3e3', fonce: '#e27fce', doux: '#4a2454', sur: '#2c0b29', d1: '#2b1a3d', d2: '#3d1f45', pt: '#ff8fd0' },
+    },
+    {
       id: 'sakura', nom: 'Sakura', txt: 'Cerisiers en fleurs', parts: 'petales',
       clair: { papier: '#fbf1f5', trait: '#ecd3dd', grille: '#f6e5ec', accent: '#c2336b', fonce: '#94204f', doux: '#f9dde8', sur: '#ffffff', d1: '#f4dde7', d2: '#ecc9d8', pt: '#ee9fbd' },
       sombre: { papier: '#1c1420', feuille: '#261b2a', trait: '#46304b', grille: '#30223a', accent: '#ff9cc2', fonce: '#e778a6', doux: '#46253b', sur: '#2a0f1e', d1: '#261a2b', d2: '#322236', pt: '#b0607f' },
@@ -13550,7 +13556,19 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
   const sapin = (x, y, h, w) =>
     `M${x} ${y - h}L${x + w * 0.36} ${y - h * 0.55}H${x + w * 0.18}L${x + w * 0.5} ${y - h * 0.16}H${x + w * 0.24}L${x + w * 0.6} ${y}H${x - w * 0.6}L${x - w * 0.24} ${y - h * 0.16}H${x - w * 0.5}L${x - w * 0.18} ${y - h * 0.55}H${x - w * 0.36}Z`;
   const ronds = (l) => l.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  /* une grappe de lilas : des petites fleurs rondes en cône, puis la tige jusqu'au sol (y = 172) */
+  const grappe = (x, y, s) => {
+    const rangs = [[0], [-0.8, 0.8], [-1.4, 0, 1.4], [-1.6, -0.5, 0.6, 1.6], [-1.2, 0, 1.2], [-0.6, 0.6]];
+    let h = '';
+    rangs.forEach((r, k) => r.forEach((dx) => (h += `<circle cx="${(x + dx * s).toFixed(1)}" cy="${(y + k * s * 1.45).toFixed(1)}" r="${s}"/>`)));
+    const bas = y + rangs.length * s * 1.45;
+    return h + `<path d="M${x - 1.5} ${bas.toFixed(1)}H${x + 1.5}V172H${x - 1.5}Z"/><path d="M${x} ${(bas + 14).toFixed(1)}C${x + 10} ${(bas + 6).toFixed(1)} ${x + 20} ${(bas + 8).toFixed(1)} ${x + 24} ${(bas + 14).toFixed(1)}C${x + 16} ${(bas + 20).toFixed(1)} ${x + 6} ${(bas + 19).toFixed(1)} ${x} ${(bas + 14).toFixed(1)}Z"/>`;
+  };
   const DECOR = {
+    lilas: [
+      '<path d="M0 200V142C70 120 140 114 210 128C280 142 330 122 390 106C450 90 520 98 600 122V200Z"/><path d="M150 32A26 26 0 1 0 150 80A30 30 0 0 1 150 32Z"/>',
+      '<path d="M0 200V174C100 166 200 172 300 168C400 164 500 170 600 166V200Z"/>' + grappe(470, 92, 7) + grappe(518, 110, 6) + grappe(428, 116, 5.5) + grappe(72, 118, 6) + grappe(110, 124, 5),
+    ],
     sakura: [
       '<path d="M0 200V150C60 130 120 120 180 132C230 142 262 118 300 72L330 40C340 31 350 31 360 40L400 86C430 115 470 128 520 126C560 124 585 132 600 140V200Z"/>',
       '<path d="M0 200V178C80 166 160 172 240 168C320 164 420 170 600 160V200Z"/><path d="M455 172C458 150 452 128 440 110L448 106C458 120 463 134 465 146C470 130 482 118 498 110L503 116C488 126 476 140 472 172Z"/>' +
