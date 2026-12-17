@@ -244,6 +244,16 @@ html.lc-ouvert,html.lc-ouvert body{overflow:hidden}
 .point .btn{align-self:flex-start}
 .point.alerte{border-color:var(--faux);background:var(--faux-fond)}
 .point .actions{margin:0}
+.point.install{border-color:var(--accent)}
+.point.reussi{border-color:var(--juste);background:var(--juste-fond)}
+.etapes{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--encre-2)}
+.etapes li::marker{font-weight:700;color:var(--encre)}
+.etapes b{font:inherit;font-weight:700;color:var(--encre)}
+.etapes .actions{margin-top:8px}
+.point .copie.code{min-height:70px}
+.point .msg{margin:0;font-size:14px;color:var(--encre-2)}
+.point .msg:empty{display:none}
+.ic-partage{width:18px;height:18px;vertical-align:-3px}
 
 /* ---------- leçon ---------- */
 .lecon{background:var(--feuille);border:1px solid var(--trait);border-radius:var(--r-carte);margin-top:18px}
@@ -13814,7 +13824,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       () => {}
     );
   }
-  function copierCode() {
+  function copierCode(okTxt) {
     const zone = $('#code-zone'),
       msg = $('#code-msg'),
       noter = () => {
@@ -13822,7 +13832,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         P.E.sauvQ = P.total();
         P.sauver();
       },
-      ok = 'Code copié. Colle-le dans un message, à toi-même ou à ton enseignant, pour le garder.';
+      ok = okTxt || 'Code copié. Colle-le dans un message, à toi-même ou à ton enseignant, pour le garder.';
     if (codePret) copierTexte(codePret, zone, msg, ok, noter);
     else
       P.exporter().then(
@@ -13835,6 +13845,91 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     incomplet: 'Le code est incomplet ou abîmé. Copie-le en entier, du début (CAPLYCEE1) jusqu’au dernier caractère.',
     navigateur: 'Ce navigateur est trop ancien pour lire ce code. Mets-le à jour ou essaie sur un autre appareil.',
   };
+
+  /* ---------- installer sur l'iPhone : l'appli de l'écran d'accueil a sa propre mémoire, séparée de Safari.
+     On fait donc passer la progression une fois : copiée dans Safari, collée dans l'appli installée. ---------- */
+  const PARTAGE = '<svg class="ic-partage" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6.500A1.500 1.500 0 0 0 5 11.500v8A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500v-8A1.500 1.500 0 0 0 17.500 10H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const OK_INSTALL = "Progression copiée. Passe à l'étape 2 : installe l'appli, puis colle ta progression dedans.";
+  let installMasque = false,
+    msgTransfert = null;
+  function surIOS() {
+    const ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function installee() {
+    return navigator.standalone === true || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  }
+  function dansCadre() {
+    try {
+      return window.self !== window.top;
+    } catch (e) {
+      return true;
+    }
+  }
+  function carteInstallHTML() {
+    if (P.presentation || !P.stockOK || dansCadre()) return '';
+    if (msgTransfert) {
+      const m = msgTransfert;
+      msgTransfert = null;
+      return `<div class="point reussi" role="status"><b>${m.titre}</b><p>${m.txt}</p></div>`;
+    }
+    const n = P.total();
+    if (installee()) {
+      /* l'appli installée démarre vide : on propose de coller ce qui a été copié dans Safari, tant qu'il n'y a presque rien ici */
+      if (P.E.transfert || n >= 40) return '';
+      return `<div class="point install" id="transfert"><b>Tu as déjà fait des exercices dans Safari ?</b><p>Colle ici la progression que tu as copiée dans Safari${n ? `. Elle remplacera les ${pl(n, 'question')} faites ici` : ''}.</p><label class="note-f"><span>Ta progression copiée</span><textarea class="copie code" id="code-colle" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Touche ici longuement, puis « Coller »"></textarea></label><p class="msg" id="code-msg" role="status"></p><div id="code-apercu"></div><div class="actions"><button class="btn" data-a="transfert-lire">Récupérer ma progression</button><button class="btn-2" data-a="transfert-non">Non, je commence ici</button></div></div>`;
+    }
+    if (!surIOS() || installMasque) return '';
+    let h = `<div class="point install"><b>Installe Cap Lycée sur ton écran d'accueil</b><p>Tu l'ouvriras d'un toucher, sans chercher le lien.</p><ol class="etapes">`;
+    if (n) h += `<li><b>Copie ta progression.</b> L'appli installée démarre vide : c'est ce qui te permettra d'y retrouver tes ${pl(n, 'question')}.<div class="actions"><button class="btn" data-a="code-copier">Copier ma progression</button></div><textarea class="copie code" id="code-zone" rows="3" readonly hidden aria-label="Ta progression"></textarea><p class="msg" id="code-msg" role="status"></p></li>`;
+    h += `<li>Touche <b>Partager</b> ${PARTAGE} (sur certains iPhone, il est dans le menu « ••• »), puis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>`;
+    h += `<li>Ouvre Cap Lycée depuis ton écran d'accueil${n ? ', et colle ta progression dans la carte qui t’attend' : ''}.</li></ol><div class="actions"><button class="btn-2" data-a="install-plus-tard">Pas maintenant</button></div></div>`;
+    return h;
+  }
+  function finirTransfert(etat) {
+    const r = P.avec(etat, P.resume);
+    P.remplacer(etat);
+    P.E.transfert = 1;
+    P.sauver();
+    codeLu = null;
+    appliquerTheme();
+    msgTransfert = {
+      titre: 'Progression récupérée',
+      txt: `Niveau ${r.niv}, ${pl(r.total, 'question')}${r.reussis ? ', ' + pl(r.reussis, 'savoir-faire réussi', 'savoir-faire réussis') : ''}. Tout reste maintenant dans cette appli, d'une fois à l'autre : tu n'as plus besoin du lien. Pour les pages des manuels, ton code te sera demandé une fois.`,
+    };
+    route();
+    window.scrollTo(0, 0);
+  }
+  function lireTransfert() {
+    const zone = $('#code-colle'),
+      msg = $('#code-msg');
+    msg.textContent = '';
+    const essayer = (txt) =>
+      P.lireCode(txt).then(
+        (etat) => {
+          /* si l'appli a déjà plus de questions que ce qui est collé, on montre d'abord les deux */
+          if (P.total() > P.avec(etat, P.resume).total) {
+            codeLu = etat;
+            apercuCode();
+          } else finirTransfert(etat);
+        },
+        (e) => (msg.textContent = e.message === 'incomplet' || e.message === 'navigateur' ? ERR_CODE[e.message] : "Ce n'est pas ta progression Cap Lycée. Retourne dans Safari, touche « Copier ma progression », puis reviens la coller ici.")
+      );
+    if (zone.value.trim()) return essayer(zone.value);
+    const aide = () => {
+      msg.textContent = 'Touche longuement le cadre, choisis « Coller », puis touche encore « Récupérer ma progression ».';
+      zone.focus();
+    };
+    try {
+      navigator.clipboard.readText().then((t) => {
+        if (!t || !t.trim()) return aide();
+        zone.value = t;
+        essayer(t);
+      }, aide);
+    } catch (e) {
+      aide();
+    }
+  }
 
   /* ---------- à voir en séance ---------- */
   let noteEnCours = null;
@@ -13962,6 +14057,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
         ici = P.total();
       h += `<div class="point alerte"><b>${ici ? 'Une copie plus complète de ta progression est ici' : 'Ta progression a disparu ?'}</b><p>Cet appareil en garde une copie de secours${cp.le ? `, enregistrée le ${dateCourte(P.jour(new Date(cp.le)))}` : ''} : niveau ${r.niv}, ${pl(r.total, 'question')}${r.reussis ? ', ' + pl(r.reussis, 'savoir-faire réussi', 'savoir-faire réussis') : ''}.${ici ? ` Ici, il n'y a que ${pl(ici, 'question')} : elles seront remplacées.` : ''}</p><div class="actions"><button class="btn" data-a="copie-reprendre">Retrouver ma progression</button><button class="btn-2" data-a="copie-plus-tard">Pas maintenant</button></div></div>`;
     }
+    h += carteInstallHTML();
     /* la séance du jour */
     const fait = j.q >= obj,
       lignes = [];
@@ -14013,6 +14109,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
     }
     if (h.length > avant) h = h.slice(0, avant) + `<section class="plus-bas"><h2>Et aussi</h2>${h.slice(avant)}</section>`;
     poser(h);
+    if ($('#code-zone')) preparerCode();
   }
 
   /* ---------- parcours ---------- */
@@ -15588,7 +15685,16 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       vueQuestions();
     }
     /* code de sauvegarde */
-    else if (a === 'code-copier') copierCode();
+    else if (a === 'code-copier') copierCode($('.install') ? OK_INSTALL : null);
+    else if (a === 'transfert-lire') lireTransfert();
+    else if (a === 'transfert-non') {
+      P.E.transfert = 1;
+      P.sauver();
+      route();
+    } else if (a === 'install-plus-tard') {
+      installMasque = true;
+      route();
+    }
     else if (a === 'code-reprendre') {
       codeLu = null;
       $('#code-msg').textContent = '';
@@ -15615,13 +15721,7 @@ CL.medias = {"d2-k1":[{"l":"Kursbuch","n":"1.2","a":"Aufgabe 1b","t":"a","id":"e
       z.value = P.avec(codeLu, bilanTexte);
     } else if (a === 'code-remplacer') {
       if (!codeLu) return;
-      P.remplacer(codeLu);
-      codeLu = null;
-      appliquerTheme();
-      msgReprise = 'Progression reprise. Sur un nouvel appareil, les pages des manuels te demanderont ton code une fois.';
-      /* depuis l'accueil (progression disparue), on passe dans « Progrès » pour voir le résultat */
-      if (location.hash === '#bilan') vueBilan();
-      else location.hash = 'bilan';
+      finirTransfert(codeLu);
     } else if (a === 'copie-reprendre') {
       P.reprendreCopie();
       copieMasquee = false;
