@@ -947,6 +947,7 @@ html.pres .balise::after{display:none}
 /* les tableaux de leçon passent à la ligne au lieu de déborder (pas en présentation, où l'écran est large) */
 html:not(.pres) th,html:not(.pres) td{white-space:normal;hyphens:auto;-webkit-hyphens:auto}
 html:not(.pres) td:last-child{min-width:0}
+.table-defile.egal td:last-child{color:inherit}
 html:not(.pres) th{letter-spacing:.03em}
 @media (prefers-reduced-motion: reduce){.fiches-l,.fl-points i{transition:none}.vite:active{transform:none}}
 /* ---------- le panneau Style, ouvert depuis l'accueil ---------- */
@@ -11505,6 +11506,451 @@ html.pres .mise,html.pres .niv-fin{display:none!important}
   });
 })();
 </script>
+<script>/* fiches-allemand.js */
+'use strict';
+/* Les fiches de grammaire d'allemand de 11H : une par Kapitel du Band 2 (geni@l klick), plus les bases.
+   Le programme vient du sommaire et du Grammatiküberblick du Kursbuch (p. 4-5 et 83-87) ; les phrases d'exemple sont écrites pour l'appli.
+   outils/fiche_allemand.js en tire aussi le PDF à imprimer (exercices/allemand-grammaire-11h.pdf). */
+(function () {
+  const D = '17 décembre 2026';
+
+  /* ================= Les bases qui reviennent partout ================= */
+  CL.prof('d-satzbau', {
+    titre: "Fiche grammaire : les bases (place du verbe, cas, pronoms)",
+    date: D,
+    lecon: [
+      "Presque toute la grammaire de 11H repose sur trois choses : la place du verbe, les cas et les pronoms. Relis cette fiche dès qu'une règle d'un Kapitel te semble floue.",
+      "# La place du verbe conjugué",
+      "> Dans une phrase principale, le verbe conjugué est à la <b>2e place</b>. Une place, ce n'est pas forcément un mot : « am Samstag », « mein kleiner Bruder » occupent chacun une place.",
+      "= Ich spiele am Samstag Fussball.",
+      "= Am Samstag <b>spiele</b> ich Fussball. (am Samstag prend la 1re place, le sujet passe après le verbe)",
+      "> Question avec un mot interrogatif : le verbe est aussi à la 2e place. Question à laquelle on répond par oui ou non : le verbe est à la 1re place.",
+      "= Wann <b>spielst</b> du? · <b>Spielst</b> du heute?",
+      "> und, aber, oder, denn, sondern ne comptent pas : ils sont à la place 0, et la phrase repart normalement après eux.",
+      "= Ich bleibe zu Hause, denn ich <b>bin</b> müde.",
+      "# La parenthèse : la 2e partie du verbe à la fin",
+      "> Quand le verbe a deux parties, la partie conjuguée est à la 2e place et l'autre va <b>tout à la fin</b> : verbe de modalité + infinitif, Perfekt, futur, passif, verbe à particule.",
+      { table: { egal: true, tete: ['', '2e place', '…', 'à la fin'], lignes: [['Ich', 'muss', 'heute', 'lernen.'], ['Ich', 'habe', 'gestern', 'gelernt.'], ['Ich', 'werde', 'morgen', 'lernen.'], ['Ich', 'räume', 'mein Zimmer', 'auf.']] } },
+      "# La subordonnée : le verbe à la fin",
+      "> Après weil, dass, wenn, ob, als, obwohl, seit(dem) et après un pronom relatif, le verbe conjugué va <b>tout à la fin</b> de la subordonnée.",
+      "= Ich bleibe zu Hause, weil ich müde <b>bin</b>.",
+      "= …, weil ich lernen <b>muss</b>. · …, dass er angerufen <b>hat</b>. (avec deux verbes, le conjugué est le tout dernier)",
+      "> Si la subordonnée vient en premier, elle compte comme la 1re place : le verbe de la principale vient <b>juste après la virgule</b>. On retient : verbe, virgule, verbe.",
+      "= Weil ich müde <b>bin</b>, <b>bleibe</b> ich zu Hause.",
+      "# Les quatre cas",
+      "> <b>Nominatif</b> : le sujet (Wer?). <b>Accusatif</b> : le COD (Wen? Was?). <b>Datif</b> : le COI, à qui (Wem?). <b>Génitif</b> : de qui, à qui ça appartient (Wessen?).",
+      { table: { egal: true, tete: ['', 'masc.', 'neutre', 'fém.', 'plur.'], lignes: [['Nom.', 'der / ein', 'das / ein', 'die / eine', 'die'], ['Acc.', '<b>den / einen</b>', 'das / ein', 'die / eine', 'die'], ['Dat.', 'dem / einem', 'dem / einem', 'der / einer', 'den + n'], ['Gén.', 'des / eines + s', 'des / eines + s', 'der / einer', 'der']] } },
+      "= <b>Der Vater</b> gibt <b>dem Kind</b> <b>einen Ball</b>. Qui donne ? der Vater, nominatif. À qui ? dem Kind, datif. Quoi ? einen Ball, accusatif.",
+      "! À l'accusatif, seul le masculin change : der → den, ein → einen. Au féminin, au neutre et au pluriel, c'est la même forme qu'au nominatif.",
+      "# Les pronoms personnels",
+      { table: { egal: true, tete: ['Nom.', 'Accusatif', 'Datif'], lignes: [['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', 'ihn', 'ihm'], ['sie', 'sie', 'ihr'], ['es', 'es', 'ihm'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie / Sie', 'sie / Sie', 'ihnen / Ihnen']] } },
+      "> C'est comme il, le, lui en français : <b>er</b> sieht Paul (il), Paul sieht <b>ihn</b> (le), Paul gibt <b>ihm</b> ein Buch (lui).",
+      "# Les prépositions et leur cas",
+      "> Toujours <b>accusatif</b> : durch, für, gegen, ohne, um. Toujours <b>datif</b> : aus, bei, mit, nach, seit, von, zu.",
+      "> an, auf, hinter, in, neben, über, unter, vor, zwischen : <b>datif</b> pour dire où l'on est (Wo?), <b>accusatif</b> pour dire où l'on va (Wohin?).",
+      "= Ich bin <b>im</b> (in dem) Park. · Ich gehe <b>in den</b> Park.",
+      "# À toi",
+      "1. Commence la phrase par « heute » : Ich gehe heute ins Kino.",
+      "2. Relie avec weil : Ich lerne. Ich habe morgen einen Test.",
+      "3. Commence par la subordonnée : Ich bleibe drinnen, weil es regnet.",
+      "4. Remplace le groupe en gras par un pronom : a) Ich sehe <b>den Lehrer</b>. b) Ich gebe <b>der Lehrerin</b> das Heft. c) Wir helfen <b>den Kindern</b>.",
+      "5. Datif ou accusatif ? a) Ich gehe in ___ Küche (die). b) Die Milch steht in ___ Küche (die).",
+      {
+        sol: {
+          lignes: [
+            "1. Heute gehe ich ins Kino.",
+            "2. Ich lerne, weil ich morgen einen Test habe.",
+            "3. Weil es regnet, bleibe ich drinnen.",
+            "4. a) Ich sehe ihn. b) Ich gebe ihr das Heft. c) Wir helfen ihnen.",
+            "5. a) in die Küche : je vais où ? (Wohin?), accusatif. b) in der Küche : elle est où ? (Wo?), datif.",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 1 ================= */
+  CL.prof('d2-k1', {
+    titre: "Fiche grammaire : Kapitel 1 (relative, zu + infinitif, deshalb)",
+    date: D,
+    lecon: [
+      "# La proposition relative (nominatif et accusatif)",
+      "> Une relative donne une information sur un nom, comme « qui » et « que » en français. Elle commence par un <b>pronom relatif</b>, se termine par le <b>verbe conjugué</b>, et elle est entourée de virgules.",
+      "> Pour choisir le pronom, deux questions. 1) Le nom est-il masculin, neutre, féminin ou pluriel ? 2) Dans la relative, est-il le sujet (nominatif) ou le COD (accusatif) ?",
+      { table: { egal: true, tete: ['', 'masc.', 'neutre', 'fém.', 'plur.'], lignes: [['Nom. (sujet)', 'der', 'das', 'die', 'die'], ['Acc. (COD)', '<b>den</b>', 'das', 'die', 'die']] } },
+      "@ Le nom est le sujet du verbe de la relative : nominatif",
+      "= Der Junge, <b>der</b> neben mir sitzt, heisst Luca. (C'est le garçon qui est assis : der)",
+      "= Das Mädchen, <b>das</b> Gitarre spielt, ist meine Cousine.",
+      "@ Quelqu'un d'autre fait l'action : accusatif",
+      "= Der Junge, <b>den</b> ich in den Ferien kennengelernt habe, heisst Luca. (C'est moi qui ai fait sa connaissance : le garçon est le COD, donc den)",
+      "= Die Sängerin, <b>die</b> ich bewundere, kommt aus Zürich. (féminin : même forme)",
+      "> Le truc : cherche le sujet du verbe de la relative. Si c'est le pronom lui-même, nominatif. Si c'est quelqu'un d'autre (ich, du, mein Bruder…), accusatif.",
+      "! Seul le masculin change : der → den. Au neutre, au féminin et au pluriel, la forme est la même aux deux cas.",
+      "! N'oublie pas la virgule avant le pronom, le verbe à la fin, et une deuxième virgule si la relative est au milieu de la phrase : Der Film, den ich gesehen habe, war lustig.",
+      "Au Kapitel 8, tu ajouteras la relative avec une préposition (mit dem, in der…).",
+      "# zu + infinitif",
+      "> Après certaines expressions, on continue avec un groupe infinitif : <b>zu + infinitif, tout à la fin</b>, en général après une virgule.",
+      "@ Les expressions à connaître",
+      "= Es macht (keinen) Spass, … · Es ist wichtig / schwer / toll / kein Problem, … · Ich finde es gut, …",
+      "= Ich habe vor, … (j'ai l'intention de) · Ich versuche, … · Ich vergesse, … · Ich habe Lust / Zeit / Angst, …",
+      "@ Exemples",
+      "= Es macht Spass, mit Freunden Musik <b>zu machen</b>. (C'est amusant de faire de la musique avec des amis.)",
+      "= Ich habe keine Lust, heute Abend <b>fernzusehen</b>. (Je n'ai pas envie de regarder la télé ce soir.)",
+      "> Avec un verbe à particule, zu se glisse entre la particule et le verbe, en un seul mot : aufstehen → auf<b>zu</b>stehen, anrufen → an<b>zu</b>rufen, einkaufen → ein<b>zu</b>kaufen.",
+      "! Pas de zu après un verbe de modalité (können, müssen, wollen, dürfen, sollen, möchten) ni après werden : Ich will Gitarre spielen.",
+      "! Le français dit « de » ou « à » (essayer de, commencer à) : l'allemand dit toujours zu, juste devant l'infinitif.",
+      "# deshalb, deswegen : c'est pourquoi",
+      "> deshalb et deswegen annoncent une <b>conséquence</b>. Ils prennent la 1re place : le verbe conjugué vient juste après, puis le sujet.",
+      "= Ich trainiere jeden Tag, deshalb <b>bin</b> ich fit.",
+      "= Mein Vater kommt aus Italien. Deswegen <b>spreche</b> ich Italienisch.",
+      "! weil donne la <b>cause</b> (verbe à la fin), deshalb la <b>conséquence</b> (verbe juste après) : Ich bin müde, weil ich spät ins Bett gegangen bin. / Ich bin spät ins Bett gegangen, deshalb bin ich müde.",
+      "# À toi",
+      "1. der, den ou das ? a) Der Film, ___ ich gestern gesehen habe, war lustig. b) Der Lehrer, ___ uns Deutsch gibt, kommt aus Basel. c) Das Mädchen, ___ du kennst, wohnt hier.",
+      "2. Complète avec zu : a) Ich habe vor, nächstes Jahr Spanisch … (lernen). b) Es ist schwer, früh … (aufstehen). c) Ich kann heute nicht … (kommen).",
+      "3. Relie avec deshalb : Es regnet. Wir bleiben zu Hause.",
+      "4. Avec weil, puis avec deshalb : Ich habe Hunger. Ich esse ein Sandwich.",
+      {
+        sol: {
+          lignes: [
+            "1. a) den : ich est le sujet, le film est le COD. b) der : c'est le professeur qui donne. c) das : neutre, même forme.",
+            "2. a) zu lernen. b) aufzustehen. c) kommen, sans zu (après können).",
+            "3. Es regnet, deshalb bleiben wir zu Hause.",
+            "4. Ich esse ein Sandwich, weil ich Hunger habe. / Ich habe Hunger, deshalb esse ich ein Sandwich.",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 2 ================= */
+  CL.prof('d2-k2', {
+    titre: "Fiche grammaire : Kapitel 2 (passif, prétérit, anstatt … zu)",
+    date: D,
+    lecon: [
+      "# Le passif au présent",
+      "> <b>werden</b> conjugué à la 2e place + <b>participe passé</b> tout à la fin. On l'emploie quand ce qui compte, c'est l'action, pas celui qui la fait.",
+      { table: { egal: true, tete: ['', 'werden'], lignes: [['ich', 'werde'], ['du', 'wirst'], ['er / sie / es', 'wird'], ['wir', 'werden'], ['ihr', 'werdet'], ['sie / Sie', 'werden']] } },
+      "@ De l'actif au passif",
+      "= Actif : Der Hauswart öffnet <b>die Schule</b> um 7 Uhr.",
+      "= Passif : <b>Die Schule</b> wird um 7 Uhr geöffnet. (L'école est ouverte à 7 h.)",
+      "> Le COD de la phrase active devient le sujet de la phrase passive. Le verbe s'accorde avec ce nouveau sujet : Die Fotos <b>werden</b> auf dem Handy gespeichert (pluriel).",
+      "> Pour dire qui fait l'action : <b>von + datif</b>. Die Schule wird <b>vom</b> Hauswart geöffnet.",
+      "= Diese App wird von vielen Jugendlichen benutzt. (Cette appli est utilisée par beaucoup de jeunes.)",
+      "! Trois sens de werden : werden + participe passé = passif (wird geöffnet) ; werden + infinitif = futur (wird öffnen, Kapitel 8) ; werden tout seul = devenir (Er wird Koch).",
+      "! « est ouvert » au sens d'une action se dit wird geöffnet. « ist geöffnet » décrit seulement un état (c'est ouvert).",
+      "# Reconnaître le prétérit",
+      "> Au Kapitel 2, il faut surtout <b>comprendre</b> le prétérit dans les textes : c'est le temps du récit écrit. Tu l'emploieras toi-même au Kapitel 7.",
+      "> Verbes réguliers : radical + <b>te</b> + terminaison. machen → ich machte, er machte, wir machten.",
+      "> Verbes irréguliers : la voyelle change, sans -te. kommen → kam, gehen → ging, sehen → sah, finden → fand, schreiben → schrieb.",
+      "> ich et er / sie / es n'ont pas de terminaison : ich kam, er kam. Mais : du kamst, wir kamen, ihr kamt, sie kamen.",
+      "= Früher telefonierten die Leute mit dem Festnetz. Meine Grossmutter schrieb viele Briefe.",
+      "! Pour retrouver l'infinitif : enlève -te (spielte → spielen) ou cherche la forme dans la liste des verbes irréguliers.",
+      "# (an)statt … zu : au lieu de",
+      "> <b>(an)statt</b> au début du groupe, <b>zu + infinitif</b> à la fin. anstatt et statt veulent dire la même chose.",
+      "= Ich lese ein Buch, anstatt <b>fernzusehen</b>. (… au lieu de regarder la télé.)",
+      "= Statt zu lernen, <b>spielt</b> er am Computer. (le groupe commence la phrase : le verbe vient juste après la virgule)",
+      "! Comme pour zu + infinitif : avec un verbe à particule, zu va au milieu (fernzusehen, aufzuräumen).",
+      "# À toi",
+      "1. Mets au passif : a) Man repariert den Computer. b) Viele Jugendliche benutzen diese App.",
+      "2. Donne l'infinitif : a) sie fand b) wir wohnten c) er nahm d) ich ging",
+      "3. Avec anstatt … zu : Ich chatte. Ich mache meine Hausaufgaben nicht.",
+      {
+        sol: {
+          lignes: [
+            "1. a) Der Computer wird repariert. (den Computer devient le sujet : der Computer) b) Diese App wird von vielen Jugendlichen benutzt.",
+            "2. a) finden b) wohnen c) nehmen d) gehen",
+            "3. Ich chatte, anstatt meine Hausaufgaben zu machen.",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 3 ================= */
+  CL.prof('d2-k3', {
+    titre: "Fiche grammaire : Kapitel 3 (um … zu, génitif)",
+    date: D,
+    lecon: [
+      "# um … zu : pour, dans le but de",
+      "> <b>um</b> après la virgule (ou au début de la phrase), <b>zu + infinitif</b> à la fin. Il répond à la question Wozu ? (dans quel but ?).",
+      "= Wir fahren mit dem Velo, um Energie <b>zu sparen</b>. (… pour économiser de l'énergie.)",
+      "= Ich trenne den Müll, um die Umwelt <b>zu schützen</b>.",
+      "= Um weniger Plastik zu kaufen, <b>nehme</b> ich eine Tasche mit. (le groupe commence la phrase : verbe juste après la virgule)",
+      "= Wozu sammelt ihr Müll? – Um den Park sauber zu halten.",
+      "> Avec un verbe à particule : um früher <b>aufzustehen</b>.",
+      "! Ne confonds pas avec zu + infinitif du Kapitel 1 (Es macht Spass, … zu …). um … zu dit toujours un <b>but</b> : « pour ».",
+      "! Le « pour » français ne se traduit pas toujours par um … zu : « un cadeau pour toi » = ein Geschenk für dich (für + nom).",
+      "# Le génitif avec l'article défini",
+      "> Le génitif dit <b>de qui, de quoi</b> : c'est le complément du nom. Il se met <b>après</b> le nom qu'il complète, comme en français.",
+      { table: { egal: true, tete: ['', 'Nominatif', 'Génitif'], lignes: [['masculin', 'der Klimawandel', 'die Folgen <b>des</b> Klimawandel<b>s</b>'], ['neutre', 'das Meer', 'die Temperatur <b>des</b> Meer<b>es</b>'], ['féminin', 'die Erde', 'die Oberfläche <b>der</b> Erde'], ['pluriel', 'die Wälder', 'die Bäume <b>der</b> Wälder']] } },
+      "> Masculin et neutre : <b>des</b> + un <b>-s</b> au nom (-es surtout après un mot d'une syllabe : des Meeres, des Waldes, des Flusses).",
+      "> Féminin et pluriel : <b>der</b>, et le nom ne change pas.",
+      "> Avec un prénom ou un nom de ville : juste un -s, sans apostrophe et devant le nom : Lenas Projekt, Berns Altstadt.",
+      "= die Meinung der Schüler (l'avis des élèves) · das Ende des Jahres (la fin de l'année) · die Bewohner der Stadt (les habitants de la ville)",
+      "! der au génitif est féminin ou pluriel (die Farbe der Blume). Ne le confonds pas avec der au nominatif masculin.",
+      "! À l'oral, on remplace souvent le génitif par von + datif : das Velo von meinem Bruder.",
+      "# À toi",
+      "1. Relie avec um … zu : Ich fahre Zug. Ich will CO2 sparen.",
+      "2. Commence par um : Wir pflanzen Bäume, um die Luft sauberer zu machen.",
+      "3. Mets au génitif : a) die Farbe ___ (das Auto) b) die Folgen ___ (die Abholzung) c) der Name ___ (der Fluss) d) die Ideen ___ (die Schüler)",
+      {
+        sol: {
+          lignes: [
+            "1. Ich fahre Zug, um CO2 zu sparen.",
+            "2. Um die Luft sauberer zu machen, pflanzen wir Bäume.",
+            "3. a) des Autos b) der Abholzung c) des Flusses d) der Schüler",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 4 ================= */
+  CL.prof('d2-k4', {
+    titre: "Fiche grammaire : Kapitel 4 (derselbe, seitdem, lassen)",
+    date: D,
+    lecon: [
+      "# derselbe, dasselbe, dieselbe : le même, la même",
+      "> C'est l'article défini (qui change avec le cas) collé à <b>selbe</b>, qui prend -e ou -en. Ça s'écrit en un seul mot.",
+      "@ Les formes (masculin, neutre, féminin, pluriel)",
+      "= Nominatif : derselbe, dasselbe, dieselbe, dieselben",
+      "= Accusatif : <b>denselben</b>, dasselbe, dieselbe, dieselben",
+      "= Datif : demselben, demselben, derselben, denselben",
+      "= Tom und ich haben <b>denselben</b> Lehrer. (accusatif masculin)",
+      "= Wir gehen in <b>dieselbe</b> Klasse. (in + accusatif, féminin)",
+      "= Ich wohne in <b>demselben</b> Haus wie Lisa. (in + datif, neutre)",
+      "> « le même que » : derselbe … <b>wie</b>. Sie trägt dieselbe Jacke wie ich.",
+      "! selbe finit en -e seulement au nominatif singulier, et à l'accusatif neutre et féminin (dasselbe, dieselbe). Partout ailleurs (accusatif masculin, datif, pluriel) : -en.",
+      "# La subordonnée avec seit / seitdem : depuis que",
+      "> seit ou seitdem + <b>verbe à la fin</b> : une chose qui a commencé dans le passé et qui dure encore. Le verbe est en général au <b>présent</b>, comme en français.",
+      "= Ich bin viel ruhiger, seit ich Yoga <b>mache</b>. (… depuis que je fais du yoga.)",
+      "= Seitdem ich in der Band spiele, <b>habe</b> ich viele neue Freunde.",
+      "! seit + nom = préposition, avec le datif : seit einem Jahr. seit + phrase = subordonnée, verbe à la fin : seit ich hier wohne.",
+      "# lassen + infinitif : faire faire",
+      "> etwas machen lassen : ne pas le faire soi-même, le <b>faire faire</b> par quelqu'un. lassen à la 2e place, l'infinitif tout à la fin.",
+      { table: { egal: true, tete: ['', 'lassen'], lignes: [['ich', 'lasse'], ['du', '<b>lässt</b>'], ['er / sie / es', '<b>lässt</b>'], ['wir', 'lassen'], ['ihr', 'lasst'], ['sie / Sie', 'lassen']] } },
+      "= Ich lasse mein Velo reparieren. (Je fais réparer mon vélo.)",
+      "= Sie lässt sich die Haare schneiden. (Elle se fait couper les cheveux.)",
+      "! du lässt, er lässt : avec un ä. Mais ihr lasst, sans ä.",
+      "! Avec un verbe de modalité, deux infinitifs à la fin, lassen en dernier : Ich muss mein Handy reparieren lassen.",
+      "Seul, lassen veut aussi dire « laisser » : Lass mich in Ruhe! (Laisse-moi tranquille !)",
+      "# À toi",
+      "1. Complète : a) Wir haben ___ Hobby. (le même) b) Er hat ___ Meinung wie ich. (la même) c) Wir sitzen in ___ Bus. (le même, datif)",
+      "2. Relie avec seitdem, en commençant par seitdem : Ich habe einen Hund. Ich gehe jeden Tag spazieren.",
+      "3. Avec lassen : Ich wasche das Auto nicht selbst.",
+      {
+        sol: {
+          lignes: [
+            "1. a) dasselbe b) dieselbe c) demselben",
+            "2. Seitdem ich einen Hund habe, gehe ich jeden Tag spazieren.",
+            "3. Ich lasse das Auto waschen.",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 5 ================= */
+  CL.prof('d2-k5', {
+    titre: "Fiche grammaire : Kapitel 5 (datif et accusatif, obwohl, Konjunktiv II)",
+    date: D,
+    lecon: [
+      "# Datif et accusatif dans la même phrase",
+      "> Beaucoup de verbes ont deux compléments : une <b>personne au datif</b> (à qui ?) et une <b>chose à l'accusatif</b> (quoi ?). geben, schenken, schicken, zeigen, erklären, leihen, kaufen, empfehlen.",
+      "= Ich schenke <b>meiner Schwester</b> <b>ein Buch</b>. (à qui ? meiner Schwester : datif ; quoi ? ein Buch : accusatif)",
+      "> L'ordre dépend des pronoms :",
+      { table: { tete: ['', 'Exemple', 'Ordre'], lignes: [['deux noms', 'Ich gebe dem Freund das Geld.', 'datif, puis accusatif'], ['pronom + nom', 'Ich gebe ihm das Geld.', 'le pronom d\'abord'], ['nom + pronom', 'Ich gebe es dem Freund.', 'le pronom d\'abord'], ['deux pronoms', 'Ich gebe es ihm.', 'accusatif, puis datif']] } },
+      "> Le truc : un pronom passe toujours devant un nom. Avec deux pronoms, c'est le même ordre qu'en français : je <b>le lui</b> donne = ich gebe <b>es ihm</b>.",
+      "> Les pronoms au datif : mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen.",
+      "! Quelques verbes n'ont qu'un datif, alors que le français a un COD : helfen, danken, gratulieren, antworten. Ich helfe <b>dir</b> (je t'aide). Et : gefallen, gehören (Das Velo gehört <b>mir</b>).",
+      "# La subordonnée avec obwohl : bien que, même si",
+      "> obwohl annonce une <b>opposition</b> : quelque chose d'inattendu. Le verbe va à la fin.",
+      "= Ich kaufe die Schuhe, obwohl sie teuer <b>sind</b>. (… bien qu'elles soient chères.)",
+      "= Obwohl ich wenig Geld habe, <b>gehe</b> ich gern shoppen.",
+      "! Le français met le subjonctif après « bien que » (bien qu'il soit). L'allemand garde le présent normal : obwohl es regnet.",
+      "! weil = la cause, obwohl = l'opposition. Ich gehe raus, weil die Sonne scheint. / Ich gehe raus, obwohl es regnet.",
+      "# Le Konjunktiv II : souhaits et politesse",
+      "> C'est le <b>conditionnel</b> français : je voudrais, j'aurais, je serais, je pourrais, j'irais.",
+      "> Pour la plupart des verbes : <b>würde + infinitif</b> à la fin. Ich würde gern um die Welt reisen. (Je voyagerais volontiers autour du monde.)",
+      "> haben, sein et les verbes de modalité ont leur propre forme :",
+      { table: { egal: true, tete: ['', 'haben', 'sein', 'werden', 'können'], lignes: [['ich', 'hätte', 'wäre', 'würde', 'könnte'], ['du', 'hättest', 'wärst', 'würdest', 'könntest'], ['er / sie / es', 'hätte', 'wäre', 'würde', 'könnte'], ['wir', 'hätten', 'wären', 'würden', 'könnten'], ['ihr', 'hättet', 'wärt', 'würdet', 'könntet'], ['sie / Sie', 'hätten', 'wären', 'würden', 'könnten']] } },
+      "> Le truc : prétérit + Umlaut. hatte → hätte, war → wäre, wurde → würde, konnte → könnte, musste → müsste, durfte → dürfte. sollen et wollen n'en prennent pas : sollte, wollte.",
+      "= Ich <b>hätte</b> gern einen Hund. (J'aimerais bien avoir un chien.)",
+      "= Ich <b>wäre</b> gern Pilotin. · Es <b>wäre</b> toll, am Meer zu wohnen.",
+      "= <b>Könntest</b> du mir helfen? (Pourrais-tu m'aider ?) · Du <b>solltest</b> mehr schlafen. (Tu devrais dormir plus.)",
+      "# Les phrases avec wenn irréel",
+      "> Une condition qui n'est pas vraie, ou qui est peu probable : Konjunktiv II <b>des deux côtés</b>. wenn envoie le verbe à la fin.",
+      "= Wenn ich mehr Zeit <b>hätte</b>, <b>würde</b> ich ein Instrument lernen. (Si j'avais plus de temps, j'apprendrais un instrument.)",
+      "= Wenn ich reich <b>wäre</b>, <b>könnte</b> ich ein Haus kaufen.",
+      "= Ich würde mitkommen, wenn ich Zeit hätte.",
+      "! Le français met l'imparfait après « si » (si j'avais) et le conditionnel ensuite. L'allemand met le Konjunktiv II dans les deux parties : hätte … würde.",
+      "! Réel ou irréel ? Wenn ich Zeit habe, komme ich (c'est possible). / Wenn ich Zeit hätte, würde ich kommen (mais je n'en ai pas).",
+      "# À toi",
+      "1. Remplace les deux compléments par des pronoms : Ich zeige meinem Freund das Foto.",
+      "2. Remplace seulement le datif : Sie erklärt den Kindern die Regel.",
+      "3. Relie avec obwohl : Er ist müde. Er spielt weiter.",
+      "4. Complète au Konjunktiv II : a) Ich ___ gern ein grosses Zimmer. (haben) b) ___ du mir helfen? (können) c) Wenn ich Zeit ___, ___ ich mitkommen.",
+      "5. Traduis : Si j'étais riche, je voyagerais.",
+      {
+        sol: {
+          lignes: [
+            "1. Ich zeige es ihm. (deux pronoms : accusatif, puis datif)",
+            "2. Sie erklärt ihnen die Regel. (pronom, puis nom)",
+            "3. Er spielt weiter, obwohl er müde ist.",
+            "4. a) hätte b) Könntest c) hätte, würde",
+            "5. Wenn ich reich wäre, würde ich reisen.",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 6 ================= */
+  CL.prof('d2-k6', {
+    titre: "Fiche grammaire : Kapitel 6 (indéfinis, dieser, n-Deklination, verbes à préposition)",
+    date: D,
+    lecon: [
+      "# Les pronoms indéfinis",
+      "> Pour parler de personnes ou de choses sans dire lesquelles.",
+      { table: { egal: true, tete: ['Personnes', 'Choses'], lignes: [['jemand : quelqu\'un', 'etwas : quelque chose'], ['niemand : personne', 'nichts : rien'], ['alle : tous', 'alles : tout'], ['viele, einige : beaucoup, quelques-uns', 'viel, wenig : beaucoup, peu'], ['man : on', '']] } },
+      "= Hat <b>jemand</b> mein Handy gesehen? – Nein, <b>niemand</b>.",
+      "= Ich habe <b>nichts</b> gehört. Hast du <b>etwas</b> gehört?",
+      "> <b>einer / keiner</b> remplacent un nom déjà dit et prennent la terminaison de l'article : der → einer, den → einen, das → eins, die → eine.",
+      "= Ich brauche einen Stift. Hast du <b>einen</b>? – Nein, ich habe <b>keinen</b>. (accusatif masculin)",
+      "= Ein Heft? Ich habe <b>eins</b>. · Eine Schere? Hier ist <b>eine</b>.",
+      "! niemand et nichts sont déjà négatifs : pas de nicht en plus. Niemand kommt. Ich sehe nichts.",
+      "! man se conjugue comme er : Man <b>trennt</b> den Müll.",
+      "# dieser, dieses, diese : ce, cet, cette, ces",
+      "> Les terminaisons sont celles de l'article défini : der → dies<b>er</b>, das → dies<b>es</b>, die → dies<b>e</b>, den → dies<b>en</b>, dem → dies<b>em</b>.",
+      { table: { egal: true, tete: ['', 'masc.', 'neutre', 'fém.', 'plur.'], lignes: [['Nom.', 'dieser', 'dieses', 'diese', 'diese'], ['Acc.', '<b>diesen</b>', 'dieses', 'diese', 'diese'], ['Dat.', 'diesem', 'diesem', 'dieser', 'diesen']] } },
+      "= <b>Dieser</b> Film ist super. Ich finde <b>diesen</b> Film super. In <b>diesem</b> Film spielt meine Lieblingsschauspielerin.",
+      "> On l'emploie pour montrer ou pour insister : Wir sprechen über <b>dieses</b> Problem!",
+      "# La n-Deklination",
+      "> Quelques noms <b>masculins</b> prennent <b>-n</b> ou <b>-en</b> partout, sauf au nominatif singulier.",
+      { table: { egal: true, tete: ['', 'der Junge', 'der Student'], lignes: [['Nom.', 'der Junge', 'der Student'], ['Acc.', 'den Junge<b>n</b>', 'den Student<b>en</b>'], ['Dat.', 'dem Junge<b>n</b>', 'dem Student<b>en</b>'], ['Gén.', 'des Junge<b>n</b>', 'des Student<b>en</b>']] } },
+      "> Lesquels ? Les masculins en -e qui désignent une personne ou un animal (der Junge, der Kollege, der Kunde, der Löwe, der Affe) ; les mots en -ent, -ant, -ist (der Student, der Praktikant, der Polizist, der Journalist) ; et der Mensch, der Herr, der Nachbar, der Held, der Bär.",
+      "= Ich helfe <b>dem Nachbarn</b>. Kennst du <b>den Studenten</b>? Ich spreche mit <b>dem Polizisten</b>.",
+      "! Seulement au masculin, et jamais au nominatif singulier : Der Junge spielt. Der Nachbar ist nett.",
+      "# Les verbes à préposition",
+      "> Certains verbes vont toujours avec la même préposition, qu'il faut apprendre avec le verbe (comme « penser à », « parler de »). Avec ces verbes, über et auf sont suivis de l'<b>accusatif</b>.",
+      { table: { tete: ['Verbe', 'Exemple'], lignes: [['warten auf + Acc. : attendre', 'Wir warten auf den Bus.'], ['sich freuen auf + Acc. : se réjouir de (à l\'avance)', 'Ich freue mich auf die Ferien.'], ['sich freuen über + Acc. : être content de', 'Ich freue mich über das Geschenk.'], ['sich ärgern über + Acc. : s\'énerver à cause de', 'Er ärgert sich über den Lärm.'], ['sprechen über + Acc. / mit + Dat.', 'Wir sprechen mit dem Lehrer über das Projekt.'], ['sich interessieren für + Acc.', 'Sie interessiert sich für Politik.'], ['sich engagieren für + Acc.', 'Ich engagiere mich für die Umwelt.'], ['sich kümmern um + Acc. : s\'occuper de', 'Er kümmert sich um seinen Bruder.'], ['denken an + Acc. : penser à', 'Ich denke an dich.'], ['Angst haben vor + Dat. : avoir peur de', 'Ich habe Angst vor Spinnen.'], ['teilnehmen an + Dat. : participer à', 'Ich nehme an einem Projekt teil.']] } },
+      "! Ne traduis pas mot à mot : « attendre le bus » = warten <b>auf</b> den Bus ; « s'intéresser à » = sich interessieren <b>für</b>.",
+      "! sich freuen auf (une chose à venir) et sich freuen über (une chose qui est déjà là) ne veulent pas dire la même chose.",
+      "# À toi",
+      "1. jemand, niemand, etwas ou nichts ? a) Ist ___ zu Hause? b) Der Park ist leer, hier ist ___. c) Ich habe Hunger, ich möchte ___ essen.",
+      "2. Complète : Ich suche einen Bleistift. Hast du ___?",
+      "3. Complète avec dies- : a) Ich kenne ___ Lehrerin. b) Wir wohnen in ___ Haus. (datif neutre) c) ___ Schuhe sind neu.",
+      "4. n-Deklination : a) Ich spreche mit dem Nachbar___. b) Kennst du den Junge___? c) Der Student___ wohnt hier.",
+      "5. Quelle préposition ? a) Ich warte ___ meine Freundin. b) Er interessiert sich ___ Fussball. c) Wir freuen uns ___ die Ferien.",
+      {
+        sol: {
+          lignes: [
+            "1. a) jemand b) niemand c) etwas",
+            "2. einen (accusatif masculin : ich habe einen Bleistift)",
+            "3. a) diese b) diesem c) Diese",
+            "4. a) Nachbarn b) Jungen c) Student, sans -en (nominatif singulier)",
+            "5. a) auf b) für c) auf",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 7 ================= */
+  CL.prof('d2-k7', {
+    titre: "Fiche grammaire : Kapitel 7 (prétérit, als, wenn ou wann)",
+    date: D,
+    lecon: [
+      "# Le prétérit des verbes fréquents",
+      "> À l'oral, on raconte le passé surtout avec le Perfekt. Mais avec <b>sein, haben, werden</b>, les <b>verbes de modalité</b> et quelques verbes très fréquents, on emploie le prétérit, même à l'oral.",
+      { table: { egal: true, tete: ['', 'sein', 'haben', 'können', 'müssen'], lignes: [['ich', 'war', 'hatte', 'konnte', 'musste'], ['du', 'warst', 'hattest', 'konntest', 'musstest'], ['er / sie / es', 'war', 'hatte', 'konnte', 'musste'], ['wir', 'waren', 'hatten', 'konnten', 'mussten'], ['ihr', 'wart', 'hattet', 'konntet', 'musstet'], ['sie / Sie', 'waren', 'hatten', 'konnten', 'mussten']] } },
+      "> De même : werden → wurde, wollen → wollte, dürfen → durfte, sollen → sollte.",
+      "> D'autres verbes fréquents : denken → dachte, wissen → wusste, finden → fand, geben → gab, kommen → kam, nehmen → nahm, gehen → ging, sehen → sah, stehen → stand, bleiben → blieb, fahren → fuhr.",
+      "> Verbes réguliers : -te. spielen → spielte, wohnen → wohnte ; après -t ou -d, -ete : arbeiten → arbeitete.",
+      "= Als Kind <b>hatte</b> ich einen Hund. Ich <b>konnte</b> noch nicht schwimmen. Wir <b>waren</b> oft am See.",
+      "! ich et er / sie / es ont la même forme, sans terminaison : ich war, er war ; ich spielte, er spielte.",
+      "! Au prétérit, les verbes de modalité perdent leur Umlaut : können → konnte, müssen → musste. C'est le Konjunktiv II qui en a un (könnte, müsste, Kapitel 5).",
+      "# als, wenn ou wann ? (« quand »)",
+      "> <b>als</b> : un moment ou une période qui n'a eu lieu <b>qu'une fois</b>, dans le passé. Als ich klein war, … · Als ich in Berlin war, …",
+      "> <b>wenn</b> : quand au présent ou au futur, ou « <b>chaque fois que</b> » dans le passé. Il veut aussi dire « si ».",
+      "> <b>wann</b> : une <b>question</b>, directe ou indirecte. Wann kommst du? · Ich weiss nicht, wann er kommt.",
+      "= <b>Als</b> ich zehn war, habe ich Skifahren gelernt. (une seule fois)",
+      "= <b>Wenn</b> ich meine Grossmutter besuchte, backten wir Kuchen. (chaque fois)",
+      "= <b>Wenn</b> ich nach Hause komme, esse ich etwas. (présent)",
+      "> als et wenn envoient le verbe à la fin. Si la subordonnée commence la phrase, le verbe de la principale vient juste après la virgule : Als ich zehn war, <b>habe</b> ich …",
+      "! Le français dit « quand » dans tous les cas. Pose-toi trois questions : est-ce une question ? → wann. Passé et une seule fois ? → als. Sinon → wenn.",
+      "# À toi",
+      "1. Mets au prétérit : a) Ich bin müde. b) Wir haben keine Zeit. c) Er kann nicht kommen. d) Sie kommt spät. e) Ich muss lange warten.",
+      "2. als, wenn ou wann ? a) ___ ich sechs war, kam ich in die Schule. b) ___ beginnt der Film? c) Immer ___ es regnete, spielten wir drinnen. d) ___ ich Zeit habe, lese ich. e) Weisst du, ___ der Zug fährt?",
+      {
+        sol: {
+          lignes: [
+            "1. a) Ich war müde. b) Wir hatten keine Zeit. c) Er konnte nicht kommen. d) Sie kam spät. e) Ich musste lange warten.",
+            "2. a) Als (une fois, dans le passé) b) Wann (question) c) wenn (chaque fois) d) Wenn (présent) e) wann (question indirecte)",
+          ],
+        },
+      },
+    ],
+  });
+
+  /* ================= Kapitel 8 ================= */
+  CL.prof('d2-k8', {
+    titre: "Fiche grammaire : Kapitel 8 (worüber, darüber, futur, entweder … oder, relative avec préposition)",
+    date: D,
+    lecon: [
+      "# Worüber ? ou Über wen ? Poser la question",
+      "> Avec un verbe à préposition (Kapitel 6) : pour une <b>chose</b>, wo(r) + préposition ; pour une <b>personne</b>, préposition + wen ou wem.",
+      { table: { egal: true, tete: ['Une chose', 'Une personne'], lignes: [['Worüber sprichst du?', 'Über wen sprichst du?'], ['Worauf wartest du?', 'Auf wen wartest du?'], ['Woran denkst du?', 'An wen denkst du?'], ['Wofür interessierst du dich?', 'Für wen interessierst du dich?'], ['Wovon träumst du?', 'Von wem träumst du?'], ['Womit spielst du?', 'Mit wem spielst du?']] } },
+      "> <b>wo-</b> devant une consonne (wofür, womit, wovon), <b>wor-</b> devant une voyelle (worüber, worauf, woran).",
+      "> Pour une personne, la préposition décide du cas : über, auf, an, für + accusatif → wen ; mit, von + datif → wem.",
+      "! Jamais wo- pour une personne : « Avec qui ? » = Mit wem? (pas Womit?).",
+      "# darüber, davon, damit : reprendre une chose",
+      "> Pour reprendre une <b>chose</b> déjà dite après un verbe à préposition : da(r) + préposition. Ça ressemble à « y » et « en » en français.",
+      "= Ich freue mich auf die Ferien. – Ich freue mich auch <b>darauf</b>. (Je m'en réjouis aussi.)",
+      "= Sprichst du oft über Politik? – Ja, ich spreche oft <b>darüber</b>.",
+      "= Was machst du mit dem alten Handy? – Ich spiele <b>damit</b>.",
+      "> <b>da-</b> devant une consonne (dafür, damit, davon), <b>dar-</b> devant une voyelle (darüber, darauf, daran).",
+      "> Pour une <b>personne</b> : préposition + pronom. Ich denke oft an meinen Opa. – Ich denke oft <b>an ihn</b>. · Ich spiele mit meiner Schwester. – Ich spiele <b>mit ihr</b>.",
+      "! Une chose → da(r)- ; une personne → préposition + pronom.",
+      "# Le futur : werden + infinitif",
+      "> <b>werden</b> conjugué à la 2e place, <b>infinitif</b> tout à la fin. Pour des prévisions ou des projets.",
+      "= In 50 Jahren <b>werden</b> die Autos selbst <b>fahren</b>. · Ich <b>werde</b> nach der Schule eine Lehre <b>machen</b>.",
+      "> Très souvent, on parle du futur avec le <b>présent + une indication de temps</b> : Nächstes Jahr mache ich eine Lehre. Morgen gehe ich ins Kino.",
+      "! werden + infinitif = futur ; werden + participe passé = passif (Kapitel 2) ; werden + nom ou adjectif = devenir (Ich werde Koch).",
+      "# entweder … oder : soit … soit",
+      "> Pour un choix entre deux possibilités. Entre deux phrases, entweder et oder sont à la place 0, comme und : la phrase continue normalement après eux.",
+      "= <b>Entweder</b> ich mache eine Lehre <b>oder</b> ich gehe ins Gymnasium.",
+      "> Entre deux parties de phrase, sans répéter ce qui est pareil : Ich fahre <b>entweder</b> nach Italien <b>oder</b> nach Spanien.",
+      "# La relative avec une préposition (et au datif)",
+      "> Si le verbe de la relative a une préposition (wohnen in, sprechen mit, warten auf…), la préposition se met <b>devant</b> le pronom relatif. Elle décide du cas.",
+      { table: { egal: true, tete: ['', 'masc.', 'neutre', 'fém.', 'plur.'], lignes: [['Nom.', 'der', 'das', 'die', 'die'], ['Acc.', 'den', 'das', 'die', 'die'], ['Dat.', 'dem', 'dem', 'der', '<b>denen</b>'], ['Gén.', 'dessen', 'dessen', 'deren', 'deren']] } },
+      "= Das ist die Stadt, <b>in der</b> ich geboren bin. (in + datif, féminin)",
+      "= Der Freund, <b>mit dem</b> ich in die Ferien fahre, heisst Noah. (mit + datif, masculin)",
+      "= Das sind die Leute, <b>mit denen</b> ich arbeite. (mit + datif, pluriel)",
+      "= Der Film, <b>auf den</b> ich warte, kommt im Mai. (warten auf + accusatif, masculin)",
+      "! Au datif pluriel : <b>denen</b>, pas den.",
+      "! « la ville où j'habite » = die Stadt, in der ich wohne : la préposition vient au début de la relative.",
+      "# À toi",
+      "1. Pose la question : a) Ich spreche über meine Pläne. b) Ich warte auf Lea. c) Ich spiele mit dem Ball.",
+      "2. Réponds avec da(r)- ou avec un pronom : a) Denkst du an die Prüfung? b) Denkst du an deine Grossmutter?",
+      "3. Mets au futur avec werden : Ich mache eine Reise.",
+      "4. Avec entweder … oder : Ich fahre ans Meer. Oder ich bleibe zu Hause.",
+      "5. Complète : a) Das ist der Lehrer, mit ___ ich spreche. b) Das sind die Kinder, mit ___ ich spiele. c) Das ist das Haus, in ___ ich wohne.",
+      {
+        sol: {
+          lignes: [
+            "1. a) Worüber sprichst du? b) Auf wen wartest du? c) Womit spielst du?",
+            "2. a) Ja, ich denke daran. b) Ja, ich denke an sie.",
+            "3. Ich werde eine Reise machen.",
+            "4. Entweder ich fahre ans Meer oder ich bleibe zu Hause.",
+            "5. a) dem b) denen c) dem",
+          ],
+        },
+      },
+    ],
+  });
+})();
+</script>
 <script>/* classe.js */
 'use strict';
 /* Cap Lycée — ce que la classe travaille en ce moment, d'après les réponses des enseignants.
@@ -14478,7 +14924,7 @@ CL.wsChiffre = { nb: {"1": 94, "2": 70, "3": 78, "4": 79, "5": 57, "6": 61, "7":
       if (typeof l === 'object') {
         fermer();
         if (l.fig) h += `<div class="l-fig">${l.fig}</div>`;
-        if (l.table) h += `<div class="table-defile"><table><thead><tr>${l.table.tete.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${l.table.lignes.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        if (l.table) h += `<div class="table-defile${l.table.egal ? ' egal' : ''}"><table><thead><tr>${l.table.tete.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${l.table.lignes.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
         /* un corrigé caché, à déplier après avoir fait l'exercice : { sol: { titre, lignes } } */
         if (l.sol) h += `<details class="l-sol"><summary>${l.sol.titre || 'Voir le corrigé'}</summary><div class="l-sol-c">${leconHTML(l.sol.lignes)}</div></details>`;
         continue;
