@@ -14169,12 +14169,12 @@ CL.wsChiffre = { nb: {"1": 94, "2": 70, "3": 78, "4": 79, "5": 57, "6": 61, "7":
     const n = P.total();
     if (installee()) {
       /* l'appli installée démarre vide : on propose de coller ce qui a été copié dans Safari, tant qu'il n'y a presque rien ici */
-      if (P.E.transfert || n >= 40) return '';
-      return `<div class="point install" id="transfert"><b>Tu as déjà fait des exercices dans Safari ?</b><p>Colle ici la progression que tu as copiée dans Safari${n ? `. Elle remplacera les ${pl(n, 'question')} faites ici` : ''}.</p><label class="note-f"><span>Ta progression copiée</span><textarea class="copie code" id="code-colle" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Touche ici longuement, puis « Coller »"></textarea></label><p class="msg" id="code-msg" role="status"></p><div id="code-apercu"></div><div class="actions"><button class="btn" data-a="transfert-lire">Récupérer ma progression</button><button class="btn-2" data-a="transfert-non">Non, je commence ici</button></div></div>`;
+      if (P.E.transfert) return '';
+      return `<div class="point install" id="transfert"><b>Tu as déjà fait des exercices dans Safari ?</b><p>Colle ici la progression que tu as copiée dans Safari${n ? ` (tu choisiras ensuite si elle remplace les ${pl(n, 'question')} faites ici)` : ''}.</p><ol class="etapes"><li>Touche longuement le cadre ci-dessous, puis <b>Coller</b>.</li><li>Touche <b>Récupérer ma progression</b>.</li></ol><label class="note-f"><span>Ta progression copiée</span><textarea class="copie code" id="code-colle" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Touche ici longuement, puis « Coller »"></textarea></label><p class="msg" id="code-msg" role="status"></p><div id="code-apercu"></div><div class="actions"><button class="btn" data-a="transfert-lire">Récupérer ma progression</button><button class="btn-2" data-a="transfert-non">Non, je commence ici</button></div></div>`;
     }
     if (!surIOS() || installMasque) return '';
     let h = `<div class="point install"><b>Installe Cap Lycée sur ton écran d'accueil</b><p>Tu l'ouvriras d'un toucher, sans chercher le lien.</p><ol class="etapes">`;
-    if (n) h += `<li><b>Copie ta progression.</b> L'appli installée démarre vide : c'est ce qui te permettra d'y retrouver tes ${pl(n, 'question')}.<div class="actions"><button class="btn" data-a="code-copier">Copier ma progression</button></div><textarea class="copie code" id="code-zone" rows="3" readonly hidden aria-label="Ta progression"></textarea><p class="msg" id="code-msg" role="status"></p></li>`;
+    if (n) h += `<li><b>Copie ta progression.</b> L'appli installée démarre vide : c'est ce qui te permettra d'y retrouver tes ${pl(n, 'question')}. Ne copie rien d'autre avant de l'avoir collée.<div class="actions"><button class="btn" data-a="code-copier">Copier ma progression</button></div><textarea class="copie code" id="code-zone" rows="3" readonly hidden aria-label="Ta progression"></textarea><p class="msg" id="code-msg" role="status"></p></li>`;
     h += `<li>Touche <b>Partager</b> ${PARTAGE} (sur certains iPhone, il est dans le menu « ••• »), puis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li>`;
     h += `<li>Ouvre Cap Lycée depuis ton écran d'accueil${n ? ', et colle ta progression dans la carte qui t’attend' : ''}.</li></ol><div class="actions"><button class="btn-2" data-a="install-plus-tard">Pas maintenant</button></div></div>`;
     return h;
@@ -14190,7 +14190,8 @@ CL.wsChiffre = { nb: {"1": 94, "2": 70, "3": 78, "4": 79, "5": 57, "6": 61, "7":
       titre: 'Progression récupérée',
       txt: `Niveau ${r.niv}, ${pl(r.total, 'question')}${r.reussis ? ', ' + pl(r.reussis, 'savoir-faire réussi', 'savoir-faire réussis') : ''}. Tout reste maintenant dans cette appli, d'une fois à l'autre : tu n'as plus besoin du lien. Pour les pages des manuels, ton code te sera demandé une fois.`,
     };
-    route();
+    if (location.hash && location.hash !== '#accueil') location.hash = '#accueil';
+    else route();
     window.scrollTo(0, 0);
   }
   function lireTransfert() {
@@ -15184,12 +15185,24 @@ CL.wsChiffre = { nb: {"1": 94, "2": 70, "3": 78, "4": 79, "5": 57, "6": 61, "7":
       for (const id of res) h += `<button class="ligne" data-a="serie" data-sav="${id}">${glyphe(SAV[id].b)}<span class="l-corps"><b>${SAV[id].s.titre}</b><small>${SAV[id].c.titre} · ${E.sav[id].ok} justes sur ${E.sav[id].n}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
       h += `</div></section>`;
     }
+    if (!P.presentation && P.stockOK) h += sectionTransfert();
     h += `<section><h2>Partager</h2><div class="bloc"><p style="margin:0 0 10px">Un résumé en texte, à coller dans un message avant une séance avec ton enseignant.</p><button class="btn-2" data-a="copier">Copier le bilan</button><textarea class="copie" id="copie" readonly hidden aria-label="Bilan en texte"></textarea><p class="petit" id="copie-msg" role="status" style="margin:8px 0 0"></p></div></section>`;
     h += `<section><h2>Réglages</h2><div class="bloc"><b>Objectif du jour</b><div class="segments">${[[6, 'Court · 6'], [12, 'Normal · 12'], [18, 'Long · 18']].map(([v, n]) => `<button data-a="objectif" data-n="${v}" aria-pressed="${E.obj === v}">${n}</button>`).join('')}</div><p class="petit" style="margin:8px 0 0">Le nombre de questions de la séance du jour. Un jour compte pour ta série dès ${P.SEUIL_JOUR} questions.</p></div>`;
     h += `<div class="bloc"><b>Style et apparence</b><div class="liste" style="margin-top:8px">${ligneStyle()}</div></div>`;
     h += `<div class="bloc"><b>Mode présentation</b><p class="petit" style="margin:6px 0 0">Pour montrer l'appli pendant une séance, en partage d'écran ou sur un grand écran : tout s'affiche en grand, sans points ni série. Rien de ce qui est fait pendant la présentation n'est enregistré : en sortant, la progression revient telle qu'elle était.</p><div class="actions"><button class="btn-2" data-a="pres-entrer">Passer en mode présentation</button></div></div>`;
     h += `</section>`;
     poser(h);
+    if ($('#code-zone')) preparerCode();
+  }
+  /* passer de Safari à l'appli installée (ou d'un appareil à l'autre) : copier d'un côté, coller de l'autre */
+  function sectionTransfert() {
+    const n = P.total();
+    let h = `<section id="transfert-p"><h2>Passer de Safari à l'appli</h2><div class="bloc">`;
+    if (installee())
+      h += `<p style="margin:0 0 10px">Tu as copié ta progression dans Safari ? Colle-la ici.</p><ol class="etapes"><li>Touche longuement le cadre, puis <b>Coller</b>.</li><li>Touche <b>Récupérer ma progression</b>.</li></ol><label class="note-f"><span>Ta progression copiée</span><textarea class="copie code" id="code-colle" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Touche ici longuement, puis « Coller »"></textarea></label><p class="msg" id="code-msg" role="status"></p><div id="code-apercu"></div><div class="actions"><button class="btn" data-a="transfert-lire">Récupérer ma progression</button></div>`;
+    else
+      h += `<p style="margin:0 0 10px">L'appli installée sur l'écran d'accueil ne voit pas ce que tu fais ici. Pour y retrouver tes ${pl(n, 'question')} :</p><ol class="etapes"><li>Touche <b>Copier ma progression</b>.</li><li>Ouvre Cap Lycée depuis ton écran d'accueil, va dans <b>Progrès</b>, ici, et colle-la.</li></ol><div class="actions"><button class="btn" data-a="code-copier">Copier ma progression</button></div><textarea class="copie code" id="code-zone" rows="3" readonly hidden aria-label="Ta progression"></textarea><p class="msg" id="code-msg" role="status"></p><p class="petit" style="margin:10px 0 0"><button class="lien-r" data-a="code-reprendre">Coller une progression ici</button></p><div id="code-apercu"></div>`;
+    return h + `</div></section>`;
   }
   function apercuCode() {
     const r = P.avec(codeLu, P.resume),
@@ -16088,7 +16101,7 @@ CL.wsChiffre = { nb: {"1": 94, "2": 70, "3": 78, "4": 79, "5": 57, "6": 61, "7":
       vueQuestions();
     }
     /* code de sauvegarde */
-    else if (a === 'code-copier') copierCode($('.install') ? OK_INSTALL : null);
+    else if (a === 'code-copier') copierCode($('#transfert-p') ? "Progression copiée. Ouvre maintenant Cap Lycée depuis ton écran d'accueil, va dans Progrès et colle-la." : $('.install') ? OK_INSTALL : null);
     else if (a === 'transfert-lire') lireTransfert();
     else if (a === 'transfert-non') {
       P.E.transfert = 1;
